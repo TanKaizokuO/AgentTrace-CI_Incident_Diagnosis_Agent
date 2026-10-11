@@ -79,7 +79,7 @@ Redis semantic cache in front of LLM calls · Langfuse trace for every node (tok
 - [ ] Failure modes / trade-offs section
 - [ ] CI: lint, types, tests **and the eval gate**, with a badge
 - [ ] Small labelled commits merged through PRs
-- [ ] Pushed with `/ship` and pinned
+- [ ] Pushed with `/push-to-gh` and pinned
 - [ ] Tracking: add Langfuse, pgvector and DeepEval/Ragas to the ability file where earned
 
 ## First session (17 Oct)
