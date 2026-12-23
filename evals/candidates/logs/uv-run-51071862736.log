@@ -1,0 +1,51 @@
+=== job: test uv publish | failed step: Publish astral-test-pypa-gh-action ===
+[... 2161 lines omitted ...]
+Retrieving signed certificate...
+Found <Name(CN=sigstore-intermediate,O=sigstore.dev)> as issuer, verifying if it is a ca
+attempting to verify SCT with key ID dd3d306ac6c7113263191e1c99673702a24a5eb8de3cadff878a72802f29ee8e
+Successfully verified SCT...
+DSSE PAE: b'DSSEv1 28 application/vnd.in-toto+json 277 {"_type":"https://in-toto.io/Statement/v1","subject":[{"name":"astral_test_pypa_gh_action-0.1.5581.tar.gz","digest":{"sha256":"96d9356db6ccf1060ce09627c327701379e83bef14ecd8b1d8dac00a7cf56800"}}],"predicateType":"https://docs.pypi.org/attestations/publish/v1","predicate":null}'
+proposed: {"apiVersion": "0.0.1", "kind": "dsse", "spec": {"proposedContent": {"envelope": "{\"payload\":\"eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiYXN0cmFsX3Rlc3RfcHlwYV9naF9hY3Rpb24tMC4xLjU1ODEudGFyLmd6IiwiZGlnZXN0Ijp7InNoYTI1NiI6Ijk2ZDkzNTZkYjZjY2YxMDYwY2UwOTYyN2MzMjc3MDEzNzllODNiZWYxNGVjZDhiMWQ4ZGFjMDBhN2NmNTY4MDAifX1dLCJwcmVkaWNhdGVUeXBlIjoiaHR0cHM6L [cut]
+Traceback (most recent call last):
+  File "/root/.local/lib/python3.13/site-packages/sigstore/_internal/rekor/client.py", line 150, in post
+    resp.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/.local/lib/python3.13/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 502 Server Error: Bad Gateway for url: https://rekor.sigstore.dev/api/v1/log/entries
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/attestations.py", line 152, in <module>
+    main()
+    ~~~~^^
+  File "/app/attestations.py", line 148, in main
+    attest_dist(dist_path, attestation_path, signer)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/attestations.py", line 115, in attest_dist
+    attestation = Attestation.sign(signer, dist)
+  File "/root/.local/lib/python3.13/site-packages/pypi_attestations/_impl.py", line 207, in sign
+    bundle = signer.sign_dsse(stmt)
+  File "/root/.local/lib/python3.13/site-packages/sigstore/sign.py", line 232, in sign_dsse
+    return self._finalize_sign(cert, content, proposed_entry)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/lib/python3.13/site-packages/sigstore/sign.py", line 204, in _finalize_sign
+    entry = self._signing_ctx._rekor.create_entry(proposed_entry)
+  File "/root/.local/lib/python3.13/site-packages/sigstore/_internal/rekor/client.py", line 274, in create_entry
+    return self.log.entries.post(request)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/root/.local/lib/python3.13/site-packages/sigstore/_internal/rekor/client.py", line 152, in post
+    raise RekorClientError(http_error)
+sigstore._internal.rekor.RekorClientError: Rekor returned an unknown error with HTTP 502
+##[end-action id=__pypa_gh-action-pypi-publish.__self;outcome=failure;conclusion=failure;duration_ms=40996]
+Post job cleanup.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/7baa7018-d35a-4654-aaf0-fc52c6d64eed' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/uv/uv
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[... 8 lines omitted ...]

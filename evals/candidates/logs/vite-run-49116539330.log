@@ -1,0 +1,124 @@
+=== job: Build&Test: node-26, windows-latest | failed step: Test build ===
+[... 592 lines omitted ...]
+rendering chunks...
+computing gzip size...
+·-·-·-················--·········------··············-·---···----·······-···················-·····--·····-······-------·····-··········------------------------------------------------------------------------·····--·--···----·---·---·----··-·-········-········-·-··-·······-·····························-·····················-···-············--·-·······-··············-·-··-·······-·············------ [cut]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   build  playground/js-sourcemap/__tests__/js-sourcemap.spec.ts > build tests > sourcemap is correct when preload information is injected
+Error: Snapshot `build tests > sourcemap is correct when preload information is injected 1` mismatched
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  SourceMap {
+    content: {
+      "debugId": "00000000-0000-0000-0000-000000000000",
+[... 5 lines omitted ...]
+      "sources": [
+        "../../after-preload-dynamic.js",
+@@ -14,7 +14,7 @@
+  console.log('after preload dynamic')
+  ",
+      ],
+      "version": 3,
+    },
+-   visualization: "https://evanw.github.io/source-map-visualization/#MjA3MwBjb25zdCBfX3ZpdGVfX21hcERlcHM9KGksbT1fX3ZpdGVfX21hcERlcHMsZD0obS5mfHwobS5mPVsiYXNzZXRzL2R5bmFtaWMtZm9vLUN5Nmx5c2xmLmpzIiwiYXNzZXRzL2R5bmFtaWMtZm9vLURzcUtSckV5LmNzcyJdKSkpPT5pLm1hcChpPT5kW2ldKTsKdmFyIGU9ZnVuY3Rpb24oZSl7cmV0dXJuYC9gK2V9LHQ9e30sbj17fSxyPWZ1bmN0aW9uKGUpe3JldHVybiBlLnBhdGhuYW1lLmVuZHNXaXRoKGAuY3NzYCl9LGk9ZnVuY3 [cut]
++   visualization: "https://evanw.github.io/source-map-visualization/#MjI3NQBjb25zdCBfX3ZpdGVfX21hcERlcHM9KGksbT1fX3ZpdGVfX21hcERlcHMsZD0obS5mfHwobS5mPVsiYXNzZXRzL2R5bmFtaWMtZm9vLUN5Nmx5c2xmLmpzIiwiYXNzZXRzL2R5bmFtaWMtZm9vLURzcUtSckV5LmNzcyJdKSkpPT5pLm1hcChpPT5kW2ldKTsKdmFyIGU9ZnVuY3Rpb24oZSl7cmV0dXJuYC9gK2V9LHQ9e30sbj17fSxyPXt9LGksYT1mdW5jdGlvbihlKXtyZXR1cm4gZS5wYXRobmFtZS5lbmRzV2l0aChgLmNzc2ApfS [cut]
+  }
+
+ ❯ playground/js-sourcemap/__tests__/js-sourcemap.spec.ts:364:8
+    362|     const map = findAssetFile(/after-preload-dynamic-[-\w]{8}\.js\.map…
+    363|     expect(formatSourcemapForSnapshot(JSON.parse(map), js))
+    364|       .toMatchInlineSnapshot(`
+       |        ^
+    365|         SourceMap {
+    366|           content: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+  Snapshots  1 failed
+ Test Files  1 failed | 97 passed | 18 skipped (116)
+      Tests  1 failed | 1002 passed | 426 skipped (1429)
+   Start at  13:42:03
+   Duration  35.96s (tests 96%, import 2%, setup 2%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 22 lines omitted ...]
+
+=== job: Build&Test: node-22, ubuntu-latest | failed step: Test build ===
+[... 222 lines omitted ...]
+.../node_modules/playwright-chromium install: Skipping browsers download because `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` env variable is set
+
+✓ Lockfile passes supply-chain policies
+✓ 1 project script ran: . postinstall
+✓ 3 dependencies were built: @parcel/watcher@2.6.0, playwright-chromium@1.65.2 and simple-git-hooks@2.14.0
+✓ 6 dependency builds came from the side-effects cache: chokidar@3.6.0, devframe@1.4.0, dotenv-expand@13.0.0 and 3 more
+✗ 1 package wants Node.js >=24, not 22.24.0: tokenx@2.2.1 (see "pnpm audit engines")
+· Lockfile is up to date, resolution step is skipped
+
+Packages awaiting approval:
+  tsdown  skills
+
+Run "pnpm approve" to review the packages awaiting approval.
+Done in 1.3s using pnpm v12.26.0
+##[endgroup]
+##[group]Run echo "PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/playwright-bin" >> $GITHUB_ENV
+[... 345 lines omitted ...]
+rendering chunks...
+computing gzip size...
+········----·-·-·-················--··--------········-············-···········--·---···················-·--·········-······-------····------------------------------------------------------------------------··--·--·-··---·---·----············---···-··-·-·····-···········-·-··-·······-························-········-·····················-···········-·--·-···················----------------------- [cut]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   build  playground/js-sourcemap/__tests__/js-sourcemap.spec.ts > build tests > sourcemap is correct when preload information is injected
+Error: Snapshot `build tests > sourcemap is correct when preload information is injected 1` mismatched
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  SourceMap {
+    content: {
+      "debugId": "00000000-0000-0000-0000-000000000000",
+[... 5 lines omitted ...]
+      "sources": [
+        "../../after-preload-dynamic.js",
+@@ -14,7 +14,7 @@
+  console.log('after preload dynamic')
+  ",
+      ],
+      "version": 3,
+    },
+-   visualization: "https://evanw.github.io/source-map-visualization/#MjA3MwBjb25zdCBfX3ZpdGVfX21hcERlcHM9KGksbT1fX3ZpdGVfX21hcERlcHMsZD0obS5mfHwobS5mPVsiYXNzZXRzL2R5bmFtaWMtZm9vLUN5Nmx5c2xmLmpzIiwiYXNzZXRzL2R5bmFtaWMtZm9vLURzcUtSckV5LmNzcyJdKSkpPT5pLm1hcChpPT5kW2ldKTsKdmFyIGU9ZnVuY3Rpb24oZSl7cmV0dXJuYC9gK2V9LHQ9e30sbj17fSxyPWZ1bmN0aW9uKGUpe3JldHVybiBlLnBhdGhuYW1lLmVuZHNXaXRoKGAuY3NzYCl9LGk9ZnVuY3 [cut]
++   visualization: "https://evanw.github.io/source-map-visualization/#MjI3NQBjb25zdCBfX3ZpdGVfX21hcERlcHM9KGksbT1fX3ZpdGVfX21hcERlcHMsZD0obS5mfHwobS5mPVsiYXNzZXRzL2R5bmFtaWMtZm9vLUN5Nmx5c2xmLmpzIiwiYXNzZXRzL2R5bmFtaWMtZm9vLURzcUtSckV5LmNzcyJdKSkpPT5pLm1hcChpPT5kW2ldKTsKdmFyIGU9ZnVuY3Rpb24oZSl7cmV0dXJuYC9gK2V9LHQ9e30sbj17fSxyPXt9LGksYT1mdW5jdGlvbihlKXtyZXR1cm4gZS5wYXRobmFtZS5lbmRzV2l0aChgLmNzc2ApfS [cut]
+  }
+
+ ❯ playground/js-sourcemap/__tests__/js-sourcemap.spec.ts:364:8
+    362|     const map = findAssetFile(/after-preload-dynamic-[-\w]{8}\.js\.map…
+    363|     expect(formatSourcemapForSnapshot(JSON.parse(map), js))
+    364|       .toMatchInlineSnapshot(`
+       |        ^
+    365|         SourceMap {
+    366|           content: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+  Snapshots  1 failed
+ Test Files  1 failed | 97 passed | 18 skipped (116)
+      Tests  1 failed | 1004 passed | 424 skipped (1429)
+   Start at  13:41:10
+   Duration  27.80s (tests 96%, setup 3%, transform 1%, import 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+The store has not been written to since it was restored, not saving cache.
+[... 16 lines omitted ...]

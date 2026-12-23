@@ -1,0 +1,87 @@
+=== job: check / crates / cargo-vet in crates/uv-trampoline | failed step: Run cargo-vet ===
+[... 339 lines omitted ...]
+/home/runner/work/uv/uv/test/workspaces/albatross-root-workspace/packages/bird-feeder/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-root-workspace/packages/seeds/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-root-workspace/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-virtual-workspace/packages/albatross/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-virtual-workspace/packages/bird-feeder/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-virtual-workspace/packages/seeds/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-virtual-workspace/pyproject.toml
+/home/runner/work/uv/uv/uv.lock
+Found 130 files to hash.
+Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-3ceaaed46cee6ce546458ce55857220e6bd830ec26ee1ba89ee922863fa3b53b
+Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-3ceaaed46cee6ce546458ce55857220e6bd830ec26ee1ba89ee922863fa3b53b
+Received 10301 of 10301 (100.0%), 0.0 MBs/sec
+Cache Size: ~0 MB (10301 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/eedd39ad-02e9-4a6a-ae8c-758611cfc7c7/cache.tzst -P -C /home/runner/work/uv/uv --use-compress-program unzstd
+Cache restored successfully
+cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-3ceaaed46cee6ce546458ce55857220e6bd830ec26ee1ba89ee922863fa3b53b
+##[end-action id=__self.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=2157]
+##[start-action display=Get dependency audit token;id=__self.token]
+##[group]Run astral-sh/github-actions/simple-token-service@67dc9ee1ddc113eccd8116e7b949fb6cdcd89889
+with:
+  exchange-url: ***/exchange
+  audience: ***
+  repository: astral-sh/dependency-reviews
+  permissions: actions: read
+
+env:
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+##[endgroup]
+token exchange request failed (403)
+##[end-action id=__self.token;outcome=failure;conclusion=failure;duration_ms=606]
+##[start-action display=Find latest dependency audits and baseline;id=__self.audits]
+##[end-action id=__self.audits;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Download dependency audits and baseline;id=__self.__actions_download-artifact]
+##[end-action id=__self.__actions_download-artifact;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Vet dependencies;id=__self.__run]
+##[end-action id=__self.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+Post job cleanup.
+##[start-action display=Get dependency audit token;id=__a86ef30a-bd13-4e77-b8bb-6c4d76f1b0ee.token]
+Post job cleanup.
+[... 21 lines omitted ...]
+
+=== job: check / crates / cargo-vet in . | failed step: Run cargo-vet ===
+[... 339 lines omitted ...]
+/home/runner/work/uv/uv/test/workspaces/albatross-root-workspace/packages/bird-feeder/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-root-workspace/packages/seeds/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-root-workspace/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-virtual-workspace/packages/albatross/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-virtual-workspace/packages/bird-feeder/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-virtual-workspace/packages/seeds/pyproject.toml
+/home/runner/work/uv/uv/test/workspaces/albatross-virtual-workspace/pyproject.toml
+/home/runner/work/uv/uv/uv.lock
+Found 130 files to hash.
+Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-3ceaaed46cee6ce546458ce55857220e6bd830ec26ee1ba89ee922863fa3b53b
+Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-3ceaaed46cee6ce546458ce55857220e6bd830ec26ee1ba89ee922863fa3b53b
+Received 10301 of 10301 (100.0%), 0.0 MBs/sec
+Cache Size: ~0 MB (10301 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/eee6c86f-42e7-4b4e-878f-4a3440c57ff6/cache.tzst -P -C /home/runner/work/uv/uv --use-compress-program unzstd
+Cache restored successfully
+cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-3ceaaed46cee6ce546458ce55857220e6bd830ec26ee1ba89ee922863fa3b53b
+##[end-action id=__self.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=2116]
+##[start-action display=Get dependency audit token;id=__self.token]
+##[group]Run astral-sh/github-actions/simple-token-service@67dc9ee1ddc113eccd8116e7b949fb6cdcd89889
+with:
+  exchange-url: ***/exchange
+  audience: ***
+  repository: astral-sh/dependency-reviews
+  permissions: actions: read
+
+env:
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+##[endgroup]
+token exchange request failed (403)
+##[end-action id=__self.token;outcome=failure;conclusion=failure;duration_ms=576]
+##[start-action display=Find latest dependency audits and baseline;id=__self.audits]
+##[end-action id=__self.audits;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Download dependency audits and baseline;id=__self.__actions_download-artifact]
+##[end-action id=__self.__actions_download-artifact;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Vet dependencies;id=__self.__run]
+##[end-action id=__self.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+Post job cleanup.
+##[start-action display=Get dependency audit token;id=__03995e5f-1bfd-44e1-9dcf-959dfd0ce981.token]
+Post job cleanup.
+[... 21 lines omitted ...]

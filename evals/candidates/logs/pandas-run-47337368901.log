@@ -1,0 +1,224 @@
+=== job: macos-15 py311 | failed step: Test ===
+[... 384 lines omitted ...]
+DEBUG pixi_config: Loading shared config from /etc/rattler/config.toml
+DEBUG pixi_config: Loading config from /etc/pixi/config.toml
+DEBUG pixi_config: Loading shared config from /Users/runner/Library/Application Support/rattler/config.toml
+DEBUG pixi_config: Loading config from /Users/runner/Library/Application Support/pixi/config.toml
+DEBUG pixi_config: Loading config from /Users/runner/.pixi/config.toml
+DEBUG pixi_config: Loading config from /Users/runner/work/pandas/pandas/.pixi/config.toml
+DEBUG pixi_config: Failed to load local config: /Users/runner/work/pandas/pandas/.pixi/config.toml (error: no file was found at /Users/runner/work/pandas/pandas/.pixi/config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'default' on host subdir 'osx-arm64' (host virtual packages: [__unix=0=0, __osx=15.8.2=0, __archspec=1=m1]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [osx-arm64-macos-13-3, osx-64-macos-13-3]; selected 'osx-arm64-macos-13-3'
+DEBUG pixi_core::environment: Environment file not yet found at: "/Users/runner/work/pandas/pandas/.pixi/envs/default/conda-meta/pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py311' on host subdir 'osx-arm64' (host virtual packages: [__unix=0=0, __osx=15.8.2=0, __archspec=1=m1]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [osx-arm64-macos-13-3, osx-64-macos-13-3]; selected 'osx-arm64-macos-13-3'
+DEBUG pixi_core::environment: Environment file not yet found at: "/Users/runner/work/pandas/pandas/.pixi/envs/py311/conda-meta/pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py312' on host subdir 'osx-arm64' (host virtual packages: [__unix=0=0, __osx=15.8.2=0, __archspec=1=m1]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [osx-arm64-macos-13-3, osx-64-macos-13-3]; selected 'osx-arm64-macos-13-3'
+DEBUG pixi_core::environment: Environment file not yet found at: "/Users/runner/work/pandas/pandas/.pixi/envs/py312/conda-meta/pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py313' on host subdir 'osx-arm64' (host virtual packages: [__unix=0=0, __osx=15.8.2=0, __archspec=1=m1]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [osx-arm64-macos-13-3, osx-64-macos-13-3]; selected 'osx-arm64-macos-13-3'
+DEBUG pixi_core::environment: Environment file not yet found at: "/Users/runner/work/pandas/pandas/.pixi/envs/py313/conda-meta/pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py314' on host subdir 'osx-arm64' (host virtual packages: [__unix=0=0, __osx=15.8.2=0, __archspec=1=m1]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [osx-arm64-macos-13-3, osx-64-macos-13-3]; selected 'osx-arm64-macos-13-3'
+[... 254 lines omitted ...]
+DEBUG pixi_config: Loading shared config from /etc/rattler/config.toml
+DEBUG pixi_config: Loading config from /etc/pixi/config.toml
+DEBUG pixi_config: Loading shared config from /Users/runner/Library/Application Support/rattler/config.toml
+DEBUG pixi_config: Loading config from /Users/runner/Library/Application Support/pixi/config.toml
+DEBUG pixi_config: Loading config from /Users/runner/.pixi/config.toml
+DEBUG pixi_config: Loading config from /Users/runner/work/pandas/pandas/.pixi/config.toml
+DEBUG pixi_config: Failed to load local config: /Users/runner/work/pandas/pandas/.pixi/config.toml (error: no file was found at /Users/runner/work/pandas/pandas/.pixi/config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py311' on host subdir 'osx-arm64' (host virtual packages: [__unix=0=0, __osx=15.8.2=0, __archspec=1=m1]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [osx-arm64-macos-13-3, osx-64-macos-13-3]; selected 'osx-arm64-macos-13-3'
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py311' on host subdir 'osx-arm64' (host virtual packages: [__unix=0=0, __osx=15.8.2=0, __archspec=1=m1]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [osx-arm64-macos-13-3, osx-64-macos-13-3]; selected 'osx-arm64-macos-13-3'
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /Users/runner/work/pandas/pandas/.pixi/envs/default/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /Users/runner/work/pandas/pandas/.pixi/envs/py311/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /Users/runner/work/pandas/pandas/.pixi/envs/py312/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /Users/runner/work/pandas/pandas/.pixi/envs/py313/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /Users/runner/work/pandas/pandas/.pixi/envs/py314/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /Users/runner/work/pandas/pandas/.pixi/envs/py315/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /Users/runner/work/pandas/pandas/.pixi/envs/no-pyarrow/conda-meta/pixi_env_prefix
+[... 29 lines omitted ...]
+DEBUG pixi_config: Loading shared config from /etc/rattler/config.toml
+DEBUG pixi_config: Loading config from /etc/pixi/config.toml
+DEBUG pixi_config: Loading shared 
+[... cut ...]
+fig.toml
+DEBUG pixi_config: Failed to load local config: /Users/runner/work/pandas/pandas/.pixi/config.toml (error: no file was found at /Users/runner/work/pandas/pandas/.pixi/config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py311' on host subdir 'osx-arm64' (host virtual packages: [__unix=0=0, __osx=15.8.2=0, __archspec=1=m1]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [osx-arm64-macos-13-3, osx-64-macos-13-3]; selected 'osx-arm64-macos-13-3'
+ INFO pixi_core::lock_file::update: the lock file is up-to-date
+Environment: py311
+Installed for: osx-arm64
+Name                              Version       Build                          Size  Kind   Source
+_openmp_mutex                     4.5           8_kmp_llvm                 7.83 KiB  conda  https://conda.anaconda.org/conda-forge
+_python_abi3_support              1.0           hd8ed1ab_3                 7.95 KiB  conda  https://conda.anaconda.org/conda-forge
+adbc-driver-manager               1.13.0        py311he27fd72_0          314.17 KiB  conda  https://conda.anaconda.org/conda-forge
+adbc-driver-postgresql            1.13.0        pyha770c72_0              27.37 KiB  conda  https://conda.anaconda.org/conda-forge
+[... 692 lines omitted ...]
+        def dumps():
+            with pytest.raises(error):
+                ujson.ujson_dumps(payload)
+    
+>       assert _traced_growth(dumps, 50) < 100_000
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+pandas/tests/io/json/test_ujson.py:1398: AssertionError
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.18-final-0 _______________
+
+Coverage XML written to file coverage.xml
+============================= slowest 30 durations =============================
+16.65s call     pandas/tests/arrays/arrow/test_ops.py::test_compare_range_len[float-lt]
+16.39s call     pandas/tests/plotting/test_datetimelike.py::TestTSPlot::test_mixed_freq_second_millisecond
+15.96s call     pandas/tests/resample/test_resampler_grouper.py::test_tab_complete_ipython6_warning
+15.62s call     pandas/tests/plotting/frame/test_frame.py::TestDataFramePlots::test_df_gridspec_patterns_boxed
+14.22s call     pandas/tests/groupby/test_raises.py::test_groupby_raises_category_on_category[by3-False-idxmax-True-agg]
+10.03s teardown pandas/tests/frame/test_reductions.py::TestDataFrameReductions::test_reduce_axis1_multiblock_exhaustive[Int64-boolean-False-min_count-mean]
+4.73s call     pandas/tests/test_common.py::test_import_initializes_c_apis_and_options[normal]
+4.62s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-float_na_values]
+4.61s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[duplicated-object]
+4.34s call     pandas/tests/window/test_api.py::test_agg_dict_forwards_kwargs
+4.27s call     pandas/tests/io/parser/test_c_parser_only.py::test_short_rows_do_not_exhaust_token_reservation[c_low-5-10-\n]
+4.22s teardown pandas/tests/indexes/test_old_base.py::TestBase::test_astype_category[simple_index6-True-None-True]
+4.09s call     pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorr::test_corr_scipy_method[kendall]
+3.42s call     pandas/tests/io/parser/test_c_parser_only.py::test_low_memory_reread_iterating_read_resumes
+3.41s teardown pandas/tests/indexes/test_old_base.py::TestBase::test_astype_category[simple_index7-True-None-True]
+3.34s call     pandas/tests/plotting/frame/test_frame.py::TestDataFramePlots::test_plot_arrow_decimal[kde-kwargs3]
+3.29s call     pandas/tests/io/test_html.py::TestReadHtml::test_multiple_header_rows[bs4]
+3.04s teardown pandas/tests/indexes/test_old_base.py::TestBase::test_astype_category[simple_index6-False-foo-False]
+2.29s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-category]
+2.25s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-na_values]
+2.18s call     pandas/tests/frame/test_api.py::TestDataFrameMisc::test_tab_complete_warning[DataFrame]
+2.12s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-parse_dates_fallback]
+1.94s call     pandas/tests/io/parser/test_c_parser_only.py::test_low_memory_codecs_reader_not_reread
+1.59s call     pandas/tests/util/test_show_versions.py::test_show_versions
+1.49s call     pandas/tests/io/test_pickle.py::test_pickles
+1.28s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[4-True]
+1.27s call     pandas/tests/plotting/frame/test_frame.py::TestDataFramePlots::test_errorbar_timeseries[bar]
+1.24s call     pandas/tests/io/parser/test_parallel_read.py::test_parallel_read_many_chunks_per_worker
+1.20s call     pandas/tests/window/test_apply.py::test_time_rule_frame[False]
+1.17s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[4-False]
+=========================== short test summary info ============================
+FAILED pandas/tests/io/json/test_ujson.py::test_encode_failure_frees_grown_buffer[1j-TypeError] - AssertionError
+== 1 failed, 257001 passed, 7842 skipped, 1285 xfailed in 1712.95s (0:28:32) ===
+##[error]Process completed with exit code 1.
+##[end-action id=__self_2.__run;outcome=failure;conclusion=failure;duration_ms=1741083]
+Post job cleanup.
+##[start-action display=Install py311;id=__e5015a5f-7064-4bd5-9524-01cd16543e09.__prefix-dev_setup-pixi]
+Post job cleanup.
+##[end-action id=__e5015a5f-7064-4bd5-9524-01cd16543e09.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=513]
+Post job cleanup.
+[command]/opt/homebrew/bin/git version
+git version 2.56.1
+Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/a9e3d7cb-b8b3-497d-9a76-452a4a7f8f5f/.gitconfig'
+Temporarily overriding HOME='/Users/runner/work/_temp/a9e3d7cb-b8b3-497d-9a76-452a4a7f8f5f' before making global git config changes
+[... 12 lines omitted ...]
+
+=== job: windows-2025 py311 | failed step: Test ===
+[... 387 lines omitted ...]
+DEBUG pixi_config: Loading shared config from C:\ProgramData\rattler\config.toml
+DEBUG pixi_config: Loading config from C:\ProgramData\pixi\config.toml
+DEBUG pixi_config: Loading shared config from C:\Users\runneradmin\AppData\Roaming\rattler\config.toml
+DEBUG pixi_config: Loading config from C:\Users\runneradmin\AppData\Roaming\pixi\config.toml
+DEBUG pixi_config: Loading config from C:\Users\runneradmin\.pixi\config.toml
+DEBUG pixi_config: Loading config from D:\a\pandas\pandas\.pixi\config.toml
+DEBUG pixi_config: Failed to load local config: D:\a\pandas\pandas\.pixi\config.toml (error: no file was found at D:\a\pandas\pandas\.pixi\config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'default' on host subdir 'win-64' (host virtual packages: [__win=10.0.26100=0, __archspec=1=x86_64_v4]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [win-64]; selected 'win-64'
+DEBUG pixi_core::environment: Environment file not yet found at: "D:\\a\\pandas\\pandas\\.pixi\\envs\\default\\conda-meta\\pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py311' on host subdir 'win-64' (host virtual packages: [__win=10.0.26100=0, __archspec=1=x86_64_v4]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [win-64]; selected 'win-64'
+DEBUG pixi_core::environment: Environment file not yet found at: "D:\\a\\pandas\\pandas\\.pixi\\envs\\py311\\conda-meta\\pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py312' on host subdir 'win-64' (host virtual packages: [__win=10.0.26100=0, __archspec=1=x86_64_v4]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [win-64]; selected 'win-64'
+DEBUG pixi_core::environment: Environment file not yet found at: "D:\\a\\pandas\\pandas\\.pixi\\envs\\py312\\conda-meta\\pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py313' on host subdir 'win-64' (host virtual packages: [__win=10.0.26100=0, __archspec=1=x86_64_v4]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [win-64]; selected 'win-64'
+DEBUG pixi_core::environment: Environment file not yet found at: "D:\\a\\pandas\\pandas\\.pixi\\envs\\py313\\conda-meta\\pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py314' on host subdir 'win-64' (host virtual packages: [__win=10.0.26100=0, __archspec=1=x86_64_v4]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [win-64]; selected 'win-64'
+[... 250 lines omitted ...]
+DEBUG pixi_config: Loading shared config from C:\ProgramData\rattler\config.toml
+DEBUG pixi_config: Loading config from C:\ProgramData\pixi\config.toml
+DEBUG pixi_config: Loading shared config from C:\Users\runneradmin\AppData\Roaming\rattler\config.toml
+DEBUG pixi_config: Loading config from C:\Users\runneradmin\AppData\Roaming\pixi\config.toml
+DEBUG pixi_config: Loading config from C:\Users\runneradmin\.pixi\config.toml
+DEBUG pixi_config: Loading config from D:\a\pandas\pandas\.pixi\config.toml
+DEBUG pixi_config: Failed to load local config: D:\a\pandas\pandas\.pixi\config.toml (error: no file was found at D:\a\pandas\pandas\.pixi\config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py311' on host subdir 'win-64' (host virtual packages: [__win=10.0.26100=0, __archspec=1=x86_64_v4]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [win-64]; selected 'win-64'
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py311' on host subdir 'win-64' (host virtual packages: [__win=10.0.26100=0, __archspec=1=x86_64_v4]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [win-64]; selected 'win-64'
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: D:\a\pandas\pandas\.pixi\envs\default\conda-meta\pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: D:\a\pandas\pandas\.pixi\envs\py311\conda-meta\pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: D:\a\pandas\pandas\.pixi\envs\py312\conda-meta\pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: D:\a\pandas\pandas\.pixi\envs\py313\conda-meta\pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: D:\a\pandas\pandas\.pixi\envs\py314\conda-meta\pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: D:\a\pandas\pandas\.pixi\envs\py315\conda-meta\pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: D:\a\pandas\pandas\.pixi\envs\no-pyarrow\conda-meta\pixi_env_prefix
+[... 28 lines omitted ...]
+DEBUG pixi_config: Loading shared config from C:\ProgramData\rattler\config.toml
+DEBUG pixi_config: Loading config from C:\ProgramData\pixi\config.toml
+DEBUG pixi_config: Loading shared config from C:\Users\runneradmin\AppData\Roaming\rattler\config.toml
+DEBUG pixi_config: Loading config from C:\Users\runneradmin\AppData\Roaming\pixi\config.toml
+DEBUG pixi_config: Loading config from C:\Users\runneradmin\.pixi\config.toml
+DEBUG pixi_config: Loading config from D:\a\pandas\pandas\.pixi\config.toml
+DEBUG pixi_config: Failed to load local config: D:\a\pandas\pandas\.pixi\config.toml (error: no file was found at D:\a\pandas\pandas\.pixi\config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py311' on host subdir 'win-64' (host virtual packages: [__win=10.0.26100=0, __archspec=1=x86_64_v4]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [win-64]; selected 'win-64'
+ INFO pixi_core::lock_file::update: the lock file is up-to-date
+Environment: py311
+Installed for: win-64
+Name                              Version       Build                        Size  Kind   Source
+_python_abi3_support              1.0           hd8ed1ab_3               7.95 KiB  conda  https://conda.anaconda.org/conda-forge
+adbc-driver-manager               1.13.0        py311h3e6a449_0        467.67 KiB  conda  https://conda.anaconda.org/conda-forge
+adbc-driver-postgresql            1.13.0        pyha770c72_0            27.37 KiB  conda  https://conda.anaconda.org/conda-forge
+adbc-driver-sqlite                1.13.0        pyha770c72_0            25.98 KiB  conda  https://conda.anaconda.org/conda-forge
+[... 715 lines omitted ...]
+        def dumps():
+            with pytest.raises(error):
+                ujson.ujson_dumps(payload)
+    
+>       assert _traced_growth(dumps, 50) < 100_000
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+pandas\tests\io\json\test_ujson.py:1398: AssertionError
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.11.18-final-0 _______________
+
+Coverage XML written to file coverage.xml
+============================ slowest 30 durations =============================
+7.68s call     pandas/tests/resample/test_resampler_grouper.py::test_tab_complete_ipython6_warning
+7.21s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[duplicated-object]
+5.33s call     pandas/tests/plotting/test_boxplot_method.py::TestDataFrameGroupByPlots::test_fontsize
+5.10s call     pandas/tests/io/parser/test_c_parser_only.py::test_low_memory_reread_iterating_read_resumes
+4.41s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-float_na_values]
+4.23s call     pandas/tests/frame/test_api.py::TestDataFrameMisc::test_tab_complete_warning[Series]
+4.21s call     pandas/tests/io/parser/test_parallel_read.py::test_parallel_read_many_chunks_per_worker
+3.00s call     pandas/tests/indexing/test_loc.py::TestLocBooleanLabelsAndSlices::test_loc_bool_slice_raises[nullable_bool-Series]
+2.98s call     pandas/tests/io/parser/test_c_parser_only.py::test_low_memory_codecs_reader_not_reread
+2.83s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-category]
+2.74s call     pandas/tests/test_common.py::test_import_initializes_c_apis_and_options[normal]
+2.16s call     pandas/tests/groupby/test_apply.py::test_group_apply_once_per_group[GH12155]
+2.09s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-na_values]
+1.82s call     pandas/tests/frame/test_subclass.py::TestDataFrameSubclassing::test_corrwith
+1.82s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[4-False]
+1.73s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[4-True]
+1.71s call     pandas/tests/io/test_pickle.py::test_pickles
+1.68s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-parse_dates_fallback]
+1.61s call     pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorr::test_corr_scipy_method[kendall]
+1.37s call     pandas/tests/indexes/test_base.py::TestIndex::test_tab_complete_warning
+1.14s call     pandas/tests/frame/methods/test_info.py::test_info_verbose_with_counts_spacing[10001- #      Column  Non-Null Count  Dtype  ----     ------  --------------  -----  - 0      0       3 non-null      float64- 10000  10000   3 non-null      float64]
+1.01s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[7-True]
+0.94s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[7-False]
+0.89s setup    pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_excel_010_hemstring[False-2-1-False-odf-.ods]
+0.76s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[get_indexer_non_unique]
+0.73s call     pandas/tests/plotting/frame/test_frame.py::TestDataFramePlots::test_errorbar_timeseries[bar]
+0.72s call     pandas/tests/plotting/frame/test_frame.py::TestDataFramePlots::test_errorbar_timeseries[barh]
+0.69s call     pandas/tests/io/excel/test_readers.py::TestReaders::test_read_excel_multiindex[('odf', '.ods')]
+0.67s call     pandas/tests/io/json/test_ujson.py::test_to_json_datetime64_scalar_frees_dtype
+0.66s call     pandas/tests/plotting/test_misc.py::TestDataFramePlots::test_scatter_matrix_axis[True]
+=========================== short test summary info ===========================
+FAILED pandas/tests/io/json/test_ujson.py::test_encode_failure_frees_grown_buffer[1j-TypeError] - AssertionError
+== 1 failed, 255751 passed, 8027 skipped, 1286 xfailed in 1641.22s (0:27:21) ==
+##[error]Process completed with exit code 1.
+##[end-action id=__self_2.__run;outcome=failure;conclusion=failure;duration_ms=1675123]
+Post job cleanup.
+##[start-action display=Install py311;id=__b781d0ff-ddac-46f5-aeb3-030cd401f10b.__prefix-dev_setup-pixi]
+Post job cleanup.
+##[end-action id=__b781d0ff-ddac-46f5-aeb3-030cd401f10b.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=417]
+Post job cleanup.
+[command]"C:\Program Files\Git\bin\git.exe" version
+git version 2.56.1.windows.1
+Temporarily overriding HOME='D:\a\_temp\58d59973-0308-4832-af2a-e88c878b0ab5' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[... 11 lines omitted ...]

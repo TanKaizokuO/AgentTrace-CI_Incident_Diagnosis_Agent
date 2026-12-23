@@ -1,0 +1,184 @@
+=== job: check | lint / check for typos | failed step: Run uv run --only-group typos typos ===
+[... 373 lines omitted ...]
+cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-unknown-5939956f98475e056eb40fa3667e6069b7782d623578a243fdee0e8101786673
+##[end-action id=__self.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=1812]
+##[start-action display=Set up toolchain group;id=__self.__run]
+##[end-action id=__self.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[group]Run uv run --only-group typos typos
+uv run --only-group typos typos
+shell: /usr/bin/bash -e {0}
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_NET_RETRY: 10
+  CARGO_TERM_COLOR: always
+  HAWK_VERSION: 0.1.18
+  RUSTUP_MAX_RETRIES: 10
+  UV_LOCKED: 1
+  UV_PYTHON_DOWNLOADS_JSON_URL: /home/runner/work/uv/uv/crates/uv-python-managed/download-metadata.json
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+##[endgroup]
+Downloading cpython-3.14.11-linux-x86_64-gnu (download) (31.2MiB)
+ Downloaded cpython-3.14.11-linux-x86_64-gnu (download)
+Using CPython 3.14.11
+Creating virtual environment at: .venv
+Downloading typos (7.4MiB)
+ Downloaded typos
+Installed 1 package in 0.83ms
+error: `unparseable` should be `unparsable`
+    ╭▸ ./crates/uv-project-commands/src/add.rs:445:68
+    │
+445 │                     // The lock operation warns and regenerates an unparseable lockfile.
+    ╰╴                                                                   ━━━━━━━━━━━
+##[error]Process completed with exit code 2.
+Post job cleanup.
+##[start-action display=Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951;id=__e841e92b-a2d2-430b-b511-baaeec2ddbe8.__astral-sh_setup-uv]
+##[end-action id=__e841e92b-a2d2-430b-b511-baaeec2ddbe8.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+Post job cleanup.
+[... 15 lines omitted ...]
+
+=== job: test / cargo test on macos | failed step: Cargo test ===
+[... 3630 lines omitted ...]
+        PASS [   0.162s] (2704/5567) uv::sync sync::sync_lockfile_incompatible_python
+        PASS [   0.152s] (2705/5567) uv::sync sync::sync_lockfile_non_project_workspace
+        PASS [   0.198s] (2706/5567) uv::sync sync::sync_lockfile_group_python_requirement
+        PASS [   0.193s] (2707/5567) uv::sync sync::sync_lockfile_python_selection
+        PASS [   0.150s] (2708/5567) uv::sync sync::sync_lockfile_without_workspace_sources
+        PASS [   0.181s] (2709/5567) uv::sync sync::sync_lockfile_selected_member_default_groups
+        FAIL [   0.385s] (2710/5567) uv::sync sync::sync_json_replaces_unusable_lockfile
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: sync_json_replaces_unusable_lockfile
+    Source: crates/uv/tests/sync/sync.rs:2210
+    ────────────────────────────────────────────────────────────────────────────────
+    Expression: snapshot
+    ────────────────────────────────────────────────────────────────────────────────
+[... 38 lines omitted ...]
+       35       │-warning: Failed to validate existing lockfile
+       36       │-  cause: Could not parse absolute URL `https://[invalid/simple` as a valid URL
+       37       │-  cause: invalid IPv6 address
+       38       │-Resolved 1 package in [TIME]
+       39       │-Checked in [TIME]
+       40       │-Would make no changes
+              4 │+error: Could not parse absolute URL `https://[invalid/simple` as a valid URL
+              5 │+  cause: invalid IPv6 address
+    ────────────┴───────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test sync::sync_json_replaces_unusable_lockfile ... FAILED
+
+    failures:
+
+    ---- sync::sync_json_replaces_unusable_lockfile stdout ----
+    ---- sync::sync_json_replaces_unusable_lockfile stderr ----
+
+
+    failures:
+        sync::sync_json_replaces_unusable_lockfile
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 343 filtered out; finished in 0.38s
+    
+  stderr ───
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit status: 2
+    ----- stdout -----
+
+    ----- stderr -----
+    warning: The `--output-format json` option is experimental and the schema may change without warning. Pass `--preview-features json-output` to disable this warning.
+    error: Could not parse absolute URL `https://[invalid/simple` as a valid URL
+      cause: invalid IPv6 address
+
+    ────────────────────────────────────────────────────────────────────────────────
+
+
+    thread 'main' (138561) panicked at /Users/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.49.0/src/runtime.rs:734:13:
+    snapshot assertion for 'sync_json_replaces_unusable_lockfile' failed in line 2210
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: insta::runtime::assert_snapshot
+       3: <sync::sync::sync_json_replaces_unusable_lockfile::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+        PASS [   0.190s] (2711/5567) uv::sync sync::sync_lockfile_workspace_members
+[... 2857 lines omitted ...]
+────────────
+     Summary [ 127.860s] 5567 tests run: 5566 passed (4 slow), 1 failed, 1 skipped
+        SLOW [  11.510s] ( 608/5567) uv::python python_install::python_install_armv7
+        SLOW [  16.403s] (1087/5567) uv::python python_install::python_install_prerelease_specific
+        SLOW [  11.536s] (1529/5567) uv::python python_upgrade::python_upgrade_without_version
+        SLOW [  10.035s] (1562/5567) uv::pip_install pip_install::abi_compatibility_on_debug_python
+        FAIL [   0.385s] (2710/5567) uv::sync sync::sync_json_replaces_unusable_lockfile
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: sync_json_replaces_unusable_lockfile
+    Source: crates/uv/tests/sync/sync.rs:2210
+    ────────────────────────────────────────────────────────────────────────────────
+    Expression: snapshot
+    ────────────────────────────────────────────────────────────────────────────────
+[... 38 lines omitted ...]
+       35       │-warning: Failed to validate existing lockfile
+       36       │-  cause: Could not parse absolute URL `https://[invalid/simple` as a valid URL
+       37       │-  cause: invalid IPv6 address
+       38       │-Resolved 1 package in [TIME]
+       39       │-Checked in [TIME]
+       40       │-Would make no changes
+              4 │+error: Could not parse absolute URL `https://[invalid/simple` as a valid URL
+              5 │+  cause: invalid IPv6 address
+    ────────────┴───────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test sync::sync_json_replaces_unusable_lockfile ... FAILED
+
+    failures:
+
+    ---- sync::sync_json_replaces_unusable_lockfile stdout ----
+    ---- sync::sync_json_replaces_unusable_lockfile stderr ----
+
+
+    failures:
+        sync::sync_json_replaces_unusable_lockfile
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 343 filtered out; finished in 0.38s
+    
+  stderr ───
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit status: 2
+    ----- stdout -----
+
+    ----- stderr -----
+    warning: The `--output-format json` option is experimental and the schema may change without warning. Pass `--preview-features json-output` to disable this warning.
+    error: Could not parse absolute URL `https://[invalid/simple` as a valid URL
+      cause: invalid IPv6 address
+
+    ────────────────────────────────────────────────────────────────────────────────
+
+
+    thread 'main' (138561) panicked at /Users/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.49.0/src/runtime.rs:734:13:
+    snapshot assertion for 'sync_json_replaces_unusable_lockfile' failed in line 2210
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: insta::runtime::assert_snapshot
+       3: <sync::sync::sync_json_replaces_unusable_lockfile::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+error: test run failed
+##[error]Process completed with exit code 100.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pending-snapshots-macos
+  path: pending-snapshots/
+  if-no-files-found: ignore
+  include-hidden-files: true
+  retention-days: 14
+  compression-level: 6
+[... 94 lines omitted ...]

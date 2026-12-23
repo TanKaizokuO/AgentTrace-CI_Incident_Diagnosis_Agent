@@ -1,0 +1,41 @@
+=== job: check / lint / clippy on windows | failed step: Clippy ===
+[... 810 lines omitted ...]
+    |
+226 |     ) -> Result<Self, PythonSelectionError> {
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   ::: crates\uv-python-discovery\src\selection_error.rs:57:5
+    |
+ 57 |     Python(#[from] crate::Error),
+    |     ---------------------------- the largest variant contains at least 128 bytes
+    |
+    = help: try reducing the size of `selection_error::PythonSelectionError`, for example by boxing large elements or replacing it with `Box<selection_error::PythonSelectionError>`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#result_large_err
+
+warning: the `Err`-variant returned from this function is very large
+   --> crates\uv-python-discovery\src\script.rs:412:10
+    |
+412 |     ) -> Result<Self, PythonSelectionError> {
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   ::: crates\uv-python-discovery\src\selection_error.rs:57:5
+    |
+ 57 |     Python(#[from] crate::Error),
+    |     ---------------------------- the largest variant contains at least 128 bytes
+    |
+    = help: try reducing the size of `selection_error::PythonSelectionError`, for example by boxing large elements or replacing it with `Box<selection_error::PythonSelectionError>`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#result_large_err
+
+    Checking uv-lock v0.0.110 (D:\uv\crates\uv-lock)
+error: `uv-python-discovery` (lib) generated 13 warnings
+error: warnings are denied by `build.warnings` configuration
+warning: build failed, waiting for other jobs to finish...
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[start-action display=Track workspace artifacts;id=__be9dc20a-c8d7-498a-8082-aaa7dcab71cf.__selfRepository_2]
+##[end-action id=__be9dc20a-c8d7-498a-8082-aaa7dcab71cf.__selfRepository_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Restore build input timestamps;id=__be9dc20a-c8d7-498a-8082-aaa7dcab71cf.__selfRepository]
+##[end-action id=__be9dc20a-c8d7-498a-8082-aaa7dcab71cf.__selfRepository;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Restore Rust workspace cache;id=__be9dc20a-c8d7-498a-8082-aaa7dcab71cf.cache]
+##[end-action id=__be9dc20a-c8d7-498a-8082-aaa7dcab71cf.cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+[... 17 lines omitted ...]

@@ -1,0 +1,277 @@
+=== job: test / cargo test on windows 1 of 3 | failed step: Cargo test ===
+[... 1101 lines omitted ...]
+        SKIP [         ] (─────────) uv::build build::build_sdist_wheel
+        SKIP [         ] (─────────) uv::build build::build_sha
+        SKIP [         ] (─────────) uv::build build::build_source_path_ignores_workspace_build_constraint_dependencies
+        PASS [   0.732s] (  13/1694) uv::build build::build_fast_path_exact_pin
+        SKIP [         ] (─────────) uv::build build::build_transitive_url_build_requirement_hashes
+        SKIP [         ] (─────────) uv::build build::build_unconfigured_setuptools
+        FAIL [   0.954s] (  14/1694) uv::python python_find::python_find_centralized_project_environment
+  stdout ───
+
+    running 1 test
+    test python_find::python_find_centralized_project_environment ... FAILED
+
+    failures:
+
+    ---- python_find::python_find_centralized_project_environment stdout ----
+    ---- python_find::python_find_centralized_project_environment stderr ----
+
+
+    failures:
+        python_find::python_find_centralized_project_environment
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 196 filtered out; finished in 0.95s
+    
+  stderr ───
+    Error: failed to remove directory `D:\uv-tmp\uv\tests\.tmpBkREwb\temp\project\.venv`: The directory is not empty. (os error 145)
+
+    Stack backtrace:
+       0: std::backtrace_rs::backtrace::win64::trace
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\..\..\backtrace\src\backtrace\win64.rs:85
+       1: std::backtrace_rs::backtrace::trace_unsynchronized
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\..\..\backtrace\src\backtrace\mod.rs:66
+       2: std::backtrace::Backtrace::create
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\backtrace.rs:331
+       3: std::backtrace::Backtrace::capture
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\backtrace.rs:296
+       4: <anyhow::Error as core::convert::From<core::io::error::Error>>::from
+       5: python::venv::verify_pyvenv_cfg::{closure#1}::type_name_of_val::<python::venv::verify_pyvenv_cfg::{closure#1}::f>
+       6: core::ops::function::FnOnce::call_once
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\ops\function.rs:250
+       7: test::__rust_begin_short_backtrace<enum2$<core::result::Result<tuple$<>,alloc::string::String> >,enum2$<core::result::Result<tuple$<>,alloc::string::String> > (*)()>
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:701
+       8: test::run_test_in_spawned_subprocess
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:828
+       9: test::test_main_env_args_abort
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:226
+[... 14 lines omitted ...]
+                 at D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+      19: __scrt_common_main_seh
+                 at D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+      20: BaseThreadInitThunk
+      21: RtlUserThreadStart
+
+    thread 'main' (7400) panicked at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:829:9:
+    the test returned a termination value with a non-zero status code (1) which indicates a failure
+    stack backtrace:
+       0: std::panicking::panic_handler
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:676
+       1: core::panicking::panic_fmt
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:80
+       2: core::panicking::panic_display
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:259
+       3: test::run_test_in_spawned_subprocess
+[... 4987 lines omitted ...]
+    ---- python_find::python_find_centralized_project_environment stderr ----
+
+
+    failures:
+        python_find::python_find_centralized_project_environment
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 196 filtered out; finished in 0.95s
+    
+  stderr ───
+    Error: failed to remove directory `D:\uv-tmp\uv\tests\.tmpBkREwb\temp\project\.venv`: The directory is not empty. (os error 145)
+
+    Stack backtrace:
+       0: std::backtrace_rs::backtrace::win64::trace
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\..\..\backtrace\src\backtrace\win64.rs:85
+       1: std::backtrace_rs::backtrace::trace_unsynchronized
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\..\..\backtrace\src\backtrace\mod.rs:66
+       2: std::backtrace::Backtrace::create
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\backtrace.rs:331
+       3: std::backtrace::Backtrace::capture
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\backtrace.rs:296
+       4: <anyhow::Error as core::convert::From<core::io::error::Error>>::from
+       5: python::venv::verify_pyvenv_cfg::{closure#1}::type_name_of_val::<python::venv::verify_pyvenv_cfg::{closure#1}::f>
+       6: core::ops::function::FnOnce::call_once
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\ops\function.rs:250
+       7: test::__rust_begin_short_backtrace<enum2$<core::result::Result<tuple$<>,alloc::string::String> >,enum2$<core::result::Result<tuple$<>,alloc::string::String> > (*)()>
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:701
+       8: test::run_test_in_spawned_subprocess
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:828
+       9: test::test_main_env_args_abort
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:226
+[... 7 lines omitted ...]
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:541
+      15: std::panic::catch_unwind
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panic.rs:359
+      16: std::rt::lang_start_internal
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\rt.rs:171
+      17: std::rt::lang_start::<std::process::ExitCode>
+      18: invoke_main
+                 at D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+      19: __scrt_common_main_seh
+                 at D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+      20: BaseThreadInitThunk
+      21: RtlUserThreadStart
+
+    thread 'main' (7400) panicked at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:829:9:
+    the test returned a termination value with a non-zero status code (1) which indicates a failure
+    stack backtrace:
+       0: std::panicking::panic_handler
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:676
+       1: core::panicking::panic_fmt
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:80
+       2: core::panicking::panic_display
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:259
+       3: test::run_test_in_spawned_subprocess
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:829
+       4: test::test_main_env_args_abort
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test\src\lib.rs:226
+       5: python::main
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+error: test run failed
+##[error]Process completed with exit code 100.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pending-snapshots-windows-1
+  path: pending-snapshots/
+  if-no-files-found: ignore
+  include-hidden-files: true
+  retention-days: 14
+  compression-level: 6
+[... 98 lines omitted ...]
+
+=== job: test / cargo test on linux | failed step: Cargo test ===
+[... 4340 lines omitted ...]
+        PASS [   0.371s] (3321/6744) uv::project tree::script
+        PASS [   0.181s] (3322/6744) uv::python python_find::python_find_default_arch
+        PASS [   0.202s] (3323/6744) uv::python python_find::python_default_arch_existing_environment
+        PASS [   0.226s] (3324/6744) uv::python python_find::python_find_equal
+        PASS [   0.284s] (3325/6744) uv::project tree::workspace_dev
+        PASS [   0.037s] (3326/6744) uv::python python_find::python_find_script_interpreter_error_chain
+        FAIL [   0.270s] (3327/6744) uv::python python_find::python_find_centralized_project_environment
+  stdout ───
+
+    running 1 test
+    test python_find::python_find_centralized_project_environment ... FAILED
+
+    failures:
+
+    ---- python_find::python_find_centralized_project_environment stdout ----
+    ---- python_find::python_find_centralized_project_environment stderr ----
+
+
+    failures:
+        python_find::python_find_centralized_project_environment
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 227 filtered out; finished in 0.27s
+    
+  stderr ───
+    Error: failed to rename file from /tmp/uv/tests/.tmpDFgz1W/temp/project/.tmpfA7raP to /tmp/uv/tests/.tmpDFgz1W/temp/project/.venv: Is a directory (os error 21)
+
+    Stack backtrace:
+       0: <anyhow::Error as core::convert::From<core::io::error::Error>>::from
+       1: <python::python_find::python_find_centralized_project_environment::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+       2: test::__rust_begin_short_backtrace::<core::result::Result<(), alloc::string::String>, fn() -> core::result::Result<(), alloc::string::String>>
+       3: test::run_test_in_spawned_subprocess
+       4: test::test_main_env_args_abort
+       5: python::main
+       6: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> std::process::ExitCode, std::process::ExitCode>
+       7: std::rt::lang_start::<std::process::ExitCode>::{closure#0}
+       8: std::rt::lang_start_internal
+       9: std::rt::lang_start::<std::process::ExitCode>
+      10: <unknown>
+      11: __libc_start_main
+      12: _start
+
+    thread 'main' (137585) panicked at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test/src/lib.rs:829:9:
+    the test returned a termination value with a non-zero status code (1) which indicates a failure
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: test::run_test_in_spawned_subprocess
+       3: test::test_main_env_args_abort
+       4: python::main
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+[... 3481 lines omitted ...]
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 227 filtered out; finished in 0.27s
+    
+  stderr ───
+    Error: failed to rename file from /tmp/uv/tests/.tmpDFgz1W/temp/project/.tmpfA7raP to /tmp/uv/tests/.tmpDFgz1W/temp/project/.venv: Is a directory (os error 21)
+
+    Stack backtrace:
+       0: <anyhow::Error as core::convert::From<core::io::error::Error>>::from
+       1: <python::python_find::python_find_centralized_project_environment::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+       2: test::__rust_begin_short_backtrace::<core::result::Result<(), alloc::string::String>, fn() -> core::result::Result<(), alloc::string::String>>
+       3: test::run_test_in_spawned_subprocess
+       4: test::test_main_env_args_abort
+       5: python::main
+       6: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> std::process::ExitCode, std::process::ExitCode>
+       7: std::rt::lang_start::<std::process::ExitCode>::{closure#0}
+       8: std::rt::lang_start_internal
+       9: std::rt::lang_start::<std::process::ExitCode>
+      10: <unknown>
+      11: __libc_start_main
+      12: _start
+
+    thread 'main' (137585) panicked at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test/src/lib.rs:829:9:
+    the test returned a termination value with a non-zero status code (1) which indicates a failure
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: test::run_test_in_spawned_subprocess
+       3: test::test_main_env_args_abort
+       4: python::main
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+        FAIL [   0.216s] (3562/6744) uv::sync centralized_project_envs::sync_centralized_env_read_only_cache_bucket
+  stdout ───
+
+    running 1 test
+    test centralized_project_envs::sync_centralized_env_read_only_cache_bucket ... FAILED
+
+    failures:
+
+    ---- centralized_project_envs::sync_centralized_env_read_only_cache_bucket stdout ----
+    ---- centralized_project_envs::sync_centralized_env_read_only_cache_bucket stderr ----
+
+
+    failures:
+        centralized_project_envs::sync_centralized_env_read_only_cache_bucket
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 368 filtered out; finished in 0.21s
+    
+  stderr ───
+    Error: failed to remove file `/tmp/uv/tests/.tmpmWvyu3/cache/environments-v2/project-current-baf0688d401027bd`: No such file or directory (os error 2)
+
+    Stack backtrace:
+       0: <anyhow::Error as core::convert::From<core::io::error::Error>>::from
+       1: <sync::centralized_project_envs::sync_centralized_env_read_only_cache_bucket::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+       2: test::__rust_begin_short_backtrace::<core::result::Result<(), alloc::string::String>, fn() -> core::result::Result<(), alloc::string::String>>
+       3: test::run_test_in_spawned_subprocess
+       4: test::test_main_env_args_abort
+       5: sync::main
+       6: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> std::process::ExitCode, std::process::ExitCode>
+       7: std::rt::lang_start::<std::process::ExitCode>::{closure#0}
+       8: std::rt::lang_start_internal
+       9: std::rt::lang_start::<std::process::ExitCode>
+      10: <unknown>
+      11: __libc_start_main
+      12: _start
+
+    thread 'main' (146387) panicked at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/test/src/lib.rs:829:9:
+    the test returned a termination value with a non-zero status code (1) which indicates a failure
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: test::run_test_in_spawned_subprocess
+       3: test::test_main_env_args_abort
+       4: sync::main
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+error: test run failed
+##[error]Process completed with exit code 100.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pending-snapshots-linux
+  path: pending-snapshots/
+  if-no-files-found: ignore
+  include-hidden-files: true
+  retention-days: 14
+  compression-level: 6
+[... 80 lines omitted ...]

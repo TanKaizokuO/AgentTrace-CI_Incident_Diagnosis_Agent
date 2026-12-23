@@ -2,18 +2,19 @@
 
 An incident-triage agent that reads GitHub issues, CI logs and a runbook, then proposes a diagnosis. Every change to it will be scored against a labelled golden dataset in CI before it can merge. The plan is in [`PLAN.md`](PLAN.md).
 
-> **Status:** milestone M0 (skeleton). **There is no agent yet.**
+> **Status:** milestone M0 (skeleton) done, M1 (golden dataset) waiting for labels. **There is no agent yet.**
 
 ## What works
 
 - A Python package with typed settings and a model-provider interface with a scripted fake.
 - A local Compose stack: Postgres with pgvector, Redis, and self-hosted Langfuse.
 - CI: lint, format, types, tests and a Compose file check. It needs no model or API key.
-- A list of candidate [dataset sources](docs/dataset-sources.md), not yet labelled.
+- A list of candidate [dataset sources](docs/dataset-sources.md).
+- A read-only collector, saved candidate incidents under [`evals/candidates/`](evals/candidates), a golden-file schema and validator, a [labelling guide](evals/LABELLING.md) and a [draft runbook](docs/runbook.md). **Nothing is labelled yet**, so there is no `evals/golden.jsonl`.
 
 ## What does not work yet
 
-The agent, the two MCP servers, guardrails, the golden dataset, evals, the CI eval gate, tracing, the semantic cache, the HTTP API, and any live model provider. No metric has been measured.
+The agent, the two MCP servers, guardrails, the labelled golden dataset, evals, the CI eval gate, tracing, the semantic cache, the HTTP API, and any live model provider. No metric has been measured.
 
 ## Run it
 

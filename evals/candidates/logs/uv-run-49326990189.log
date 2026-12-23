@@ -1,0 +1,129 @@
+=== job: review | security / security review | failed step: Review pull request ===
+[... 1977 lines omitted ...]
++        r#"group = "demos", marker = "sys_platform == 'linux'""#,
++    ))?;
++    uv_snapshot!(context.filters(), context.lock().arg("--check"), @"
++    exit_code: 1 (failure)
++    ----- stderr -----
++    Resolved 3 packages in [TIME]
++    error: The lockfile at `uv.lock` needs to be updated, but `--check` was provided.
++      cause: Resolved dependencies for `project==0.1.0` differ; changed: six==1.0.0
++
++    hint: To update the lockfile, run `uv lock`.
++    ");
++
++    Ok(())
++}
++
+ /// Reuse a metadata-free lock when a conflicting group contains a package with and without an extra.
+[... 868 lines omitted ...]
++        r#"group = "demos", marker = "sys_platform == 'linux'""#,
++    ))?;
++    uv_snapshot!(context.filters(), context.lock().arg("--check"), @"
++    exit_code: 1 (failure)
++    ----- stderr -----
++    Resolved 3 packages in [TIME]
++    error: The lockfile at `uv.lock` needs to be updated, but `--check` was provided.
++      cause: Resolved dependencies for `project==0.1.0` differ; changed: six==1.0.0
++
++    hint: To update the lockfile, run `uv lock`.
++    ");
++
++    Ok(())
++}
++
+ /// Reuse a metadata-free lock when a conflicting group contains a package with and without an extra.
+[... 3532 lines omitted ...]
+        r#"group = "rocm", marker = "sys_platform != 'linux' and python_version < '3.14'""#,
+    ))?;
+    uv_snapshot!(context.filters(), context.lock().arg("--check"), @"
+    exit_code: 1 (failure)
+    ----- stderr -----
+    Resolved 4 packages in [TIME]
+    error: The lockfile at `uv.lock` needs to be updated, but `--check` was provided.
+      cause: Resolved dependencies for `project==0.1.0` differ; changed: `torch==1.0.0`, `torch==1.0.0+cpu`, `torch==1.0.0+rocm`
+
+    hint: To update the lockfile, run `uv lock`.
+    ");
+
+    Ok(())
+}
+
+/// Both extras and the constraint use the CPU index on macOS. On Linux, only
+[... 2257 lines omitted ...]
+
+    pyproject_toml.write_str(&project.replace("linux", "win32"))?;
+    uv_snapshot!(context.filters(), context.lock().arg("--check"), @"
+    exit_code: 1 (failure)
+    ----- stderr -----
+    Resolved 3 packages in [TIME]
+    error: The lockfile at `uv.lock` needs to be updated, but `--check` was provided.
+      cause: Resolved dependencies for `project==0.1.0` differ; changed: `torch==1.0.0`, `torch==1.0.0+cpu`
+
+    hint: To update the lockfile, run `uv lock`.
+    ");
+
+    Ok(())
+}
+
+/// The member requests torch on Windows in its CPU group, but its unscoped pin
+[... 62 lines omitted ...]
+
+    uv_snapshot!(context.filters(), context.lock()
+        .args(["--no-sources-package", "torch", "--check"]), @"
+    exit_code: 1 (failure)
+    ----- stderr -----
+    Resolved 2 packages in [TIME]
+    error: The lockfile at `uv.lock` needs to be updated, but `--check` was provided.
+      cause: Resolved dependencies for `project==0.1.0` differ; removed: torch==1.0.0+cpu
+
+    hint: To update the lockfile, run `uv lock`.
+    ");
+
+    Ok(())
+}
+
+/// When the root and a Git dependency both pin torch to the CPU index,
+[... 2454 lines omitted ...]
+                }
+
+                for dependency in dependencies {
+                    let target = self.lock.package(dependency.index);
+                    if let Some(mismatch) = self.check_constraints(target, |constraint| {
+                        let marker = self.constraint_marker(
+                            constraint,
+                            context,
+                            package,
+                            requires_dist,
+                            &target.id.name,
+
+ERROR: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.
+ERROR: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.
+tokens used
+124,954
+
+::***::
+/home/runner/work/_actions/openai/codex-action/306c6a196a99dcc6582530c396a19d2672d5e9ec/dist/main.js:25066
+              new Error(
+              ^
+
+Error: /usr/bin/sudo exited with code 1
+    at ChildProcess.<anonymous> (/home/runner/work/_actions/openai/codex-action/306c6a196a99dcc6582530c396a19d2672d5e9ec/dist/main.js:25066:15)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:28)
+    at maybeClose (node:internal/child_process:1172:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:335:5)
+
+Node.js v24.22.1
+##[error]Process completed with exit code 1.
+##[end-action id=review.run_codex;outcome=failure;conclusion=failure;duration_ms=255235]
+##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+with:
+  name: codex-thread-pull-request-security-review-49326990189-1
+  path: /home/runner/work/_temp/pull-request-review/codex/sessions
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+[... 71 lines omitted ...]

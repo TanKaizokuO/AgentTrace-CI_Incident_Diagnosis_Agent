@@ -1,0 +1,38 @@
+=== job: Type Checking | failed step: Typing Checks ===
+[... 1526 lines omitted ...]
+- hook id: mypy
+- duration: 20.07s
+- exit code: 1
+
+pandas/tests/arrays/test_datetimelike.py:1519: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/test_parallel_read.py:2034: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/arrays/arrow/test_string.py:923: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/common/test_read_errors.py:376: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/frame/test_constructors.py:1959: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/core/reshape/tile.py:435: error: No overload variant of "int" matches argument type "object"  [call-overload]
+pandas/core/reshape/tile.py:435: note: Possible overload variants:
+pandas/core/reshape/tile.py:435: note:     def int(str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc = ..., /) -> int
+pandas/core/reshape/tile.py:435: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+pandas/tests/extension/base/methods.py:983: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:993: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:994: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:1001: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Found 1 error in 1 file (checked 1490 source files)
+
+mypy (stubtest)..........................................................Failed
+- hook id: stubtest
+- duration: 31.51s
+- exit code: 1
+
+error: not checking stubs due to mypy build errors:
+pandas/core/reshape/tile.py:435: error: No overload variant of "int" matches argument type "object"  [call-overload]
+pandas/core/reshape/tile.py:435: note: Possible overload variants:
+pandas/core/reshape/tile.py:435: note:     def int(str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc = ..., /) -> int
+pandas/core/reshape/tile.py:435: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[start-action display=Install typing;id=__67727ff9-f020-4ea2-bdaf-496535cde91c.__prefix-dev_setup-pixi]
+Post job cleanup.
+##[end-action id=__67727ff9-f020-4ea2-bdaf-496535cde91c.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=76]
+[... 16 lines omitted ...]

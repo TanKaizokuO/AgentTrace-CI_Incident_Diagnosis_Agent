@@ -1,0 +1,292 @@
+=== job: test / cargo test on linux | failed step: Cargo test ===
+[... 3389 lines omitted ...]
+        PASS [   0.719s] (2370/6791) uv::pip_install pip_install::install_requirements_basic_auth_from_keyring_trailing_whitespace
+        PASS [   0.127s] (2371/6791) uv::pip_install pip_install::invalid_pyproject_toml_project_schema
+        PASS [   0.142s] (2372/6791) uv::pip_install pip_install::invalid_pyproject_toml_exclude_newer_index
+        PASS [   0.117s] (2373/6791) uv::pip_install pip_install::invalid_python_version
+        PASS [   0.136s] (2374/6791) uv::pip_install pip_install::invalid_pyproject_toml_syntax
+        PASS [   0.104s] (2375/6791) uv::pip_install pip_install::invalid_toml_filename
+        FAIL [   0.738s] (2376/6791) uv::pip_install pip_install::install_script_with_symlinked_lib
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: install_script_with_symlinked_lib
+    Source: crates/uv/tests/pip_install/pip_install.rs:12255
+    ────────────────────────────────────────────────────────────────────────────────
+    Expression: snapshot
+    ────────────────────────────────────────────────────────────────────────────────
+[... 2 lines omitted ...]
+    ────────────┬───────────────────────────────────────────────────────────────────
+        1       │-exit_code: 2 (failure)
+              1 │+exit_code: 0 (success)
+        2     2 │ ----- stderr -----
+        3     3 │ Resolved 1 package in [TIME]
+        4     4 │ Prepared 1 package in [TIME]
+        5       │-error: Failed to install: black-0.1.0-py3-none-any.whl (black==0.1.0 (from file://[WORKSPACE]/test/packages/black_editable))
+        6       │-  cause: failed to query metadata of file `[VENV]/bin/black`: No such file or directory (os error 2)
+              5 │+Installed 1 package in [TIME]
+              6 │+ + black==0.1.0 (from file://[WORKSPACE]/test/packages/black_editable)
+    ────────────┴───────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test pip_install::install_script_with_symlinked_lib ... FAILED
+
+    failures:
+[... 2 lines omitted ...]
+    ---- pip_install::install_script_with_symlinked_lib stderr ----
+
+
+    failures:
+        pip_install::install_script_with_symlinked_lib
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 496 filtered out; finished in 0.73s
+    
+  stderr ───
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit status: 0
+    ----- stdout -----
+
+    ----- stderr -----
+[... 2 lines omitted ...]
+    Installed 1 package in 1ms
+     + black==0.1.0 (from file:///home/runner/work/uv/uv/test/packages/black_editable)
+
+    ────────────────────────────────────────────────────────────────────────────────
+
+
+    thread 'main' (93284) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.49.0/src/runtime.rs:734:13:
+    snapshot assertion for 'install_script_with_symlinked_lib' failed in line 12255
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: insta::runtime::assert_snapshot
+       3: <pip_install::pip_install::install_script_with_symlinked_lib::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+        PASS [   0.452s] (2377/6791) uv::pip_install pip_install::install_with_dependencies_from_script
+[... 4413 lines omitted ...]
+        PASS [   0.043s] (6788/6791) uv-keyring::threading test_create_then_move
+        PASS [   0.847s] (6789/6791) uv-installer installer::tests::disabled_installer_name
+        PASS [   0.847s] (6790/6791) uv-installer installer::tests::custom_installer_name
+        PASS [   0.853s] (6791/6791) uv-installer installer::tests::default_installer_name
+────────────
+     Summary [  82.679s] 6791 tests run: 6790 passed, 1 failed, 4 skipped
+        FAIL [   0.738s] (2376/6791) uv::pip_install pip_install::install_script_with_symlinked_lib
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: install_script_with_symlinked_lib
+    Source: crates/uv/tests/pip_install/pip_install.rs:12255
+    ────────────────────────────────────────────────────────────────────────────────
+    Expression: snapshot
+    ────────────────────────────────────────────────────────────────────────────────
+[... 2 lines omitted ...]
+    ────────────┬───────────────────────────────────────────────────────────────────
+        1       │-exit_code: 2 (failure)
+              1 │+exit_code: 0 (success)
+        2     2 │ ----- stderr -----
+        3     3 │ Resolved 1 package in [TIME]
+        4     4 │ Prepared 1 package in [TIME]
+        5       │-error: Failed to install: black-0.1.0-py3-none-any.whl (black==0.1.0 (from file://[WORKSPACE]/test/packages/black_editable))
+        6       │-  cause: failed to query metadata of file `[VENV]/bin/black`: No such file or directory (os error 2)
+              5 │+Installed 1 package in [TIME]
+              6 │+ + black==0.1.0 (from file://[WORKSPACE]/test/packages/black_editable)
+    ────────────┴───────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test pip_install::install_script_with_symlinked_lib ... FAILED
+
+    failures:
+[... 2 lines omitted ...]
+    ---- pip_install::install_script_with_symlinked_lib stderr ----
+
+
+    failures:
+        pip_install::install_script_with_symlinked_lib
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 496 filtered out; finished in 0.73s
+    
+  stderr ───
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit status: 0
+    ----- stdout -----
+
+    ----- stderr -----
+    Resolved 1 package in 6ms
+    Prepared 1 package in 300ms
+    Installed 1 package in 1ms
+     + black==0.1.0 (from file:///home/runner/work/uv/uv/test/packages/black_editable)
+
+    ────────────────────────────────────────────────────────────────────────────────
+
+
+    thread 'main' (93284) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.49.0/src/runtime.rs:734:13:
+    snapshot assertion for 'install_script_with_symlinked_lib' failed in line 12255
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: insta::runtime::assert_snapshot
+       3: <pip_install::pip_install::install_script_with_symlinked_lib::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+error: test run failed
+##[error]Process completed with exit code 100.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pending-snapshots-linux
+  path: pending-snapshots/
+  if-no-files-found: ignore
+  include-hidden-files: true
+  retention-days: 14
+  compression-level: 6
+[... 91 lines omitted ...]
+
+=== job: review / code quality / report | failed step: Publish review findings ===
+[... 98 lines omitted ...]
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/uv/uv/.git.path /home/runner/work/_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/uv/uv/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 999996b006ba2a3fc1a6de043b530ee2628f81f5
+From https://github.com/astral-sh/github-actions
+ * branch            999996b006ba2a3fc1a6de043b530ee2628f81f5 -> FETCH_HEAD
+[command]/usr/bin/git rev-parse --verify --quiet 999996b006ba2a3fc1a6de043b530ee2628f81f5^{object}
+999996b006ba2a3fc1a6de043b530ee2628f81f5
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+##[group]Setting up sparse checkout
+[command]/usr/bin/git sparse-checkout set pull-request-review
+##[endgroup]
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force 999996b006ba2a3fc1a6de043b530ee2628f81f5
+Note: switching to '999996b006ba2a3fc1a6de043b530ee2628f81f5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 999996b Release 2026.12.20 (#105)
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+999996b006ba2a3fc1a6de043b530ee2628f81f5
+##[group]Removing auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/uv/uv/.git.path
+includeif.gitdir:/home/runner/work/uv/uv/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/uv/uv/.git.path
+/home/runner/work/_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/uv/uv/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2aaa1a9c\-2c05\-4bd9\-99a9\-49aa502d247b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/uv/uv/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/uv/uv/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2aaa1a9c\-2c05\-4bd9\-99a9\-49aa502d247b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2aaa1a9c\-2c05\-4bd9\-99a9\-49aa502d247b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2aaa1a9c\-2c05\-4bd9\-99a9\-49aa502d247b\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-2aaa1a9c-2c05-4bd9-99a9-49aa502d247b.config'
+##[endgroup]
+##[group]Run astral-sh/github-actions/simple-token-service@999996b006ba2a3fc1a6de043b530ee2628f81f5
+with:
+  exchange-url: ***/exchange
+  audience: ***
+  repository: astral-sh/uv
+  permissions: pull_requests: write
+
+env:
+  UV_LOCKED: 1
+  REVIEW_ARTIFACT_NAME: 
+##[endgroup]
+##[group]Run bash pull-request-review/scripts/publish.sh
+bash pull-request-review/scripts/publish.sh
+shell: /usr/bin/bash -e {0}
+env:
+  UV_LOCKED: 1
+  REVIEW_ARTIFACT_NAME: 
+  GH_TOKEN: ***
+  HEAD_SHA: 04935d878d9b29dce61b3c0e4066f730b98f3366
+  PULL_REQUEST_NUMBER: 24195
+  REVIEW_RESULT: {
+  "comments": [
+    {
+      "commit_id": "04935d878d9b29dce61b3c0e4066f730b98f3366",
+      "path": "crates/uv-install-wheel/src/wheel.rs",
+      "line": 395,
+      "side": "RIGHT",
+      "body": "**[P1] Keep the validated launcher destination for filesystem operations**\n\nThe existing `install_script_with_symlinked_lib` test sets up `lib -> usr/lib`. In that layout, joining `../../../bin/black` to site-packages resolves to `usr/bin/black`, not the validated `bin/black`. The merge base already misplaced the launcher, but checking permissions at the validated destination expo [cut]
+      "start_line": 392,
+      "start_side": "RIGHT"
+    },
+    {
+      "commit_id": "04935d878d9b29dce61b3c0e4066f730b98f3366",
+      "path": "crates/uv-install-wheel/src/plan.rs",
+      "line": 449,
+      "side": "RIGHT",
+      "body": "**[P2] Account for aliased package directories in the conflict preflight**\n\nThe new conflict check handles literal collisions but prunes subtrees based on lexical path equality. For example, with an existing `site-packages/alias -> shared` and `shared/keep.txt`, a wheel containing `shared/assets` and `.data/purelib/alias/assets/config.json` passes preflight because `shared` is not [cut]
+      "start_line": 442,
+      "start_side": "RIGHT"
+    },
+    {
+      "commit_id": "04935d878d9b29dce61b3c0e4066f730b98f3366",
+      "path": "crates/uv-install-wheel/src/install.rs",
+      "line": 120,
+      "side": "RIGHT",
+      "body": "**[P3] Bind RECORD recovery to the consuming installation operation**\n\n`InstallPlan::new` partitions one `InstalledRecord`, but `install` accepts an independently supplied record and leaves its caller responsible for passing every subsequent error to `finish`. An otherwise idiomatic change to `plan.install(...)?` would silently bypass the recovery needed by `wheel_data_uninstall_a [cut]
+      "start_line": 118,
+      "start_side": "RIGHT"
+    },
+    {
+      "commit_id": "04935d878d9b29dce61b3c0e4066f730b98f3366",
+      "path": "crates/uv-install-wheel/src/linker.rs",
+      "line": 338,
+      "side": "RIGHT",
+      "body": "**[P3] Exercise the binary hardlink preview for relocated files**\n\nThe existing `binary_payloads_preview_on_cow_fs` fixture only contains binaries installed at their archive-relative paths, and the new bundled-script test explicitly requests hardlink mode. Neither exercises this new per-file preview branch. Removing it would leave relocated native libraries privately cloned even w [cut]
+      "start_line": 333,
+      "start_side": "RIGHT"
+    }
+  ]
+}
+##[endgroup]
+gh: Validation Failed (HTTP 422)
+##[error]Process completed with exit code 1.
+Post job cleanup.
+Post job cleanup.
+[... 15 lines omitted ...]

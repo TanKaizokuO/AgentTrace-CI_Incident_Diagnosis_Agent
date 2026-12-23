@@ -1,0 +1,166 @@
+=== job: check / docs / mkdocs | failed step: Generate reference documentation ===
+[... 2459 lines omitted ...]
+   Compiling uv-cache-info v0.0.110 (/home/runner/work/uv/uv/crates/uv-cache-info)
+   Compiling uv-fastid v0.0.110 (/home/runner/work/uv/uv/crates/uv-fastid)
+   Compiling uv-install-wheel v0.0.110 (/home/runner/work/uv/uv/crates/uv-install-wheel)
+   Compiling uv-platform v0.0.110 (/home/runner/work/uv/uv/crates/uv-platform)
+   Compiling uv-distribution-types v0.0.110 (/home/runner/work/uv/uv/crates/uv-distribution-types)
+   Compiling uv-git v0.0.110 (/home/runner/work/uv/uv/crates/uv-git)
+error[E0425]: cannot find type `Zoned` in crate `jiff`
+   --> crates/uv-distribution-types/src/exclude_newer.rs:170:28
+    |
+170 | fn current_time() -> jiff::Zoned {
+    |                            ^^^^^ not found in `jiff`
+
+   Compiling uv-threads v0.0.110 (/home/runner/work/uv/uv/crates/uv-threads)
+   Compiling uv-extract v0.0.110 (/home/runner/work/uv/uv/crates/uv-extract)
+error[E0599]: no method named `to_zoned` found for struct `jiff::Timestamp` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:175:14
+    |
+172 |         test_time
+173 |             .parse::<Timestamp>()
+174 |             .expect("UV_INTERNAL__TEST_CURRENT_TIMESTAMP must be a valid RFC 3339 timestamp")
+175 |             .to_zoned(TimeZone::UTC)
+    |              ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+error[E0599]: no method named `to_zoned` found for struct `jiff::Timestamp` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:177:26
+    |
+177 |         Timestamp::now().to_zoned(TimeZone::UTC)
+    |                          ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+error[E0599]: no method named `to_zoned` found for struct `jiff::civil::Date` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:281:43
+    |
+281 |                     .and_then(|date| date.to_zoned(TimeZone::system()))
+    |                                           ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+error[E0599]: no method named `to_zoned` found for struct `jiff::Timestamp` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:304:26
+    |
+301 |                     test_time
+302 |                         .parse::<Timestamp>()
+303 |                         .expect("UV_INTERNAL__TEST_CURRENT_TIMESTAMP must be a valid RFC 3339 timestamp")
+304 |                         .to_zoned(TimeZone::UTC)
+    |                          ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+error[E0599]: no method named `to_zoned` found for struct `jiff::Timestamp` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:306:38
+    |
+306 |                     Timestamp::now().to_zoned(TimeZone::UTC)
+    |                                      ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+   Compiling uv-python-types v0.0.110 (/home/runner/work/uv/uv/crates/uv-python-types)
+   Compiling uv-globfilter v0.0.110 (/home/runner/work/uv/uv/crates/uv-globfilter)
+   Compiling uv-toml v0.0.110 (/home/runner/work/uv/uv/crates/uv-toml)
+   Compiling uv-options-metadata v0.0.110 (/home/runner/work/uv/uv/crates/uv-options-metadata)
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `uv-distribution-types` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+##[error]Process completed with exit code 101.
+Post job cleanup.
+##[start-action display=Track workspace artifacts;id=__46b64d43-836c-4c25-bd31-cc8bd1589a92.__selfRepository_2]
+##[end-action id=__46b64d43-836c-4c25-bd31-cc8bd1589a92.__selfRepository_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Restore build input timestamps;id=__46b64d43-836c-4c25-bd31-cc8bd1589a92.__selfRepository]
+##[end-action id=__46b64d43-836c-4c25-bd31-cc8bd1589a92.__selfRepository;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Restore Rust workspace cache;id=__46b64d43-836c-4c25-bd31-cc8bd1589a92.cache]
+##[end-action id=__46b64d43-836c-4c25-bd31-cc8bd1589a92.cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+[... 19 lines omitted ...]
+
+=== job: check / lint / clippy on linux | failed step: Clippy ===
+[... 526 lines omitted ...]
+    Checking uv-unix v0.0.110 (/home/runner/work/uv/uv/crates/uv-unix)
+   Compiling uv v0.14.0 (/home/runner/work/uv/uv/crates/uv)
+    Checking uv-bench v0.0.110 (/home/runner/work/uv/uv/crates/uv-bench)
+    Checking env_logger v0.11.11
+    Checking uv-distribution-types v0.0.110 (/home/runner/work/uv/uv/crates/uv-distribution-types)
+    Checking uv-git v0.0.110 (/home/runner/work/uv/uv/crates/uv-git)
+error[E0425]: cannot find type `Zoned` in crate `jiff`
+   --> crates/uv-distribution-types/src/exclude_newer.rs:170:28
+    |
+170 | fn current_time() -> jiff::Zoned {
+    |                            ^^^^^ not found in `jiff`
+
+    Checking uv-sigstore v0.0.108 (/home/runner/work/uv/uv/crates/uv-sigstore)
+error[E0599]: no method named `to_zoned` found for struct `jiff::Timestamp` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:175:14
+    |
+172 |         test_time
+173 |             .parse::<Timestamp>()
+174 |             .expect("UV_INTERNAL__TEST_CURRENT_TIMESTAMP must be a valid RFC 3339 timestamp")
+175 |             .to_zoned(TimeZone::UTC)
+    |              ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+error[E0599]: no method named `to_zoned` found for struct `jiff::Timestamp` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:177:26
+    |
+177 |         Timestamp::now().to_zoned(TimeZone::UTC)
+    |                          ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+error[E0599]: no method named `to_zoned` found for struct `jiff::civil::Date` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:281:43
+    |
+281 |                     .and_then(|date| date.to_zoned(TimeZone::system()))
+    |                                           ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+error[E0599]: no method named `to_zoned` found for struct `jiff::Timestamp` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:304:26
+    |
+301 |                     test_time
+302 |                         .parse::<Timestamp>()
+303 |                         .expect("UV_INTERNAL__TEST_CURRENT_TIMESTAMP must be a valid RFC 3339 timestamp")
+304 |                         .to_zoned(TimeZone::UTC)
+    |                          ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+error[E0599]: no method named `to_zoned` found for struct `jiff::Timestamp` in the current scope
+   --> crates/uv-distribution-types/src/exclude_newer.rs:306:38
+    |
+306 |                     Timestamp::now().to_zoned(TimeZone::UTC)
+    |                                      ^^^^^^^^
+    |
+help: there is a method `to_owned` with a similar name, but with different arguments
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/borrow.rs:48:4
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `uv-distribution-types` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `uv-distribution-types` (lib test) due to 6 previous errors
+##[error]Process completed with exit code 101.
+Post job cleanup.
+##[start-action display=Track workspace artifacts;id=__b77f7e9c-d835-46e6-83bb-0a2150fb79cf.__selfRepository_2]
+##[end-action id=__b77f7e9c-d835-46e6-83bb-0a2150fb79cf.__selfRepository_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Restore build input timestamps;id=__b77f7e9c-d835-46e6-83bb-0a2150fb79cf.__selfRepository]
+##[end-action id=__b77f7e9c-d835-46e6-83bb-0a2150fb79cf.__selfRepository;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[start-action display=Restore Rust workspace cache;id=__b77f7e9c-d835-46e6-83bb-0a2150fb79cf.cache]
+##[end-action id=__b77f7e9c-d835-46e6-83bb-0a2150fb79cf.cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+Post job cleanup.
+[... 15 lines omitted ...]

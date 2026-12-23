@@ -1,0 +1,38 @@
+=== job: Build&Test: node-26, ubuntu-latest | failed step: Test serve ===
+[... 548 lines omitted ...]
+rendering chunks...
+computing gzip size...
+··-··-···············---··················································--·-···············--··-·······--·····---·············--·······································································--······--····-·--······---··-··--··············-··········-··---------------·-·····--·············-·-······-············-····-··································-···················---··············· [cut]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   serve  playground/hmr-full-bundle-mode/__tests__/hmr-full-bundle-mode.spec.ts > never-executed accept falls back to a full reload
+AssertionError: expected 'dead-accept' to be 'dead-accept-updated' // Object.is equality
+
+Expected: "dead-accept-updated"
+Received: "dead-accept"
+
+ ❯ playground/hmr-full-bundle-mode/__tests__/hmr-full-bundle-mode.spec.ts:465:8
+    463|     await expect
+    464|       .poll(() => page.textContent('.dead-accept'))
+    465|       .toBe('dead-accept-updated')
+
+       |        ^
+    466|   })
+    467|
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ playground/hmr-full-bundle-mode/__tests__/hmr-full-bundle-mode.spec.ts:463:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 97 passed | 19 skipped (117)
+      Tests  1 failed | 1333 passed | 195 skipped (1529)
+   Start at  09:31:22
+   Duration  45.41s (tests 97%, setup 1%, transform 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 26 lines omitted ...]

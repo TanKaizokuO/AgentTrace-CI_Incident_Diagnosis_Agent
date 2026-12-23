@@ -1,0 +1,40 @@
+=== job: Dependabot | failed step: Run Dependabot ===
+[... 5656 lines omitted ...]
+updater | 2026/12/23 14:18:22 INFO <job_1817543787> Process PID: 1520 completed with status: pid 1520 exit 1
+2026/12/23 14:18:22 INFO <job_1817543787> Total execution time: 0.75 seconds
+updater | 2026/12/23 14:18:22 INFO <job_1817543787> The latest possible version of postcss-selector-parser that can be installed is 6.0.10
+2026/12/23 14:18:22 INFO <job_1817543787> The earliest fixed version is 6.1.6.
+  proxy | 2026/12/23 14:18:22 [328] POST /update_jobs/1817543787/record_update_job_error
+  proxy | 2026/12/23 14:18:22 [328] 204 /update_jobs/1817543787/record_update_job_error
+  proxy | 2026/12/23 14:18:22 [330] POST /update_jobs/1817543787/record_ecosystem_meta
+  proxy | 2026/12/23 14:18:22 [330] 204 /update_jobs/1817543787/record_ecosystem_meta
+  proxy | 2026/12/23 14:18:22 [332] PATCH /update_jobs/1817543787/mark_as_processed
+  proxy | 2026/12/23 14:18:22 [332] 204 /update_jobs/1817543787/mark_as_processed
+updater | 2026/12/23 14:18:22 INFO <job_1817543787> Finished job processing
+updater | 2026/12/23 14:18:22 INFO Results:
+Dependabot encountered '1' error(s) during execution, please check the logs for more details.
++--------------------------------------------------------------------------------+
+|                                     Errors                                     |
++------------------------------+-------------------------------------------------+
+| Type                         | Details                                         |
++------------------------------+-------------------------------------------------+
+| security_update_not_possible | {                                               |
+|                              |   "dependency-name": "postcss-selector-parser", |
+|                              |   "latest-resolvable-version": "6.0.10",        |
+|                              |   "lowest-non-vulnerable-version": "6.1.6",     |
+|                              |   "conflicting-dependencies": []                |
+|                              | }                                               |
++------------------------------+-------------------------------------------------+
+Failure running container a8dddc3f410648251fc1ef693df779eb743954f016f4cbfc6835171a811e22f2: Error: Command failed with exit code 1: /bin/sh -c $DEPENDABOT_HOME/dependabot-updater/bin/run update_files
+Cleaned up container a8dddc3f410648251fc1ef693df779eb743954f016f4cbfc6835171a811e22f2
+  proxy | 2026/12/23 14:18:24 175/2264 calls cached (7%)
+2026/12/23 14:18:24 Posting metrics to remote API endpoint
+  proxy | 2026/12/23 14:18:25 Successfully posted metrics data via api client
+##[error]Dependabot encountered an error performing the update
+
+Error: The updater encountered one or more errors.
+
+For more information see: https://github.com/vitejs/vite/network/updates/1817543787 (write access to the repository is required to view the log)
+🤖 ~ finished: error reported to Dependabot ~
+Post job cleanup.
+Cleaning up orphan processes

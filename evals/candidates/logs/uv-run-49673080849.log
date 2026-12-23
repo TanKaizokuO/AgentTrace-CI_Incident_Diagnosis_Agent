@@ -1,0 +1,148 @@
+=== job: review | security / security review | failed step: Review pull request ===
+[... 2729 lines omitted ...]
+hardened, please file an issue for a new feature.
+
+If you believe you have found a vulnerability that is in scope for the project, please contact us
+through GitHub's Private Vulnerability Reporting feature.
+
+ exited 128 in 822ms:
+fatal: Unable to create temporary file '/home/runner/work/uv/uv/.git/objects/pack/tmp_pack_XXXXXX': Read-only file system
+fatal: fetch-pack: invalid index-pack output
+fatal: git cat-file: could not get object info
+
+exec
+/bin/bash -lc "sed -n '561,900p' .pull-request-review.diff" in /home/runner/work/uv/uv
+ succeeded in 0ms:
+diff --git a/crates/uv/tests/sync/show_settings.rs b/crates/uv/tests/sync/show_settings.rs
+index dfe2b97..f5e4d55 100644
+--- a/crates/uv/tests/sync/show_settings.rs
++++ b/crates/uv/tests/sync/show_settings.rs
+@@ -1263,6 +1263,7 @@ fn tool_install_baseline() {
+[... 146 lines omitted ...]
++    uv_snapshot!(context.filters(), context.tool_run()
++        .args(["--offline", "--no-cache", "--with-requirements", "pyproject.toml"])
++        .args(["--no-sources-package", "simple-launcher"])
++        .arg("simple_launcher"), @"
++    exit_code: 1 (failure)
++    ----- stderr -----
++    error: No solution found when resolving tool dependencies
++      cause: Because simple-launcher was not found in the cache and project depends on simple-launcher, we can conclude that your requirements are unsatisfiable.
++
++    hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.
++    ");
++
++    // The receipt still lists the inactive URL when the project is omitted.
++    uv_snapshot!(context.filters(), context.tool_run()
++        .args(["--offline", "--no-cache", "--no-sources-package", "simple-launcher"])
++        .arg("simple_launcher"), @"
+[... 4005 lines omitted ...]
+    uv_snapshot!(context.filters(), context.tool_run()
+        .args(["--offline", "--no-cache", "--no-binary-package", "basic-package"])
+        .args(["--no-sources-package", "unused"])
+        .arg("simple_launcher"), @"
+    exit_code: 1 (failure)
+    ----- stderr -----
+    error: No solution found when resolving tool dependencies
+      cause: Because simple-launcher was not found in the cache and you require simple-launcher, we can conclude that your requirements are unsatisfiable.
+
+    hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.
+    ");
+
+    Ok(())
+}
+
+/// Repeating CLI or config restrictions in the environment still matches the tool's receipt.
+[... 323 lines omitted ...]
+    uv_snapshot!(context.filters(), context.tool_run()
+        .args(["--offline", "--no-cache", "--no-binary"])
+        .args(["--no-build-package", "simple-launcher"])
+        .args(["--no-binary-package", "simple-launcher", "simple_launcher"]), @"
+    exit_code: 1 (failure)
+    ----- stderr -----
+    error: No solution found when resolving tool dependencies
+      cause: Because simple-launcher was not found in the cache and you require simple-launcher, we can conclude that your requirements are unsatisfiable.
+
+    hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.
+    ");
+}
+
+/// Older receipts can include empty lists or multiple entries for the same package.
+#[test]
+fn tool_run_reuses_legacy_package_lists() -> Result<()> {
+[... 647 lines omitted ...]
+
+    // Unless explicitly requested...
+    uv_snapshot!(context.filters(), context.sync().arg("--python").arg("3.10"), @"
+    exit_code: 2 (failure)
+    ----- stderr -----
+    Using CPython 3.10.[X] interpreter at: [PYTHON-3.10]
+    error: The requested interpreter resolved to Python 3.10.[X], which is incompatible with the project's Python requirement: `>=3.11` (from `project.requires-python`)
+    ");
+
+    // But a pin should take precedence
+    uv_snapshot!(context.filters(), context.python_pin().arg("3.12"), @"
+    exit_code: 0 (success)
+    ----- stdout -----
+    Pinned `.python-version` to `3.12`
+    ");
+
+[... 1447 lines omitted ...]
+                        pylock.user_display(),
+                    ));
+                }
+                spec.pylock = Some(pylock);
+
+impl From<LoweringError> for ScriptRequirementsError {
+    fn from(error: LoweringError) -> Self {
+        Self::Lowering(Box::new(error))
+    }
+}
+
+/// Determine the [`RequirementsSpecification`] for a script.
+pub async fn script_specification(
+    script: Pep723ItemRef<'_>,
+    sources: &NoSources,
+    index_locations: &IndexLocations,
+[... 719 lines omitted ...]
+
+The version of `ruff` and `uvx ruff` is the same:
+
+```console
+$ ruff --version
+ruff 0.5.0
+$ uvx ruff --version
+ruff 0.5.0
+```
+
+However, you can ignore the installed version by requesting the latest version explicitly, e.g.:
+
+ERROR: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.
+ERROR: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.
+tokens used
+117,350
+
+::***::
+/home/runner/work/_actions/openai/codex-action/306c6a196a99dcc6582530c396a19d2672d5e9ec/dist/main.js:25066
+              new Error(
+              ^
+
+Error: /usr/bin/sudo exited with code 1
+    at ChildProcess.<anonymous> (/home/runner/work/_actions/openai/codex-action/306c6a196a99dcc6582530c396a19d2672d5e9ec/dist/main.js:25066:15)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:28)
+    at maybeClose (node:internal/child_process:1172:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:335:5)
+
+Node.js v24.22.1
+##[error]Process completed with exit code 1.
+##[end-action id=review.run_codex;outcome=failure;conclusion=failure;duration_ms=119927]
+##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+with:
+  name: codex-thread-pull-request-security-review-49673080849-1
+  path: /home/runner/work/_temp/pull-request-review/codex/sessions
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+[... 71 lines omitted ...]

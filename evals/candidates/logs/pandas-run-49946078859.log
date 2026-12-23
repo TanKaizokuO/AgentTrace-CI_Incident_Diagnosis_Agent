@@ -1,0 +1,44 @@
+=== job: Type Checking | failed step: Typing Checks ===
+[... 1518 lines omitted ...]
+pyright reportGeneralTypeIssues..........................................Failed
+- hook id: pyright
+- duration: 10.03s
+- exit code: 1
+
+/home/runner/work/pandas/pandas/pandas/core/reshape/reshape.py
+  /home/runner/work/pandas/pandas/pandas/core/reshape/reshape.py:575:37 - error: Argument of type "Any | tuple | list" cannot be assigned to parameter "level" of type "Level" in function "_get_level_number"
+    Type "Any | tuple | list" is not assignable to type "Level"
+      "list" is incompatible with protocol "Hashable"
+        "__hash__" is an incompatible type
+        "__hash__" is not defined as a ClassVar in protocol
+          Type "None" is not assignable to type "() -> int" (reportArgumentType)
+  /home/runner/work/pandas/pandas/pandas/core/reshape/reshape.py:593:30 - error: Argument of type "Any | tuple | list | int | integer[Any] | Literal['__placeholder__']" cannot be assigned to parameter "level" of type "Level" in function "__init__"
+    Type "Any | tuple | list | int | integer[Any] | Literal['__placeholder__']" is not assignable to type "Level"
+      "list" is incompatible with protocol "Hashable"
+        "__hash__" is an incompatible type
+        "__hash__" is not defined as a ClassVar in protocol
+          Type "None" is not assignable to type "() -> int" (reportArgumentType)
+2 errors, 0 warnings, 0 informations
+
+mypy.....................................................................Passed
+- hook id: mypy
+- duration: 16.63s
+
+pandas/tests/arrays/test_datetimelike.py:1519: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/test_parallel_read.py:2034: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/arrays/arrow/test_string.py:923: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/common/test_read_errors.py:376: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/frame/test_constructors.py:1839: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:983: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:993: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:994: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:1001: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Success: no issues found in 1490 source files
+
+mypy (stubtest)..........................................................Passed
+- hook id: stubtest
+- duration: 28.08s
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[start-action display=Install typing;id=__7e2ff95f-751a-429f-a02b-886f45bb1091.__prefix-dev_setup-pixi]
+[... 18 lines omitted ...]

@@ -1,0 +1,88 @@
+=== job: Build&Test: node-26, windows-latest | failed step: Test serve ===
+[... 411 lines omitted ...]
+✓ 4 modules transformed.
+rendering chunks...
+ ✓ packages/vite/src/node/__tests__/dev.spec.ts (20 tests) 1517ms
+   ✓ the dev server (19)
+     ✓ retains a successful load when an overlapping load fails 536ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the channel that in-process runners share > brings a build error to the runner, and then the fix
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-mYGbcU/dep.js:1:22 ]
+   │
+ 1 │ export const value =
+   │                      │ 
+   │                      ╰─ 
+───╯
+
+
+ ✓ packages/vite/src/node/__tests__/build.spec.ts (106 tests) 4866ms
+   ✓ resolveBuildOutputs (9)
+     ✓ ssrEmitAssets 349ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-uIBCv1/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+12:21:55 PM [vite] (ssr) Internal Server Error
+Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-uIBCv1/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+[... 153 lines omitted ...]
+}
+
+·-·-····················---········································--·-················-···········-·-··--·-····---····--····················--···································································--········-·············--······-·······················-····---·-····--··················-······---·-·······--------···--------·-··-···-······-··-····-········-····························· [cut]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   serve  playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > acceptExports > when all used exports are accepted > accepts itself and refreshes on 2nd change
+Error: Timeout waiting for console logs. Waiting for: /hot updated/
+ ❯ Timeout._onTimeout playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1104:9
+    1102|         : target
+    1103|       reject(
+    1104|         new Error(
+
+       |         ^
+    1105|           `Timeout waiting for console logs. Waiting for: ${nextTarget…
+    1106|         ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   serve  playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > acceptExports > when all used exports are accepted > does not accept itself anymore after acceptedExports change
+ Test Files  1 failed | 98 passed | 20 skipped (119)
+Error: Timeout waiting for console logs. Waiting for: /program reload/, />>>>>>/
+ ❯ Timeout._onTimeout playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1104:9
+    1102|         : target
+    1103|       reject(
+    1104|         new Error(
+       |         ^
+    1105|           `Timeout waiting for console logs. Waiting for: ${nextTarget…
+    1106|         ),
+      Tests  2 failed | 1350 passed | 205 skipped (1557)
+   Start at  12:22:08
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+   Duration  62.25s (tests 97%, import 1%, setup 1%, transform 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 22 lines omitted ...]

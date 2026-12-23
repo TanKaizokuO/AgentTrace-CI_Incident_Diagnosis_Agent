@@ -1,0 +1,60 @@
+=== job: plan / plan | failed step: Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 ===
+[... 106 lines omitted ...]
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/uv/uv/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1da07d1f-1de1-402d-8e97-e33a46d3709a.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1da07d1f-1de1-402d-8e97-e33a46d3709a.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1da07d1f-1de1-402d-8e97-e33a46d3709a.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +38b265a8d7662684d202edc00f51faf21367f2a6:refs/remotes/pull/24030/merge
+##[error]error: RPC failed; curl 56 Recv failure: Connection reset by peer
+##[error]error: 3959 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+##[error]fatal: early EOF
+##[error]fatal: fetch-pack: invalid index-pack output
+The process '/usr/bin/git' failed with exit code 128
+Waiting 17 seconds before trying again
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +38b265a8d7662684d202edc00f51faf21367f2a6:refs/remotes/pull/24030/merge
+##[error]fatal: unable to access 'https://github.com/astral-sh/uv/': Failed to connect to github.com port 443 after 51 ms: Could not connect to server
+The process '/usr/bin/git' failed with exit code 128
+Waiting 14 seconds before trying again
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +38b265a8d7662684d202edc00f51faf21367f2a6:refs/remotes/pull/24030/merge
+##[error]fatal: unable to access 'https://github.com/astral-sh/uv/': Failed to connect to github.com port 443 after 34 ms: Could not connect to server
+##[group]Removing auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/uv/uv/.git.path
+includeif.gitdir:/home/runner/work/uv/uv/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/uv/uv/.git.path
+/home/runner/work/_temp/git-credentials-1da07d1f-1de1-402d-8e97-e33a46d3709a.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/uv/uv/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-1da07d1f\-1de1\-402d\-8e97\-e33a46d3709a\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/uv/uv/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-1da07d1f-1de1-402d-8e97-e33a46d3709a.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/uv/uv/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-1da07d1f\-1de1\-402d\-8e97\-e33a46d3709a\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-1da07d1f-1de1-402d-8e97-e33a46d3709a.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1da07d1f\-1de1\-402d\-8e97\-e33a46d3709a\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-1da07d1f-1de1-402d-8e97-e33a46d3709a.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1da07d1f\-1de1\-402d\-8e97\-e33a46d3709a\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-1da07d1f-1de1-402d-8e97-e33a46d3709a.config'
+##[endgroup]
+##[error]The process '/usr/bin/git' failed with exit code 128
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/a59f52ce-5e63-47fc-9f0d-5893268ec3d2' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/uv/uv
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[... 8 lines omitted ...]

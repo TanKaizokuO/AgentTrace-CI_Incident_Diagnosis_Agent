@@ -1,0 +1,82 @@
+=== job: Build&Test: node-26, windows-latest | failed step: Test serve ===
+[... 402 lines omitted ...]
+✓ 4 modules transformed.
+rendering chunks...
+ ✓ packages/vite/src/node/__tests__/dev.spec.ts (20 tests) 1849ms
+   ✓ the dev server (19)
+     ✓ retains a successful load when an overlapping load fails 826ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the channel that in-process runners share > brings a build error to the runner, and then the fix
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-hQCAc0/dep.js:1:22 ]
+   │
+ 1 │ export const value =
+   │                      │ 
+   │                      ╰─ 
+───╯
+
+
+ ✓ packages/vite/src/node/__tests__/build.spec.ts (104 tests) 5693ms
+   ✓ resolveBuildOutputs (9)
+     ✓ ssrEmitAssets 376ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-JYmLX6/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+9:55:39 AM [vite] (ssr) Internal Server Error
+ ✓ packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts (25 tests) 3519ms
+Build failed with 1 error:
+   ✓ a runner pulls updates (1)
+
+     ✓ pulls an update that was pushed before it fetched its entry 922ms
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-JYmLX6/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+[... 155 lines omitted ...]
+      at async eval (D:/a/vite/vite/playground-temp-serve/ssr/src/app.js:5:31)
+      at async ESModulesEvaluator.runInlinedModule (file:///D:/a/vite/vite/packages/vite/dist/node/module-runner.js:1189:3)
+      at async SSRCompatModuleRunner.directRequest (file:///D:/a/vite/vite/packages/vite/dist/node/module-runner.js:1729:64)
+      at async SSRCompatModuleRunner.directRequest (file:///D:/a/vite/vite/packages/vite/dist/node/chunks/node.js:16543:20)
+      at async SSRCompatModuleRunner.cachedRequest (file:///D:/a/vite/vite/packages/vite/dist/node/module-runner.js:1639:73)
+}
+
+··-·················---···········································--·-·················-··········-·-··--·-····---······--··················--·······-····································--·······························--················-···················-··---············--········-········---···-·····-·············--------··--------·-···--·····-····-····-··············-························ [cut]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   serve  playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > self accept with different entry point formats > accepts if entry point is relative to root ./unresolved
+Error: Timeout waiting for console logs. Waiting for: foo was: 2
+ ❯ Timeout._onTimeout playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1104:9
+    1102|         : target
+
+    1103|       reject(
+    1104|         new Error(
+       |         ^
+    1105|           `Timeout waiting for console logs. Waiting for: ${nextTarget…
+    1106|         ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 98 passed | 20 skipped (119)
+      Tests  1 failed | 1351 passed | 205 skipped (1557)
+   Start at  09:55:53
+   Duration  69.02s (tests 97%, import 1%, setup 1%, transform 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 22 lines omitted ...]

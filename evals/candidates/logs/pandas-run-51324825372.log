@@ -1,0 +1,107 @@
+=== job: Doc Build and Upload (ubuntu-26.04) | failed step: Build pandas ===
+[... 1433 lines omitted ...]
+  [49/156] Compiling Cython source /home/runner/work/pandas/pandas/pandas/_libs/testing.pyx
+  [50/156] Linking static target pandas/_libs/simd/libmoments_sse2.a
+  [51/156] Linking static target pandas/_libs/libpandas_tokenizer.a
+  [52/156] Compiling C object pandas/_libs/tslibs/base.cpython-315-x86_64-linux-gnu.so.p/meson-generated_base.pyx.c.o
+  [53/156] Compiling Cython source /home/runner/work/pandas/pandas/pandas/_libs/window/indexers.pyx
+  [54/156] Compiling Cython source /home/runner/work/pandas/pandas/pandas/_libs/window/aggregations.pyx
+  FAILED: [code=1] pandas/_libs/window/aggregations.cpython-315-x86_64-linux-gnu.so.p/aggregations.pyx.cpp
+  cython -M --fast-fail -3 --cplus -Xfreethreading_compatible=true --shared=pandas._libs._cyutility /home/runner/work/pandas/pandas/pandas/_libs/window/aggregations.pyx -o pandas/_libs/window/aggregations.cpython-315-x86_64-linux-gnu.so.p/aggregations.pyx.cpp
+
+  Error compiling Cython file:
+  ------------------------------------------------------------
+  ...
+      ssqdm_y[0] += (shifted_y - mean_y[0]) * dy
+
+      track_peak_dev(shifted_x, shifted_y, mean_x[0], mean_y[0],
+                     peak_dev_x, peak_dev_y)
+
+      if cancellation_suspected(ssqdm_xy[0], ssqdm_x[0], ssqdm_y[0],
+                               ^
+  ------------------------------------------------------------
+  /home/runner/work/pandas/pandas/pandas/_libs/window/aggregations.pyx:919:29: Call with wrong number of arguments (expected 7, got 5)
+  [55/156] Compiling Cython source /home/runner/work/pandas/pandas/pandas/_libs/writers.pyx
+  [56/156] Compiling Cython source /home/runner/work/pandas/pandas/pandas/_libs/sparse.pyx
+  [57/156] Compiling C object pandas/_libs/tslibs/ccalendar.cpython-315-x86_64-linux-gnu.so.p/meson-generated_ccalendar.pyx.c.o
+  [58/156] Compiling C object pandas/_libs/tslibs/dtypes.cpython-315-x86_64-linux-gnu.so.p/meson-generated_dtypes.pyx.c.o
+  [59/156] Compiling C object _cyutility.cpython-315-x86_64-linux-gnu.so.p/meson-generated_..__cyutility.c.o
+  ninja: build stopped: subcommand failed.
+  error: subprocess-exited-with-error
+  
+  × Preparing editable metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> No available output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  full command: /home/runner/work/pandas/pandas/.pixi/envs/docs/bin/python /home/runner/work/pandas/pandas/.pixi/envs/docs/lib/python3.15/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py prepare_metadata_for_build_editable /tmp/tmp33c_czy8
+  cwd: /home/runner/work/pandas/pandas
+  Preparing editable metadata (pyproject.toml): finished with status 'error'
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> from file:///home/runner/work/pandas/pandas
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[start-action display=Install docs;id=__56f02740-765e-40b3-afe0-e1ddd0a80b85.__prefix-dev_setup-pixi]
+Post job cleanup.
+##[end-action id=__56f02740-765e-40b3-afe0-e1ddd0a80b85.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=103]
+[... 16 lines omitted ...]
+
+=== job: Doc Build and Upload (windows-2025-vs2026) | failed step: Build pandas ===
+[... 1359 lines omitted ...]
+  [50/156] Linking static target pandas/_libs/simd/libmoments_sse2.a
+  [51/156] Linking static target pandas/_libs/libpandas_tokenizer.a
+  [52/156] Compiling Cython source D:/a/pandas/pandas/pandas/_libs/window/indexers.pyx
+  [53/156] Compiling Cython source D:/a/pandas/pandas/pandas/_libs/writers.pyx
+  [54/156] Compiling C object pandas/_libs/tslibs/base.cp315-win_amd64.pyd.p/meson-generated_base.pyx.c.obj
+  [55/156] Compiling Cython source D:/a/pandas/pandas/pandas/_libs/window/aggregations.pyx
+  FAILED: [code=1] pandas/_libs/window/aggregations.cp315-win_amd64.pyd.p/aggregations.pyx.cpp
+  "cython" "-M" "--fast-fail" "-3" "--cplus" "-Xfreethreading_compatible=true" "--shared=pandas._libs._cyutility" D:/a/pandas/pandas/pandas/_libs/window/aggregations.pyx -o pandas/_libs/window/aggregations.cp315-win_amd64.pyd.p/aggregations.pyx.cpp
+
+  Error compiling Cython file:
+  ------------------------------------------------------------
+  ...
+      ssqdm_y[0] += (shifted_y - mean_y[0]) * dy
+
+      track_peak_dev(shifted_x, shifted_y, mean_x[0], mean_y[0],
+                     peak_dev_x, peak_dev_y)
+
+      if cancellation_suspected(ssqdm_xy[0], ssqdm_x[0], ssqdm_y[0],
+                               ^
+  ------------------------------------------------------------
+  D:\a\pandas\pandas\pandas\_libs\window\aggregations.pyx:919:29: Call with wrong number of arguments (expected 7, got 5)
+  [56/156] Compiling C object _cyutility.cp315-win_amd64.pyd.p/meson-generated_..__cyutility.c.obj
+  [57/156] Compiling C object pandas/_libs/tslibs/ccalendar.cp315-win_amd64.pyd.p/meson-generated_ccalendar.pyx.c.obj
+  [58/156] Compiling Cython source D:/a/pandas/pandas/pandas/_libs/sparse.pyx
+  [59/156] Compiling C object pandas/_libs/tslibs/conversion.cp315-win_amd64.pyd.p/meson-generated_conversion.pyx.c.obj
+  [60/156] Compiling C object pandas/_libs/tslibs/dtypes.cp315-win_amd64.pyd.p/meson-generated_dtypes.pyx.c.obj
+  ninja: build stopped: subcommand failed.
+  INFO: autodetecting backend as ninja
+  INFO: calculating backend command to run: D:\a\pandas\pandas\.pixi\envs\docs\Library\bin\ninja.exe
+  error: subprocess-exited-with-error
+  
+  × Preparing editable metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> No available output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  full command: 'D:\a\pandas\pandas\.pixi\envs\docs\python.exe' 'D:\a\pandas\pandas\.pixi\envs\docs\lib\python\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py' prepare_metadata_for_build_editable 'C:\Users\<user>\AppData\Local\Temp\tmp1zny9c_o'
+  cwd: D:\a\pandas\pandas
+  Preparing editable metadata (pyproject.toml): finished with status 'error'
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> from file:///D:/a/pandas/pandas
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[start-action display=Install docs;id=__b1f4635c-7447-4442-bc64-a3bb979c6ef1.__prefix-dev_setup-pixi]
+Post job cleanup.
+##[end-action id=__b1f4635c-7447-4442-bc64-a3bb979c6ef1.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=118]
+[... 18 lines omitted ...]

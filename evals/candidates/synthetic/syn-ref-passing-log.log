@@ -1,0 +1,6 @@
+=== job: lint | failed step: none ===
+All checks passed!
+58 files already formatted
+Success: no issues found in 58 source files
+============================= 231 passed in 12.07s =============================
+Post job cleanup.

@@ -1,0 +1,172 @@
+=== job: Build&Test: node-20, ubuntu-latest | failed step: Test unit ===
+[... 421 lines omitted ...]
+
+ ✓ packages/vite/src/node/__tests__/plugins/css.spec.ts (73 tests) 1180ms
+   ✓ url() (20)
+     ✓ postcss (9)
+       ✓ resolves imports in nested Sass files using their package scope 339ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ ../../../../../tmp/vite-bundled-dev-QBtkzA/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+12:31:10 AM [vite] (ssr) Internal Server Error
+ ✓ packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts (22 tests) 1563ms
+Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ ../../../../../tmp/vite-bundled-dev-QBtkzA/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+[... 213 lines omitted ...]
+     ✓ should throw error when warning contains UNRESOLVED_IMPORT 3ms
+     ✓ should ignore dynamic import warnings (Unsupported expression) 3ms
+     ✓ should ignore dynamic import warnings (statically analyzed) 3ms
+     ✓ should ignore some warnings (CIRCULAR_DEPENDENCY) 4ms
+     ✓ should ignore some warnings (THIS_IS_UNDEFINED) 3ms
+   ✓ watch rebuild manifest 73ms
+   × watch mode runs closeBundle when an output hook fails 10062ms
+   ✓ watch mode awaits closeBundle on BUNDLE_END to avoid unhandled rejections 56ms
+   ✓ watch mode awaits closeBundle on ERROR to avoid unhandled rejections 52ms
+   ✓ environment.manifest is populated when build.manifest is disabled without emitting a file 18ms
+   ✓ environment.manifest matches the emitted manifest file when build.manifest is enabled 17ms
+   ✓ environment.manifest is populated for the ssr environment 20ms
+   ✓ copies public directory after building same environment with write false first 34ms
+   ✓ injectEnvironmentToHooks (2)
+     ✓ injects ssr in place for eligible options and clones otherwise 4ms
+     ✓ warns on options.ssr access when future.removePluginHookSsrArgument is enabled 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+TypeError: Map.groupBy is not a function or its return value is not iterable
+ ❯ formatErrorAttempts node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:9404:17
+ ❯ DefaultReporter.printTaskErrors node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:9378:26
+ ❯ DefaultReporter.printErrorsSummary node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:9274:9
+ ❯ DefaultReporter.reportSummary node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:8908:8
+ ❯ DefaultReporter.onTestRunEnd node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:8642:9
+ ❯ DefaultReporter.onTestRunEnd node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:9852:9
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14133:56
+ ❯ Vitest.report node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14133:36
+ ❯ TestRun.end node_modules/.pnpm/vitest@5.1.2_@types+node@26.6.12_vite@packages+vite/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:12506:21
+
+
+
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 27 lines omitted ...]
+
+=== job: Build&Test: node-26, windows-latest | failed step: Test serve ===
+[... 400 lines omitted ...]
+
+ ✓ packages/vite/src/node/__tests__/plugins/css.spec.ts (73 tests) 1529ms
+   ✓ url() (20)
+     ✓ postcss (9)
+       ✓ resolves imports in nested Sass files using their package scope 509ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-Fkvbmx/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+12:32:00 AM [vite] (ssr) Internal Server Error
+Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-Fkvbmx/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+[... 152 lines omitted ...]
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 98 passed | 20 skipped (119)
+
+      Tests  3 failed | 1341 passed | 206 skipped (1550)
+ FAIL   serve  playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > hmr works correctly > accept dep
+   Start at  00:32:12
+Error: Timeout waiting for console logs. Waiting for: >>> vite:beforeUpdate -- update
+   Duration  57.28s (tests 97%, import 1%, setup 1%, transform 1%)
+ ❯ Timeout._onTimeout playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1099:9
+
+    1097|         : target
+    1098|       reject(
+    1099|         new Error(
+       |         ^
+    1100|           `Timeout waiting for console logs. Waiting for: ${nextTarget…
+    1101|         ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   serve  playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > hmr works correctly > nested dep propagation
+AssertionError: expected '(dep) foo was: 2' to match '(dep) foo was: 3'
+
+Expected: "(dep) foo was: 3"
+Received: "(dep) foo was: 2"
+
+ ❯ processMsg playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1058:24
+    1056|         processMsg = (text: string) => {
+    1057|           const nextTarget = remainingTargets.shift()
+    1058|           expect(text).toMatch(nextTarget)
+       |                        ^
+    1059|           return remainingTargets.length === 0
+    1060|         }
+ ❯ EventEmitter.handleMsg playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1081:22
+ ❯ HMRMockLogger.log playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1218:17
+ ❯ globalThis.log playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1161:39
+ ❯ eval playground-temp-serve/hmr-ssr/hmrDep.js:17:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   serve  playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > hmr works correctly > invalidate
+AssertionError: expected '(dep) foo from dispose: 2' to match '>>> vite:beforeUpdate -- update'
+
+Expected: ">>> vite:beforeUpdate -- update"
+Received: "(dep) foo from dispose: 2"
+
+ ❯ processMsg playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1058:24
+    1056|         processMsg = (text: string) => {
+    1057|           const nextTarget = remainingTargets.shift()
+    1058|           expect(text).toMatch(nextTarget)
+       |                        ^
+    1059|           return remainingTargets.length === 0
+    1060|         }
+ ❯ EventEmitter.handleMsg playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1081:22
+ ❯ HMRMockLogger.log playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1218:17
+ ❯ globalThis.log playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1161:39
+ ❯ eval playground-temp-serve/hmr-ssr/hmrDep.js:13:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 22 lines omitted ...]

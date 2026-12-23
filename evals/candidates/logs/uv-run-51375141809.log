@@ -1,0 +1,289 @@
+=== job: test / cargo test on linux | failed step: Cargo test ===
+[... 4707 lines omitted ...]
+        PASS [   0.239s] (3688/6767) uv::sync sync::match_runtime_optional
+        PASS [   0.392s] (3689/6767) uv::sync sync::locked
+        PASS [   0.369s] (3690/6767) uv::sync sync::mixed_requires_python
+        PASS [   0.817s] (3691/6767) uv::sync sync::build_system_requires_workspace
+        PASS [   0.979s] (3692/6767) uv::sync show_settings::upgrade_pip_cli_config_interaction
+        PASS [   0.310s] (3693/6767) uv::sync sync::no_binary_package_empty_environment_variable
+        FAIL [   0.515s] (3694/6767) uv::sync sync::mismatched_name_self_editable_package
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: mismatched_name_self_editable_package
+    Source: crates/uv/tests/sync/sync.rs:13476
+    ────────────────────────────────────────────────────────────────────────────────
+    Expression: snapshot
+    ────────────────────────────────────────────────────────────────────────────────
+    -old snapshot
+    +new results
+    ────────────┬───────────────────────────────────────────────────────────────────
+        1     1 │ exit_code: 1 (failure)
+        2     2 │ ----- stderr -----
+        3       │-Resolved 2 packages in [TIME]
+        4       │-error: Failed to build `foo @ file://[TEMP_DIR]/`
+        5       │-  cause: Package metadata name `project` does not match given name `foo`
+        6       │-
+        7       │-hint: `foo` was included because `project` (v0.1.0) depends on `foo`
+              3 │+error: Package metadata name `project` does not match given name `foo`
+    ────────────┴───────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test sync::mismatched_name_self_editable_package ... FAILED
+
+    failures:
+
+    ---- sync::mismatched_name_self_editable_package stdout ----
+    ---- sync::mismatched_name_self_editable_package stderr ----
+
+
+    failures:
+        sync::mismatched_name_self_editable_package
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 364 filtered out; finished in 0.51s
+    
+  stderr ───
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit status: 1
+    ----- stdout -----
+
+    ----- stderr -----
+[... 3189 lines omitted ...]
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit status: 1
+    ----- stdout -----
+
+    ----- stderr -----
+    error: Package metadata name `project` does not match given name `foo`
+
+    ────────────────────────────────────────────────────────────────────────────────
+
+
+    thread 'main' (148687) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.49.0/src/runtime.rs:734:13:
+    snapshot assertion for 'mismatched_name_self_editable_package' failed in line 13476
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: insta::runtime::assert_snapshot
+       3: <sync::sync::mismatched_name_self_editable_package::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+        FAIL [   0.545s] (3695/6767) uv::sync sync::mismatched_name_self_editable
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: mismatched_name_self_editable
+    Source: crates/uv/tests/sync/sync.rs:13437
+    ────────────────────────────────────────────────────────────────────────────────
+    Expression: snapshot
+    ────────────────────────────────────────────────────────────────────────────────
+    -old snapshot
+    +new results
+    ────────────┬───────────────────────────────────────────────────────────────────
+        1     1 │ exit_code: 1 (failure)
+        2     2 │ ----- stderr -----
+        3       │-Resolved 2 packages in [TIME]
+        4       │-error: Failed to build `foo @ file://[TEMP_DIR]/`
+        5       │-  cause: Package metadata name `project` does not match given name `foo`
+        6       │-
+        7       │-hint: `foo` was included because `project` (v0.1.0) depends on `foo`
+              3 │+error: Package metadata name `project` does not match given name `foo`
+    ────────────┴───────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test sync::mismatched_name_self_editable ... FAILED
+
+    failures:
+
+    ---- sync::mismatched_name_self_editable stdout ----
+    ---- sync::mismatched_name_self_editable stderr ----
+
+
+    failures:
+        sync::mismatched_name_self_editable
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 364 filtered out; finished in 0.54s
+    
+  stderr ───
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit status: 1
+    ----- stdout -----
+
+    ----- stderr -----
+    error: Package metadata name `project` does not match given name `foo`
+
+    ────────────────────────────────────────────────────────────────────────────────
+
+
+    thread 'main' (148646) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.49.0/src/runtime.rs:734:13:
+    snapshot assertion for 'mismatched_name_self_editable' failed in line 13437
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+       1: core::panicking::panic_fmt
+       2: insta::runtime::assert_snapshot
+       3: <sync::sync::mismatched_name_self_editable::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+error: test run failed
+##[error]Process completed with exit code 100.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pending-snapshots-linux
+  path: pending-snapshots/
+  if-no-files-found: ignore
+  include-hidden-files: true
+  retention-days: 14
+  compression-level: 6
+[... 91 lines omitted ...]
+
+=== job: test / cargo test on windows 2 of 3 | failed step: Cargo test ===
+[... 3161 lines omitted ...]
+        SKIP [         ] (─────────) uv::sync sync::sync_active_project_environment
+        SKIP [         ] (─────────) uv::sync sync::sync_active_project_environment_with_relative_managed_python_dir
+        PASS [   1.744s] ( 676/1692) uv::python python_pin::python_pin_install
+        PASS [   0.458s] ( 677/1692) uv::sync sync::path_hash_mismatch
+        SKIP [         ] (─────────) uv::sync sync::sync_active_script_environment_non_virtualenv
+        PASS [   0.477s] ( 678/1692) uv::sync sync::project_build_hashes_incorrect
+        FAIL [   0.787s] ( 679/1692) uv::sync sync::mismatched_name_self_editable_package
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: mismatched_name_self_editable_package
+    Source: D:/uv:13476
+    ───────────────────────────────────────────────────────────────────────────────
+    Expression: snapshot
+    ───────────────────────────────────────────────────────────────────────────────
+    -old snapshot
+    +new results
+    ────────────┬──────────────────────────────────────────────────────────────────
+        1     1 │ exit_code: 1 (failure)
+        2     2 │ ----- stderr -----
+        3       │-Resolved 2 packages in [TIME]
+        4       │-error: Failed to build `foo @ file://[TEMP_DIR]/`
+        5       │-  cause: Package metadata name `project` does not match given name `foo`
+        6       │-
+        7       │-hint: `foo` was included because `project` (v0.1.0) depends on `foo`
+              3 │+error: Package metadata name `project` does not match given name `foo`
+    ────────────┴──────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test sync::mismatched_name_self_editable_package ... FAILED
+
+    failures:
+
+    ---- sync::mismatched_name_self_editable_package stdout ----
+    ---- sync::mismatched_name_self_editable_package stderr ----
+
+
+    failures:
+        sync::mismatched_name_self_editable_package
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 338 filtered out; finished in 0.78s
+    
+  stderr ───
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit code: 1
+    ----- stdout -----
+
+    ----- stderr -----
+    error: Package metadata name `project` does not match given name `foo`
+
+    ────────────────────────────────────────────────────────────────────────────────
+
+
+    thread 'main' (2180) panicked at D:\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\insta-1.49.0\src\runtime.rs:734:13:
+    snapshot assertion for 'mismatched_name_self_editable_package' failed in line 13476
+    stack backtrace:
+       0: std::panicking::panic_handler
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:676
+[... 2941 lines omitted ...]
+        PASS [   1.611s] (1689/1692) uv::python python_upgrade::python_transparent_upgrade_venv_venv
+        PASS [   0.543s] (1690/1692) uv::python python_upgrade::python_upgrade_force_install
+        PASS [   0.849s] (1691/1692) uv::python python_upgrade::python_upgrade_implementation
+        PASS [   1.168s] (1692/1692) uv::python python_upgrade::python_upgrade_transparent_from_venv_module
+────────────
+     Summary [  48.399s] 1692 tests run: 1691 passed, 1 failed, 3452 skipped
+        FAIL [   0.787s] ( 679/1692) uv::sync sync::mismatched_name_self_editable_package
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: mismatched_name_self_editable_package
+    Source: D:/uv:13476
+    ───────────────────────────────────────────────────────────────────────────────
+    Expression: snapshot
+    ───────────────────────────────────────────────────────────────────────────────
+    -old snapshot
+    +new results
+    ────────────┬──────────────────────────────────────────────────────────────────
+        1     1 │ exit_code: 1 (failure)
+        2     2 │ ----- stderr -----
+        3       │-Resolved 2 packages in [TIME]
+        4       │-error: Failed to build `foo @ file://[TEMP_DIR]/`
+        5       │-  cause: Package metadata name `project` does not match given name `foo`
+        6       │-
+        7       │-hint: `foo` was included because `project` (v0.1.0) depends on `foo`
+              3 │+error: Package metadata name `project` does not match given name `foo`
+    ────────────┴──────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test sync::mismatched_name_self_editable_package ... FAILED
+
+    failures:
+
+    ---- sync::mismatched_name_self_editable_package stdout ----
+    ---- sync::mismatched_name_self_editable_package stderr ----
+
+
+    failures:
+        sync::mismatched_name_self_editable_package
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 338 filtered out; finished in 0.78s
+    
+  stderr ───
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Unfiltered output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ----- exit status -----
+    exit code: 1
+    ----- stdout -----
+
+    ----- stderr -----
+    error: Package metadata name `project` does not match given name `foo`
+
+    ────────────────────────────────────────────────────────────────────────────────
+
+
+    thread 'main' (2180) panicked at D:\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\insta-1.49.0\src\runtime.rs:734:13:
+    snapshot assertion for 'mismatched_name_self_editable_package' failed in line 13476
+    stack backtrace:
+       0: std::panicking::panic_handler
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:676
+       1: core::panicking::panic_fmt
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:80
+       2: insta::runtime::assert_snapshot
+       3: <anyhow::error::ContextError<alloc::string::String, anyhow::Error> as core::fmt::Display>::fmt
+       4: core::ops::function::FnOnce::call_once
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\ops\function.rs:250
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+error: test run failed
+##[error]Process completed with exit code 100.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pending-snapshots-windows-2
+  path: pending-snapshots/
+  if-no-files-found: ignore
+  include-hidden-files: true
+  retention-days: 14
+  compression-level: 6
+[... 109 lines omitted ...]
