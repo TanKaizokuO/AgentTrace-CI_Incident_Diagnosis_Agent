@@ -1,0 +1,95 @@
+=== job: Pyodide build | failed step: Build and test pandas for Pyodide ===
+[... 4485 lines omitted ...]
+                self._context = _contextvars.Context()
+    
+        try:
+            # Start joinable thread
+>           _start_joinable_thread(self._bootstrap, handle=self._os_thread_handle,
+                                   daemon=self.daemon)
+E                                  RuntimeError: can't start new thread
+
+/lib/python314.zip/threading.py:1005: RuntimeError
+______________________ test_concurrent_materialize[views] ______________________
+
+share = False
+
+    @pytest.mark.parametrize("share", [True, False], ids=["same-array", "views"])
+    def test_concurrent_materialize(share):
+        # large enough that the gather, which releases the GIL, takes a while
+[... 52 lines omitted ...]
+                self._context = _contextvars.Context()
+    
+        try:
+            # Start joinable thread
+>           _start_joinable_thread(self._bootstrap, handle=self._os_thread_handle,
+                                   daemon=self.daemon)
+E                                  RuntimeError: can't start new thread
+
+/lib/python314.zip/threading.py:1005: RuntimeError
+______________________ test_concurrent_overlapping_slices ______________________
+
+    def test_concurrent_overlapping_slices():
+        n = 200_000
+        data = pd.array([f"value{i}" for i in range(n)], dtype=STR)
+        pending = data.take(np.arange(n - 1, -1, -1))
+        slices = [pending[i : n - i] for i in range(8)]
+[... 45 lines omitted ...]
+                self._context = _contextvars.Context()
+    
+        try:
+            # Start joinable thread
+>           _start_joinable_thread(self._bootstrap, handle=self._os_thread_handle,
+                                   daemon=self.daemon)
+E                                  RuntimeError: can't start new thread
+
+/lib/python314.zip/threading.py:1005: RuntimeError
+============================= slowest 30 durations =============================
+3.79s call     tests/series/test_logical_ops.py::test_logical_op_ea_datetimelike_raises[int64-period[D]-Index-xor]
+3.03s call     tests/plotting/frame/test_frame_subplots.py::TestDataFramePlotsSubplots::test_subplots_timeseries[area]
+1.60s call     tests/plotting/test_datetimelike.py::TestTSPlot::test_line_plot_period_mlt_frame[3Y]
+1.60s call     tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-float_na_values]
+1.18s call     tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-parse_dates_fallback]
+1.13s call     tests/extension/test_masked.py::TestMaskedArrays::test_plot_on_x_axis[Int64Dtype-skipna]
+[... 3 lines omitted ...]
+0.75s call     tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-category]
+0.70s call     tests/io/sas/test_sas7bdat.py::test_deleted_rows[4-False]
+0.70s call     tests/io/sas/test_sas7bdat.py::test_deleted_rows[4-True]
+0.56s call     tests/frame/methods/test_cov_corr.py::TestDataFrameCorr::test_corr_scipy_method[kendall]
+0.54s call     tests/io/json/test_ujson.py::test_indent_deeply_nested_does_not_overflow_buffer[dict-8]
+0.53s call     tests/io/json/test_ujson.py::test_indent_deeply_nested_does_not_overflow_buffer[list-8]
+0.41s call     tests/io/sas/test_sas7bdat.py::test_deleted_rows[7-False]
+0.41s call     tests/io/sas/test_sas7bdat.py::test_deleted_rows[7-True]
+0.37s call     tests/plotting/frame/test_frame.py::TestDataFramePlots::test_errorbar_timeseries[bar]
+0.36s call     tests/window/test_dtypes.py::test_series_dtypes[int16-None-median-data22-expected_data22-True-None]
+0.36s call     tests/plotting/test_datetimelike.py::TestTSPlot::test_mixed_freq_bday_onto_finer_axis[s]
+0.36s call     tests/plotting/frame/test_frame.py::TestDataFramePlots::test_errorbar_timeseries[barh]
+0.36s call     tests/plotting/test_misc.py::TestDataFramePlots::test_scatter_matrix_inner_ticks_hidden_on_all_sides
+0.35s call     tests/libs/test_hashtable.py::test_khash_allocation_failure[get_indexer_non_unique]
+0.35s call     tests/plotting/test_misc.py::TestDataFramePlots::test_scatter_matrix_axis[True]
+0.34s call     tests/plotting/test_misc.py::TestDataFramePlots::test_scatter_matrix_axis_smaller[True]
+0.33s call     tests/plotting/test_datetimelike.py::TestTSPlot::test_frame_inferred
+0.32s teardown tests/window/test_win_type.py::test_weighted_var_big_window_no_segfault[barthann-False]
+0.30s call     tests/io/json/test_ujson.py::test_indent_deeply_nested_does_not_overflow_buffer[dict-4]
+0.30s call     tests/libs/test_hashtable.py::test_khash_allocation_failure[duplicated-object]
+0.29s call     tests/io/parser/test_parallel_read.py::test_row_blocked_conversion_leading_overflow[1]
+=========================== short test summary info ============================
+FAILED ../venv-test/lib/python3.14/site-packages/pandas/tests/arrays/arrow/test_deferred_take.py::test_concurrent_materialize[same-array] - RuntimeError: can't start new thread
+FAILED ../venv-test/lib/python3.14/site-packages/pandas/tests/arrays/arrow/test_deferred_take.py::test_concurrent_materialize[views] - RuntimeError: can't start new thread
+FAILED ../venv-test/lib/python3.14/site-packages/pandas/tests/arrays/arrow/test_deferred_take.py::test_concurrent_overlapping_slices - RuntimeError: can't start new thread
+= 3 failed, 251067 passed, 13448 skipped, 6434 deselected, 1246 xfailed in 946.40s (0:15:46) =
+##[endgroup]
+                                                           ✕ 1015.88s
+##[error]cibuildwheel: Command python -c 'import pandas as pd; print(pd.__version__)' && python -m pytest -m "not clipboard and not single_cpu and not slow and not network and not db" --no-strict-data-files -p no:cacheprovider "$(python -c 'import os, pandas; print(os.path.dirname(pandas.__file__))')"  failed with code 1. 
+
+##[error]Process completed with exit code 1.
+##[end-action id=__pypa_cibuildwheel.__run;outcome=failure;conclusion=failure;duration_ms=1135025]
+##[start-action display=Run $env:PATH = "$env:CIBW_PREPEND_PATH%3B$env:PATH";id=__pypa_cibuildwheel.__run_2]
+##[end-action id=__pypa_cibuildwheel.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Post job cleanup.
+##[start-action display=Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97;id=__41194f24-205f-4fd4-9a80-48235c0540f5.python]
+##[end-action id=__41194f24-205f-4fd4-9a80-48235c0540f5.python;outcome=skipped;conclusion=skipped;duration_ms=0]
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/cb37431e-0301-4f3a-86d0-a40119f07ebf' before making global git config changes
+[... 12 lines omitted ...]

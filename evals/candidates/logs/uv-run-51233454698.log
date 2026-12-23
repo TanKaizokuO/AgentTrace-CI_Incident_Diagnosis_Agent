@@ -1,0 +1,36 @@
+=== job: test uv publish | failed step: Publish test packages ===
+[... 2426 lines omitted ...]
+Publishing 2 files to https://test.pypi.org/legacy/
+DEBUG Using request connect timeout of 10s and read timeout of 900s for upload client
+DEBUG Using request connect timeout of 10s and read timeout of 30s for oidc client
+Hashing astral_test_token-0.20261223030520.303-py3-none-any.whl (7.1KiB)
+DEBUG Hashing `dist/astral_test_token-0.20261223030520.303-py3-none-any.whl`
+Uploading astral_test_token-0.20261223030520.303-py3-none-any.whl (7.1KiB)
+DEBUG Using HTTP Basic authentication
+DEBUG Response code for https://test.pypi.org/legacy/: 406 Not Acceptable
+TRACE Response headers for https://test.pypi.org/legacy/: Response { url: "https://test.pypi.org/legacy/", status: 406, headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", "accept-ranges": "bytes", "date": "Wed, 23 Dec 2026 03:05:20 GMT", "x-served-by": "cache-pdk-kpdk2140054-PDK", "x-cache": "MISS", "x-cache-hits": "0", "x-timer": "S1797995121.534573,VS0,VE8", "stri [cut]
+TRACE Response content for non-200 response for https://test.pypi.org/legacy/: 
+DEBUG Upload error response: 
+DEBUG Finalizing publishing session: failed
+error: Failed to publish `dist/astral_test_token-0.20261223030520.303-py3-none-any.whl` to `https://test.pypi.org/legacy/`
+  cause: Server returned status code 406 Not Acceptable. Server says:
+Traceback (most recent call last):
+  File "/home/runner/work/uv/uv/scripts/publish/test_publish.py", line 408, in run
+    project = self._publish_fresh()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/uv/uv/scripts/publish/test_publish.py", line 439, in _publish_fresh
+    self.session.publish(project, destination)
+  File "/home/runner/work/uv/uv/scripts/publish/test_publish.py", line 356, in publish
+    return self.run_command(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/uv/uv/scripts/publish/test_publish.py", line 330, in run_command
+    result = run(
+             ^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '[PosixPath('/home/runner/work/uv/uv/uv'), 'publish', '--publish-url', 'https://test.pypi.org/legacy/']' returned non-zero exit status 2.
+##[endgroup]
+##[error]Process completed with exit code 1.
+Post job cleanup.
+Post job cleanup.
+[... 15 lines omitted ...]

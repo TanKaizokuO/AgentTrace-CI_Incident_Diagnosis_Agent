@@ -1,0 +1,45 @@
+=== job: Type Checking | failed step: Typing Checks ===
+[... 1536 lines omitted ...]
+pyright reportGeneralTypeIssues..........................................Failed
+- hook id: pyright
+- duration: 12.88s
+- exit code: 1
+
+/home/runner/work/pandas/pandas/pandas/io/json/_reader.py
+  /home/runner/work/pandas/pandas/pandas/io/json/_reader.py:11:26 - error: "json_reader" is unknown import symbol (reportAttributeAccessIssue)
+  /home/runner/work/pandas/pandas/pandas/io/json/_reader.py:50:41 - error: Expected 0 positional arguments (reportCallIssue)
+/home/runner/work/pandas/pandas/pandas/io/json/_writer.py
+  /home/runner/work/pandas/pandas/pandas/io/json/_writer.py:11:26 - error: "json_writer" is unknown import symbol (reportAttributeAccessIssue)
+3 errors, 0 warnings, 0 informations
+
+mypy.....................................................................Failed
+- hook id: mypy
+- duration: 22.77s
+- exit code: 1
+
+pandas/tests/arrays/test_datetimelike.py:1519: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/test_parallel_read.py:2034: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/arrays/arrow/test_string.py:923: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/common/test_read_errors.py:376: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/io/json/_writer.py:11: error: Module "pandas._libs" has no attribute "json_writer"  [attr-defined]
+pandas/io/json/_writer.py:94: error: Incompatible types in assignment (expression has type "type[signedinteger[_64Bit]]", variable has type "type[signedinteger[_32Bit]]")  [assignment]
+pandas/io/json/_writer.py:160: error: Missing type arguments for generic type "Callable"  [type-arg]
+pandas/io/json/_reader.py:11: error: Module "pandas._libs" has no attribute "json_reader"  [attr-defined]
+pandas/io/json/_reader.py:34: error: Missing type arguments for generic type "tuple"  [type-arg]
+pandas/io/json/_reader.py:50: error: Too many arguments for "BaseStringArray"  [call-arg]
+pandas/io/json/_reader.py:50: error: Unexpected keyword argument "dtype" for "BaseStringArray"  [call-arg]
+pandas/io/json/_reader.py:76: error: Incompatible types in assignment (expression has type "Index", variable has type "RangeIndex")  [assignment]
+pandas/tests/frame/test_constructors.py:1959: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:983: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:993: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:994: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:1001: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Found 8 errors in 2 files (checked 1492 source files)
+
+mypy (stubtest)..........................................................Passed
+- hook id: stubtest
+- duration: 38.27s
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[start-action display=Install typing;id=__40001776-7239-408b-ad70-c0d6fafc17c0.__prefix-dev_setup-pixi]
+[... 18 lines omitted ...]

@@ -1,0 +1,40 @@
+=== job: Lint: node-26, ubuntu-latest | failed step: Typecheck ===
+[... 333 lines omitted ...]
+Finished in 92ms on 2672 files using 4 threads.
+##[group]Run pnpm run typecheck
+pnpm run typecheck
+shell: /usr/bin/bash -e {0}
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+  VITEST_SEGFAULT_RETRY: 3
+  PNPM_HOME: /home/runner/setup-pnpm
+  PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+##[endgroup]
+$ tsc -p scripts && pnpm -r --parallel run typecheck
+Scope: 299 of 300 workspace projects
+packages/plugin-legacy typecheck$ tsc
+packages/create-vite typecheck$ tsc
+packages/vite typecheck$ tsc && tsc -p src/node && tsc -p src/client && tsc -p src/module-runner && tsc -p src/shared && tsc -p src/node/__tests_dts__ && tsc -p src/module-runner/__tests_dts__
+playground typecheck$ tsc
+packages/create-vite typecheck: Done
+packages/plugin-legacy typecheck: Done
+playground typecheck: Done
+packages/vite typecheck: src/node/server/pluginContainer.ts(442,22): error TS2741: Property 'markNotCacheable' is missing in type 'ResolveIdContext' but required in type 'PluginContext'.
+packages/vite typecheck: src/node/server/pluginContainer.ts(530,60): error TS2741: Property 'markNotCacheable' is missing in type 'LoadPluginContext' but required in type 'PluginContext'.
+packages/vite typecheck: src/node/server/pluginContainer.ts(611,24): error TS2741: Property 'markNotCacheable' is missing in type 'import("/home/runner/work/vite/vite/packages/vite/src/node/server/pluginContainer").TransformPluginContext' but required in type 'import("/home/runner/work/vite/vite/node_modules/.pnpm/rolldown@1.4.0/node_modules/rolldown/dist/shared/define-config-vckEQg8d").K'.
+packages/vite typecheck: Failed
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/runner/work/vite/vite/packages/vite
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[command]/home/runner/setup-pnpm/pnpm store prune
+Checking 2 registered project(s) for global virtual store usage
+Removed 1 package from global virtual store
+Removed all cached metadata files
+[... 23 lines omitted ...]

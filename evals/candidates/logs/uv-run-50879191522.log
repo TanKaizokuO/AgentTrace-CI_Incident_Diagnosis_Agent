@@ -1,0 +1,76 @@
+=== job: build-docker / build uv | failed step: Build and save image ===
+[... 2870 lines omitted ...]
+#68 108.6   = note: `#[warn(linker_messages)]` on by default
+#68 108.6 
+#68 108.6 warning: `uv` (bin "uvx") generated 1 warning
+#68 ...
+
+#69 [linux/arm64 build 17/18] RUN case "linux/arm64" in   "linux/arm64") export JEMALLOC_SYS_WITH_LG_PAGE=16;;   esac &&   cargo auditable zigbuild --locked --bin uv --bin uvx --target $(cat rust_target.txt) --release
+#69 116.5 error: linking with `/root/.cache/cargo-zigbuild/0.23.0/wrappers/feae/zigcc-aarch64-unknown-linux-musl-5d3b.sh` failed: exit status: 1
+#69 116.5   |
+#69 116.5   = note:  "/root/.cache/cargo-zigbuild/0.23.0/wrappers/feae/zigcc-aarch64-unknown-linux-musl-5d3b.sh" "-Wl,--fix-cortex-a53-843419" "<sysroot>/lib/rustlib/aarch64-unknown-linux-musl/lib/self-contained/crt1.o" "<sysroot>/lib/rustlib/aarch64-unknown-linux-musl/lib/self-contained/crti.o" "<sysroot>/lib/rustlib/aarch64-unknown-linux-musl/lib/self-contained/crtbegin.o" "<1 object files omitt [cut]
+#69 116.5   = note: some arguments are omitted. use `--verbose` to show all linker arguments
+#69 116.5   = note: warning: ignoring deprecated linker optimization setting '1'
+#69 116.5           error: sub-compilation of libzigc failed
+#69 116.5               note: LLVM failed to parse 'aarch64-unknown-linux5.10.0-musl': Cannot choose between targets "aarch64" and "aarch64"
+#69 116.5               note: failed to link with LLD: UnableToWriteArchive
+#69 116.5           error: sub-compilation of compiler_rt failed
+#69 116.5               note: LLVM failed to parse 'aarch64-unknown-linux5.10.0-musl': Cannot choose between targets "aarch64" and "aarch64"
+#69 116.5               note: failed to link with LLD: UnableToWriteArchive
+#69 116.5           error: sub-compilation of libubsan failed
+#69 116.5               note: LLVM failed to parse 'aarch64-unknown-linux5.10.0-musl': Cannot choose between targets "aarch64" and "aarch64"
+#69 116.5               note: failed to link with LLD: UnableToWriteArchive
+#69 116.5           
+#69 116.5 
+#69 116.6 error: could not compile `uv` (bin "uvx") due to 1 previous error
+#69 116.6 warning: build failed, waiting for other jobs to finish...
+#69 ...
+
+#67 FROM ghcr.io/astral-sh/uv:latest@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f
+#67 ...
+
+#65 docker-image://docker.io/docker/buildkit-syft-scanner:stable-1
+#65 ...
+
+[... 26 lines omitted ...]
+
+#62 docker-image://docker.io/docker/buildkit-syft-scanner:stable-1
+#62 ...
+
+#69 [linux/arm64 build 17/18] RUN case "linux/arm64" in   "linux/arm64") export JEMALLOC_SYS_WITH_LG_PAGE=16;;   esac &&   cargo auditable zigbuild --locked --bin uv --bin uvx --target $(cat rust_target.txt) --release
+#69 464.9 warning: linker stderr: ignoring deprecated linker optimization setting '1'
+#69 464.9   |
+#69 464.9   = note: `#[warn(linker_messages)]` on by default
+#69 464.9 
+#69 465.2 warning: `uv` (bin "uv") generated 1 warning
+#69 ERROR: process "/bin/sh -c case \"${TARGETPLATFORM}\" in   \"linux/arm64\") export JEMALLOC_SYS_WITH_LG_PAGE=16;;   esac &&   cargo auditable zigbuild --locked --bin uv --bin uvx --target $(cat rust_target.txt) --release" did not complete successfully: exit code: 101
+
+#62 docker-image://docker.io/docker/buildkit-syft-scanner:stable-1
+------
+ > [linux/arm64 build 17/18] RUN case "linux/arm64" in   "linux/arm64") export JEMALLOC_SYS_WITH_LG_PAGE=16;;   esac &&   cargo auditable zigbuild --locked --bin uv --bin uvx --target $(cat rust_target.txt) --release:
+116.5               note: failed to link with LLD: UnableToWriteArchive
+116.5           
+116.5 
+116.6 error: could not compile `uv` (bin "uvx") due to 1 previous error
+116.6 warning: build failed, waiting for other jobs to finish...
+464.9 warning: linker stderr: ignoring deprecated linker optimization setting '1'
+464.9   |
+464.9   = note: `#[warn(linker_messages)]` on by default
+464.9 
+465.2 warning: `uv` (bin "uv") generated 1 warning
+------
+time="2026-12-21T19:26:49Z" level=warning msg="No output specified with depot driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load"
+
+Build Summary: https://depot.dev/orgs/lzr4hcffwb/projects/v094vdzkdt/builds/9xmtjl3gm6
+failed to solve: process "/bin/sh -c case \"${TARGETPLATFORM}\" in   \"linux/arm64\") export JEMALLOC_SYS_WITH_LG_PAGE=16;;   esac &&   cargo auditable zigbuild --locked --bin uv --bin uvx --target $(cat rust_target.txt) --release" did not complete successfully: exit code: 101
+##[error]failed with: failed to solve: process "/bin/sh -c case \"${TARGETPLATFORM}\" in   \"linux/arm64\") export JEMALLOC_SYS_WITH_LG_PAGE=16;;   esac &&   cargo auditable zigbuild --locked --bin uv --bin uvx --target $(cat rust_target.txt) --release" did not complete successfully: exit code: 101
+Post job cleanup.
+##[group]Removing temp folder /tmp/depot-build-push-hQfgho
+##[endgroup]
+Post job cleanup.
+##[group]Logout from docker.io
+[command]/usr/bin/docker logout docker.io
+Removing login credentials for docker.io
+##[endgroup]
+##[group]Post cache
+[... 19 lines omitted ...]

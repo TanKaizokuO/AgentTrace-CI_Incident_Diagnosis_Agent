@@ -1,0 +1,143 @@
+=== job: Type Checking | failed step: Typing Checks ===
+[... 1448 lines omitted ...]
+  [131/165] Linking target pandas/_libs/arrays.cpython-313-x86_64-linux-gnu.so
+  [132/165] Linking target pandas/_libs/hashing.cpython-313-x86_64-linux-gnu.so
+  [133/165] Linking target pandas/_libs/index.cpython-313-x86_64-linux-gnu.so
+  [134/165] Linking target pandas/_libs/indexing.cpython-313-x86_64-linux-gnu.so
+  [135/165] Linking target pandas/_libs/internals.cpython-313-x86_64-linux-gnu.so
+  [136/165] Linking target pandas/_libs/interval.cpython-313-x86_64-linux-gnu.so
+  [137/165] Compiling C object pandas/_libs/algos.cpython-313-x86_64-linux-gnu.so.p/meson-generated_algos.pyx.c.o
+  [138/165] Linking target pandas/_libs/json_writer.cpython-313-x86_64-linux-gnu.so
+  [139/165] Linking target pandas/_libs/json_reader.cpython-313-x86_64-linux-gnu.so
+  [140/165] Linking target pandas/_libs/algos.cpython-313-x86_64-linux-gnu.so
+  [141/165] Linking target pandas/_libs/join.cpython-313-x86_64-linux-gnu.so
+  [142/165] Linking target pandas/_libs/missing.cpython-313-x86_64-linux-gnu.so
+  [143/165] Linking target pandas/_libs/lib.cpython-313-x86_64-linux-gnu.so
+  [144/165] Linking target pandas/_libs/pandas_datetime.cpython-313-x86_64-linux-gnu.so
+  [145/165] Linking target pandas/_libs/pandas_parser.cpython-313-x86_64-linux-gnu.so
+  [146/165] Linking target pandas/_libs/parsers.cpython-313-x86_64-linux-gnu.so
+  [147/165] Linking target pandas/_libs/ops.cpython-313-x86_64-linux-gnu.so
+  [148/165] Linking target pandas/_libs/_ujson.cpython-313-x86_64-linux-gnu.so
+  [149/165] Linking target pandas/_libs/ops_dispatch.cpython-313-x86_64-linux-gnu.so
+  [150/165] Linking target pandas/_libs/properties.cpython-313-x86_64-linux-gnu.so
+  [151/165] Linking target pandas/_libs/reshape.cpython-313-x86_64-linux-gnu.so
+  [152/165] Linking target pandas/_libs/sas.cpython-313-x86_64-linux-gnu.so
+  [153/165] Linking target pandas/_libs/byteswap.cpython-313-x86_64-linux-gnu.so
+  [154/165] Linking target pandas/_libs/tslib.cpython-313-x86_64-linux-gnu.so
+  [155/165] Linking target pandas/_libs/testing.cpython-313-x86_64-linux-gnu.so
+  [156/165] Linking target pandas/_libs/writers.cpython-313-x86_64-linux-gnu.so
+  [157/165] Linking target pandas/_libs/window/indexers.cpython-313-x86_64-linux-gnu.so
+  [158/165] Compiling C object pandas/_libs/groupby.cpython-313-x86_64-linux-gnu.so.p/meson-generated_groupby.pyx.c.o
+  [159/165] Linking target pandas/_libs/groupby.cpython-313-x86_64-linux-gnu.so
+  [160/165] Compiling C++ object pandas/_libs/window/aggregations.cpython-313-x86_64-linux-gnu.so.p/meson-generated_aggregations.pyx.cpp.o
+  [161/165] Linking target pandas/_libs/window/aggregations.cpython-313-x86_64-linux-gnu.so
+  [162/165] Compiling C object pandas/_libs/sparse.cpython-313-x86_64-linux-gnu.so.p/meson-generated_sparse.pyx.c.o
+  [163/165] Linking target pandas/_libs/sparse.cpython-313-x86_64-linux-gnu.so
+  [164/165] Compiling C object pandas/_libs/hashtable.cpython-313-x86_64-linux-gnu.so.p/meson-generated_hashtable.pyx.c.o
+  [165/165] Linking target pandas/_libs/hashtable.cpython-313-x86_64-linux-gnu.so
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pandas
+  Building editable for pandas (pyproject.toml): started
+  Running command Building editable for pandas (pyproject.toml)
+  Building editable for pandas (pyproject.toml): finished with status 'done'
+  Created wheel for pandas: filename=pandas-3.2.0.dev0+989.gcf994bb656-cp313-cp313-linux_x86_64.whl size=47761 sha256=ed400fb790a66a3ca36cc4e293f919f8f72ee68705c7801e33ce4c2d97c4e883
+  Stored in directory: /tmp/pip-ephem-wheel-cache-7o2tvzqf/wheels/45/d8/72/fa224cebe0b0c3e950dae62f3f7a992917719dc9457915cabc
+Successfully built pandas
+Installing collected packages: pandas
+Successfully installed pandas-3.2.0.dev0+989.gcf994bb656
+##[group]Run pixi run ci-typing
+pixi run ci-typing
+shell: /usr/bin/bash -euox pipefail {0}
+##[endgroup]
++ pixi run ci-typing
+✨ Pixi task (ci-typing in typing): pre-commit run --verbose --hook-stage manual --all-files: (Run the type checkers (manual stage pre-commit hooks))
+[INFO] Initializing environment for https://github.com/astral-sh/ruff-pre-commit.
+[INFO] Initializing environment for https://github.com/<user>/vulture.
+[INFO] Initializing environment for https://github.com/<user>/codespell.
+[INFO] Initializing environment for https://github.com/<user>/cython-lint.
+[INFO] Initializing environment for https://github.com/<user>/pre-commit-hooks.
+[INFO] Initializing environment for https://github.com/<user>/isort.
+[INFO] Initializing environment for https://github.com/<user>/pygrep-hooks.
+[INFO] Initializing environment for https://github.com/<user>/sphinx-lint.
+[INFO] Initializing environment for https://github.com/<user>/mirrors-clang-format.
+[INFO] Initializing environment for https://github.com/<user>/pre-commit-mirror-meson.
+[INFO] Initializing environment for https://github.com/<user>/shellcheck-py.
+[INFO] Initializing environment for local:pyright@1.1.409.
+[INFO] Initializing environment for local.
+[INFO] Initializing environment for local:pyyaml.
+[INFO] Installing environment for https://github.com/<user>/pre-commit-hooks.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/<user>/isort.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for local.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+fix end of files.........................................................Passed
+- hook id: end-of-file-fixer
+- duration: 0.05s
+trim trailing whitespace.................................................Passed
+- hook id: trailing-whitespace
+- duration: 0.16s
+isort....................................................................Passed
+- hook id: isort
+- duration: 3.09s
+
+Skipped 1 files
+
+pyright..................................................................Passed
+- hook id: pyright
+- duration: 30.84s
+
+/home/runner/work/pandas/pandas/pandas/core/indexes/base.py
+  /home/runner/work/pandas/pandas/pandas/core/indexes/base.py:7454:25 - warning: Expression value is unused (reportUnusedExpression)
+0 errors, 1 warning, 0 informations
+
+pyright reportGeneralTypeIssues..........................................Passed
+- hook id: pyright
+- duration: 12.9s
+
+0 errors, 0 warnings, 0 informations
+
+mypy.....................................................................Passed
+- hook id: mypy
+- duration: 23.04s
+
+pandas/tests/arrays/test_datetimelike.py:1519: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/test_parallel_read.py:2034: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/arrays/arrow/test_string.py:923: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/common/test_read_errors.py:376: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/frame/test_constructors.py:1960: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:983: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:993: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:994: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:1001: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Success: no issues found in 1494 source files
+
+mypy (stubtest)..........................................................Failed
+- hook id: stubtest
+- duration: 36.35s
+- exit code: 1
+
+pandas._libs.json_reader.Document cannot be subclassed at runtime, but isn't marked with @final in the stub
+pandas._libs.json_reader.Document.__init__ is inconsistent, runtime does not have parameter "text". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_reader.Document.__init__ is inconsistent, runtime does not have parameter "precise_float". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.Column cannot be subclassed at runtime, but isn't marked with @final in the stub
+pandas._libs.json_writer.Column.__init__ is inconsistent, runtime does not have parameter "values". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.Column.__init__ is inconsistent, runtime does not have parameter "mask". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.Column.__init__ is inconsistent, runtime does not have parameter "utc". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.Column.__init__ is inconsistent, runtime does not have parameter "offsets". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.JSONWriter cannot be subclassed at runtime, but isn't marked with @final in the stub
+pandas._libs.json_writer.JSONWriter.__init__ is inconsistent, runtime does not have parameter "force_ascii". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.JSONWriter.__init__ is inconsistent, runtime does not have parameter "escape_slash". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.JSONWriter.__init__ is inconsistent, runtime does not have parameter "iso_dates". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.JSONWriter.__init__ is inconsistent, runtime does not have parameter "date_unit". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.JSONWriter.__init__ is inconsistent, runtime does not have parameter "default_handler". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.JSONWriter.__init__ is inconsistent, runtime does not have parameter "nested". You may need to write stubs for __new__ instead of __init__.
+pandas._libs.json_writer.JSONWriter.__init__ is inconsistent, runtime does not have parameter "indent". You may need to write stubs for __new__ instead of __init__.
+
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[start-action display=Install typing;id=__8a76cd8d-4d06-41bf-90c0-56953239be8d.__prefix-dev_setup-pixi]
+[... 18 lines omitted ...]

@@ -1,0 +1,37 @@
+{
+  "sources": [
+    {
+      "repo": "astral-sh/uv",
+      "licence": "Apache-2.0 OR MIT",
+      "ci_runs": 14,
+      "flaky_runs": 3,
+      "issues": 7,
+      "pinned_runs": [51375141809, 51283467104, 51233454698, 51153388688],
+      "pinned_issues": [1491, 3514, 2235, 18890, 5581],
+      "issue_searches": ["CI flaky in:title", "timeout CI in:title", "failed to resolve in:title"],
+      "skip_workflows": ["Diagnose workflow failure", "Rebase conflicted pull requests"]
+    },
+    {
+      "repo": "pandas-dev/pandas",
+      "licence": "BSD-3-Clause",
+      "ci_runs": 14,
+      "flaky_runs": 3,
+      "issues": 7,
+      "pinned_runs": [51404258467, 51403585322, 51385265437, 51324825288, 51324825372],
+      "pinned_issues": [64730, 59420, 44590, 39585],
+      "issue_searches": ["CI: failing in:title", "CI: timeout in:title", "BLD: fails in:title"],
+      "skip_workflows": ["Clean closed branch caches"]
+    },
+    {
+      "repo": "vitejs/vite",
+      "licence": "MIT",
+      "ci_runs": 14,
+      "flaky_runs": 3,
+      "issues": 8,
+      "pinned_runs": [51394754938, 51330772319, 51302794540, 51298370759, 51286588793],
+      "pinned_issues": [13672, 21117, 6859, 12062, 3301, 9719],
+      "issue_searches": ["flaky test in:title", "dependency build fails in:title"],
+      "skip_workflows": ["Semantic Pull Request"]
+    }
+  ]
+}

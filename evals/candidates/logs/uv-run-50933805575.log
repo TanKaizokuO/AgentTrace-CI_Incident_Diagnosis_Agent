@@ -1,0 +1,43 @@
+=== job: sync | failed step: Get uv token ===
+[... 8555 lines omitted ...]
+     Running `/home/runner/work/uv/uv/target/debug/uv-dev generate-sysconfig-metadata`
+Downloading python-build-standalone cpython-unix/targets.yml ...
+Up-to-date: generated_mappings.rs
+##[group]Run uv run --locked --python 3.12 --no-build --script scripts/sync-python-version-constants.py
+uv run --locked --python 3.12 --no-build --script scripts/sync-python-version-constants.py
+shell: /usr/bin/bash -e {0}
+env:
+  UV_LOCKED: 1
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+  CACHE_ON_FAILURE: false
+  CARGO_INCREMENTAL: 0
+##[endgroup]
+Installed 1 package in 1ms
+Python version constants are up to date
+##[group]Run astral-sh/github-actions/simple-token-service@a1219d234dc374e5d5724f1295a66c59dd51e6d2
+with:
+  exchange-url: ***/exchange
+  audience: ***
+  repository: astral-sh/uv
+  permissions: contents: write
+pull_requests: write
+
+env:
+  UV_LOCKED: 1
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+  CACHE_ON_FAILURE: false
+  CARGO_INCREMENTAL: 0
+##[endgroup]
+token exchange request failed (502)
+Post job cleanup.
+Post job cleanup.
+##[start-action display=Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951;id=__7a873ee8-0c08-42ea-9dfe-f7dd1c0dbbeb.__astral-sh_setup-uv]
+##[end-action id=__7a873ee8-0c08-42ea-9dfe-f7dd1c0dbbeb.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/3bd6c6ba-e3e5-46d8-9063-7f2df6f6901e' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[... 11 lines omitted ...]

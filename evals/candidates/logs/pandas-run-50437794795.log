@@ -1,0 +1,75 @@
+=== job: pandas-stubs tests against pandas nightly | failed step: Run pandas-stubs tests ===
+[... 872 lines omitted ...]
+            )
+>           warnings.warn(
+                msg,
+                klass,
+                stacklevel=find_stack_level(),
+            )
+E           pandas.errors.Pandas4Warning: Starting with pandas version 4.0 all arguments of Index.duplicated will be keyword-only.
+
+../../../.cache/pypoetry/virtualenvs/pandas-stubs--gN7E4JK-py3.15/lib/python3.15/site-packages/pandas/util/_decorators.py:337: Pandas4Warning
+________________________________ test_read_html ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_read_html0')
+
+    def test_read_html(tmp_path: Path) -> None:
+        check(assert_type(DF.to_html(), str), str)
+        # GH 1844
+[... 244 lines omitted ...]
+            raise ValueError(
+                "cannot skip rows starting from the end of the "
+                "data (you passed a negative value)"
+            )
+        if extract_links not in [None, "header", "footer", "body", "all"]:
+            raise ValueError(
+                "`extract_links` must be one of "
+                '{None, "header", "footer", "body", "all"}, got '
+                f'"{extract_links}"'
+            )
+    
+        validate_header_arg(header)
+        check_dtype_backend(dtype_backend)
+    
+        if flavor is not lib.no_default:
+            if engine is not None:
+                raise TypeError("Cannot specify both 'engine' and 'flavor'.")
+>           warnings.warn(
+                "The 'flavor' keyword in read_html is deprecated and will be removed "
+                "in a future version. Use 'engine' instead.",
+                Pandas4Warning,
+                stacklevel=find_stack_level(),
+            )
+E           pandas.errors.Pandas4Warning: The 'flavor' keyword in read_html is deprecated and will be removed in a future version. Use 'engine' instead.
+
+../../../.cache/pypoetry/virtualenvs/pandas-stubs--gN7E4JK-py3.15/lib/python3.15/site-packages/pandas/io/html.py:1341: Pandas4Warning
+=========================== short test summary info ============================
+FAILED tests/indexes/test_indexes.py::test_index_duplicated - pandas.errors.Pandas4Warning: Starting with pandas version 4.0 all arguments of Index.duplicated will be keyword-only.
+FAILED tests/test_io.py::test_read_html - pandas.errors.Pandas4Warning: The 'flavor' keyword in read_html is deprecated and will be removed in a future version. Use 'engine' instead.
+================== 2 failed, 3734 passed, 5 skipped in 25.33s ==================
+##[error]Process completed with exit code 1.
+##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+with:
+  script: const TITLE = 'CI: pandas-stubs tests fail against pandas nightly';
+const repo = { owner: context.repo.owner, repo: context.repo.repo };
+const runUrl = `${context.serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`;
+const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+  ...repo, state: 'open', creator: 'github-actions[bot]', per_page: 100,
+[... 42 lines omitted ...]
+  pythonLocation: /opt/hostedtoolcache/Python/3.15.3/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.15.3/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.3/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.3/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.3/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.15.3/x64/lib
+  FAILED: true
+##[endgroup]
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/f9d61256-b715-4854-98a3-f744619a6ba7' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/pandas/pandas
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[... 8 lines omitted ...]

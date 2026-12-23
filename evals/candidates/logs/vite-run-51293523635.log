@@ -1,0 +1,91 @@
+=== job: Build&Test: node-24, ubuntu-latest | failed step: Test unit ===
+[... 406 lines omitted ...]
+✓ 4 modules transformed.
+rendering chunks...
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ ../../../../../tmp/vite-bundled-dev-44dTEo/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+9:05:39 AM [vite] (ssr) Internal Server Error
+Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ ../../../../../tmp/vite-bundled-dev-44dTEo/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+[... 8 lines omitted ...]
+ ✓ packages/vite/src/node/__tests__/plugins/hooks.spec.ts (52 tests) 798ms
+ ❯ packages/vite/src/node/ssr/runtime/__tests__/server-runtime.spec.ts (72 tests | 1 failed | 2 skipped) 1811ms
+   ❯ module runner initialization (full bundle mode) (27)
+     ✓ correctly runs ssr code 44ms
+     ✓ css is loaded correctly 32ms
+     ✓ assets are loaded correctly 27ms
+     × ids with Vite queries are loaded correctly 49ms
+     ↓ modules with query strings are treated as different modules 24ms
+     ↓ exports is not modifiable 32ms [rolldown's module is not sealed]
+     ✓ throws the same error 18ms
+     ✓ correctly imports a virtual module 19ms
+     ✓ importing package from node_modules 27ms
+     ✓ importing native node package 20ms
+     ✓ resolves circular imports between modules with top-level await 22ms
+     ✓ this of the exported function should be undefined 23ms
+     ✓ cyclic /fixtures/cyclic2/test1/index.js 25ms
+[... 153 lines omitted ...]
+ ✓ packages/plugin-legacy/src/__tests__/readme.spec.ts (1 test) 0ms
+ ✓ packages/vite/src/node/ssr/runtime/__tests__/server-no-hmr.spec.ts (1 test) 10ms
+ ✓ packages/vite/src/node/__tests__/plugins/clientInjections.spec.ts (1 test) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/vite/src/node/ssr/runtime/__tests__/server-runtime.spec.ts > module runner initialization (full bundle mode) > ids with Vite queries are loaded correctly
+
+AssertionError: expected 'data:text/javascript;base64,ZXhwb3J0I…' to match '/assets'
+ Test Files  1 failed | 87 passed (88)
+
+      Tests  1 failed | 1433 passed | 8 skipped (1442)
+   Start at  09:05:36
+Expected: "/assets"
+   Duration  6.65s (tests 79%, transform 14%, import 7%)
+Received: "data:text/javascript;base64,ZXhwb3J0IGNvbnN0IHRlc3QgPSAnSSBhbSBpbml0aWFsaXplZCcKCmltcG9ydC5tZXRhLmhvdD8uYWNjZXB0KCkK"
+
+
+ ❯ packages/vite/src/node/ssr/runtime/__tests__/server-runtime.spec.ts:129:29
+    127|       const url = await runner.import('/fixtures/simple.js?url')
+    128|       if (fullBundle.length) {
+    129|         expect(url.default).toMatch('/assets')
+       |                             ^
+
+##[error]AssertionError: expected 'data:text/javascript;base64,ZXhwb3J0I…' to match '/assets'
+
+Expected: "/assets"
+Received: "data:text/javascript;base64,ZXhwb3J0IGNvbnN0IHRlc3QgPSAnSSBhbSBpbml0aWFsaXplZCcKCmltcG9ydC5tZXRhLmhvdD8uYWNjZXB0KCkK"
+
+ ❯ packages/vite/src/node/ssr/runtime/__tests__/server-runtime.spec.ts:129:29
+
+
+    130|       } else {
+    131|         expect(url.default).toMatchInlineSnapshot(`"/fixtures/simple.j…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+The store has not been written to since it was restored, not saving cache.
+[... 16 lines omitted ...]

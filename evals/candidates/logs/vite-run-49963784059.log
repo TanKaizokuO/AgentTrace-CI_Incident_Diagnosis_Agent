@@ -1,0 +1,40 @@
+=== job: Lint: node-26, ubuntu-latest | failed step: Typecheck ===
+[... 340 lines omitted ...]
+##[group]Run pnpm run typecheck
+pnpm run typecheck
+shell: /usr/bin/bash -e {0}
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+  VITEST_SEGFAULT_RETRY: 3
+  PNPM_HOME: /home/runner/setup-pnpm
+  PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+##[endgroup]
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+$ tsc -p scripts && pnpm -r --parallel run typecheck
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+Scope: 302 of 303 workspace projects
+packages/create-vite typecheck$ tsc
+packages/vite typecheck$ tsc && tsc -p src/node && tsc -p src/client && tsc -p src/module-runner && tsc -p src/shared && tsc -p src/node/__tests_dts__ && tsc -p src/module-runner/__tests_dts__
+playground typecheck$ tsc
+packages/plugin-legacy typecheck$ tsc
+packages/plugin-legacy typecheck: Done
+packages/create-vite typecheck: Done
+playground typecheck: glob-import/__tests__/glob-import.spec.ts(10,3): error TS6133: 'isBundled' is declared but its value is never read.
+playground typecheck: Failed
+[ELIFECYCLE] Command failed with exit code 1.
+packages/vite typecheck: Failed
+[ELIFECYCLE] Command failed with exit code 137.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/runner/work/vite/vite/playground
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[command]/home/runner/setup-pnpm/pnpm store prune
+Checking 2 registered project(s) for global virtual store usage
+Removed 1 package from global virtual store
+Removed all cached metadata files
+[... 25 lines omitted ...]

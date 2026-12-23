@@ -1,0 +1,212 @@
+=== job: Lint: node-26, ubuntu-latest | failed step: Check formatting ===
+[... 246 lines omitted ...]
+  NODE_OPTIONS: --max-old-space-size=6144
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+  VITEST_SEGFAULT_RETRY: 3
+  PNPM_HOME: /home/runner/setup-pnpm
+  PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+##[endgroup]
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+$ pnpm -r --filter='./packages/*' run build
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+Scope: 3 of 301 workspace projects
+packages/create-vite build$ tsdown
+packages/vite build$ premove dist && pnpm build-bundle && pnpm build-types
+packages/vite build: [WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+packages/vite build: $ rolldown --config rolldown.config.ts
+packages/create-vite build: ℹ tsdown v0.23.11 powered by rolldown v1.5.1
+packages/vite build: shimmed: postcss-import/index.js
+packages/vite build: shimmed: postcss-import/lib/parse-styles.js
+packages/create-vite build: ℹ config file: /home/runner/work/vite/vite/packages/create-vite/tsdown.config.ts 
+packages/create-vite build: ℹ entry: src/index.ts
+packages/create-vite build: ℹ target: node20
+packages/create-vite build: ℹ tsconfig: tsconfig.json
+packages/vite build: shimmed: postcss-load-config/src/req.js
+packages/create-vite build: ℹ Build start
+packages/create-vite build: ℹ dist/index.js  44.62 kB │ gzip: 15.95 kB
+packages/create-vite build: ℹ 1 files, total: 44.62 kB
+packages/create-vite build: ✔ Build complete in 60ms
+packages/create-vite build: Done
+packages/vite build: 
+packages/vite build: LICENSE.md updated. You should commit the updated file.
+packages/vite build: 
+packages/vite build: <DIR>/client/env.mjs  chunk │ size: 0.59 kB
+packages/vite build: <DIR>/client/client.mjs  chunk │ size: 42.59 kB
+packages/vite build: <DIR>/client/bundledDevClient.mjs  chunk │ size: 60.77 kB
+packages/vite build: <DIR>/node/internal.js               chunk │ size:     0.10 kB
+packages/vite build: <DIR>/node/index.js                  chunk │ size:     1.42 kB
+packages/vite build: <DIR>/node/chunks/lib.js             chunk │ size:    11.60 kB
+packages/vite build: <DIR>/node/chunks/postcss-import.js  chunk │ size:    18.36 kB
+packages/vite build: <DIR>/node/cli.js                    chunk │ size:    38.13 kB
+packages/vite build: <DIR>/node/chunks/lexer.js           chunk │ size:    45.33 kB
+packages/vite build: <DIR>/node/chunks/lexer.asm.js       chunk │ size:    68.60 kB
+packages/vite build: <DIR>/node/chunks/build.js           chunk │ size:   224.47 kB
+packages/vite build: <DIR>/node/chunks/dist.js            chunk │ size:   270.47 kB
+packages/vite build: <DIR>/node/chunks/node.js            chunk │ size: 1,447.16 kB
+packages/vite build: <DIR>/node/module-runner.js  chunk │ size: 77.54 kB
+packages/vite build: 
+packages/vite build: ✔ rolldown v1.5.1 Finished in 236.10 ms
+packages/vite build: [WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+packages/vite build: $ pnpm build-types-roll && pnpm build-types-check
+packages/vite build: [WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+packages/vite build: $ rolldown --config rolldown.dts.config.ts
+packages/vite build: <DIR>/internal.d.ts              chunk │ size:   0.14 kB
+packages/vite build: <DIR>/chunks/trace-mapping.d.ts  chunk │ size:   3.39 kB
+packages/vite build: <DIR>/module-runner.d.ts         chunk │ size:  12.68 kB
+packages/vite build: <DIR>/index.d.ts                 chunk │ size: 168.51 kB
+packages/vite build: 
+packages/vite build: ✔ rolldown v1.5.1 Finished in 301.65 ms
+packages/vite build: [WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+packages/vite build: $ tsc --project tsconfig.check.json
+packages/vite build: Done
+packages/plugin-legacy build$ tsdown
+packages/plugin-legacy build: ℹ tsdown v0.23.11 powered by rolldown v1.5.1
+packages/plugin-legacy build: ℹ config file: /home/runner/work/vite/vite/packages/plugin-legacy/tsdown.config.ts 
+packages/plugin-legacy build: ℹ entry: src/index.ts
+packages/plugin-legacy build: ℹ target: node20
+packages/plugin-legacy build: ℹ tsconfig: tsconfig.json
+packages/plugin-legacy build: ℹ Build start
+packages/plugin-legacy build: ℹ dist/index.js    31.55 kB │ gzip: 8.85 kB
+packages/plugin-legacy build: ℹ dist/index.d.ts   1.28 kB │ gzip: 0.51 kB
+packages/plugin-legacy build: ℹ 2 files, total: 32.83 kB
+packages/plugin-legacy build: ✔ Build complete in 67ms
+packages/plugin-legacy build: Done
+##[group]Run pnpm run lint
+pnpm run lint
+shell: /usr/bin/bash -e {0}
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+  VITEST_SEGFAULT_RETRY: 3
+  PNPM_HOME: /home/runner/setup-pnpm
+  PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+##[endgroup]
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+$ oxlint .
+Found 0 warnings and 0 errors.
+Finished in 2.7s on 1501 files with 226 rules using 4 threads.
+##[group]Run pnpm format && git diff --exit-code
+pnpm format && git diff --exit-code
+shell: /usr/bin/bash -e {0}
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+  VITEST_SEGFAULT_RETRY: 3
+  PNPM_HOME: /home/runner/setup-pnpm
+  PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+##[endgroup]
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer"), "dedupePeers" (remove it, and set "lockfile.format: v13" if it is true).
+$ oxfmt
+Finished in 112ms on 2701 files using 4 threads.
+diff --git a/packages/vite/LICENSE.md b/packages/vite/LICENSE.md
+index c35607d..c47222f 100644
+--- a/packages/vite/LICENSE.md
++++ b/packages/vite/LICENSE.md
+@@ -492,6 +492,34 @@ Repository: https://github.com/<user>/cors
+ 
+ ---------------------------------------
+ 
++## cssesc
++License: MIT
++By: Mathias Bynens
++Repository: https://github.com/<user>/cssesc
++
++> Copyright Mathias Bynens <https://mathiasbynens.be/>
++> 
++> Permission is hereby granted, free of charge, to any person obtaining
++> a copy of this software and associated documentation files (the
++> "Software"), to deal in the Software without restriction, including
++> without limitation the rights to use, copy, modify, merge, publish,
++> distribute, sublicense, and/or sell copies of the Software, and to
++> permit persons to whom the Software is furnished to do so, subject to
++> the following conditions:
++> 
++> The above copyright notice and this permission notice shall be
++> included in all copies or substantial portions of the Software.
++> 
++> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++> EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
++> MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++> NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
++> LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
++> OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
++> WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
++
++---------------------------------------
++
+ ## dotenv-expand
+ License: BSD-2-Clause
+ By: motdotla
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 28 lines omitted ...]
+
+=== job: Build&Test: node-26, ubuntu-latest | failed step: Test serve ===
+[... 405 lines omitted ...]
+stderr | packages/vite/src/node/__tests__/plugins/css.spec.ts:295 > url() > preserves sourcemap positions after restoring nested fragments
+The `css.devSourcemap` option is deprecated. Please use `dev.sourcemap.css` instead.
+
+ ✓ packages/vite/src/node/__tests__/plugins/css.spec.ts (76 tests) 975ms
+ ✓ packages/vite/src/node/__tests__/dev.spec.ts (20 tests) 478ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ ../../../../../tmp/vite-bundled-dev-hS4ntI/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+5:05:56 AM [vite] (ssr) Internal Server Error
+Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ ../../../../../tmp/vite-bundled-dev-hS4ntI/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+[... 164 lines omitted ...]
+}
+
+--·-···-·-············---·················································--··-················-·-··-··········--·-·····---·············--········································································--··············--········-····--·········-········---···-··-·······--····················------·········--··---·------······-······---··-··--······-·-···-···-······························· [cut]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   serve  playground/hmr/__tests__/hmr.spec.ts > deduplicate server rendered link stylesheet
+AssertionError: expected 'orange' to be 'black' // Object.is equality
+
+Expected: "black"
+Received: "orange"
+
+ ❯ playground/hmr/__tests__/hmr.spec.ts:1548:59
+    1546|         code.replace('color: orange;', '/* removed */'),
+    1547|       )
+    1548|       await expect.poll(() => getColor('.test-css-link')).toBe('black')
+       |                                                           ^
+    1549|
+    1550|       // add color
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ playground/hmr/__tests__/hmr.spec.ts:1548:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 98 passed | 20 skipped (119)
+      Tests  1 failed | 1350 passed | 200 skipped (1551)
+   Start at  05:06:03
+   Duration  48.65s (tests 97%, setup 1%, transform 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 27 lines omitted ...]

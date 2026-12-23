@@ -1,0 +1,283 @@
+=== job: test / cargo test on windows 1 of 3 | failed step: Cargo test ===
+[... 3842 lines omitted ...]
+        PASS [   0.045s] ( 932/1700) uv-build-backend tests::editable_wheel_compression::test_case_1_wheel
+        SKIP [         ] (─────────) uv-build-backend wheel::test::test_wheel_exclude_defaults
+        SKIP [         ] (─────────) uv-build-backend wheel::test::test_wheel_exclude_error_order
+        PASS [   0.041s] ( 933/1700) uv-build-backend tests::editable_wheel_compression::test_case_2_editable
+        PASS [   0.019s] ( 934/1700) uv-build-backend tests::test_prune_redundant_modules
+        PASS [   0.028s] ( 935/1700) uv-build-backend tests::nested_pyproject_toml_preserved
+        SKIP [         ] (─────────) uv-build-frontend error::test::missing_wheel_package
+        SKIP [         ] (─────────) uv-cache removal::tests::combine_physical_bytes
+        SKIP [         ] (─────────) uv-cache tests::test_link_deserialize
+        SKIP [         ] (─────────) uv-cache tests::test_link_round_trip
+        SKIP [         ] (─────────) uv-cache tests::test_replace_archive_link
+        SKIP [         ] (─────────) uv-cache wheel::tests::direct_wheel_cache_paths_preserve_http_path_spelling
+        SKIP [         ] (─────────) uv-cache-info cache_info::tests::cache_key_extra_field
+        SKIP [         ] (─────────) uv-cache-info cache_info::tests::cache_key_forms
+        PASS [   0.018s] ( 936/1700) uv-build-backend wheel::test::test_wheel
+        PASS [   0.023s] ( 937/1700) uv-build-frontend error::test::missing_distutils
+        PASS [   0.018s] ( 938/1700) uv-build-frontend error::test::missing_header
+        SKIP [         ] (─────────) uv-cache-key canonical_url::tests::canonical_git_source_url
+        PASS [   0.076s] ( 939/1700) uv-build-backend tests::duplicate_module_names
+        PASS [   0.018s] ( 940/1700) uv-build-frontend error::test::missing_linker_library
+        SKIP [         ] (─────────) uv-cache-key canonical_url::tests::git_upstream_url
+        SKIP [         ] (─────────) uv-cache-key canonical_url::tests::user_credential_does_not_affect_cache_key
+        SKIP [         ] (─────────) uv-cache-key digest::tests::test_cache_name
+        PASS [   0.016s] ( 941/1700) uv-cache-info glob::tests::test_cluster_globs
+        SKIP [         ] (─────────) uv-cache-key digest::tests::url_policy_preserves_cache_key
+        SKIP [         ] (─────────) uv-cli comma::tests::double
+        SKIP [         ] (─────────) uv-cli comma::tests::double_extras
+        SKIP [         ] (─────────) uv-cli comma::tests::double_specifiers
+        SKIP [         ] (─────────) uv-cli comma::tests::empty
+[... 2186 lines omitted ...]
+        PASS [   0.021s] (1659/1700) uv-test vendor::tests::cached_bytes_are_held_per_artifact
+        PASS [   0.024s] (1660/1700) uv-test vendor::tests::artifact_lock_path_is_per_artifact
+        SKIP [         ] (─────────) uv-warnings tests::format_warning_chain
+        PASS [   0.028s] (1661/1700) uv-test packse::server::tests::relative_index_emits_relative_file_urls::test_case_1_with_trailing_slash
+        SKIP [         ] (─────────) uv-warnings tests::format_warning_with_causes_and_hints
+        SKIP [         ] (─────────) uv-warnings tests::warn_user_skips_disabled_arguments
+        PASS [   0.087s] (1662/1700) uv-resolver error::tests::derivation_tree_packages_are_unique
+        SKIP [         ] (─────────) uv-warnings tests::warn_user_with_keyword_arguments
+        PASS [   0.021s] (1663/1700) uv-torch accelerator::tests::intel_vendor_id_from_pnp_device_id
+        SKIP [         ] (─────────) uv-workspace pyproject::deserialization_tests::build_constraint_representations
+        SKIP [         ] (─────────) uv-workspace pyproject::deserialization_tests::build_constraint_requires_hashes
+        SKIP [         ] (─────────) uv-workspace pyproject::deserialization_tests::build_dependency_retains_read_errors
+        SKIP [         ] (─────────) uv-workspace pyproject::deserialization_tests::extra_build_dependency_representations
+        PASS [   0.022s] (1664/1700) uv-torch nvidia::tests::nvidia_smi_multi_gpu
+        PASS [   0.034s] (1665/1700) uv-trampoline-builder resource_tests::empty_script_resource_is_preserved
+        PASS [   0.030s] (1666/1700) uv-version tests::test_get_version
+[... 4 lines omitted ...]
+        PASS [   0.067s] (1671/1700) uv-sigstore fulcio::tests::malformed_fulcio_response_does_not_expose_the_token
+        PASS [   0.033s] (1672/1700) uv-types hash::tests::required_hashes_take_precedence_over_collection
+        PASS [   0.030s] (1673/1700) uv-warnings tests::warn_user_with_named_arguments_and_hint
+        PASS [   0.033s] (1674/1700) uv-warnings tests::format_warning_chain_once_preserves_distinct_causes_and_hints
+        PASS [   0.032s] (1675/1700) uv-workspace pyproject::deserialization_tests::extra_build_dependency_requires_match_runtime
+        PASS [   0.062s] (1676/1700) uv-test path::tests::rejects_file
+        PASS [   0.132s] (1677/1700) uv-resolver error::tests::collapse_proxies_drops_source_tree_without_recursion
+        PASS [   0.138s] (1678/1700) uv-resolver error::tests::collapse_local_versions_drops_source_tree_without_recursion
+        FAIL [   0.104s] (1679/1700) uv-shell spawn::tests::test_env_interpreter_with_flags
+  stdout ───
+
+    running 1 test
+    test spawn::tests::test_env_interpreter_with_flags ... FAILED
+
+    failures:
+
+    ---- spawn::tests::test_env_interpreter_with_flags stdout ----
+    ---- spawn::tests::test_env_interpreter_with_flags stderr ----
+
+
+    failures:
+        spawn::tests::test_env_interpreter_with_flags
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.09s
+    
+  stderr ───
+
+    thread 'main' (2196) panicked at crates\uv-shell\src\spawn.rs:175:13:
+    assertion failed: missing_spawn_interpreter(script.as_os_str(),
+            temp_dir.path().as_os_str()).is_some()
+    stack backtrace:
+       0: std::panicking::panic_handler
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:676
+       1: core::panicking::panic_fmt
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:80
+       2: core::panicking::panic
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:150
+[... 23 lines omitted ...]
+        PASS [   1.045s] (1697/1700) uv::python python_upgrade::python_upgrade_build_version
+        PASS [   1.906s] (1698/1700) uv::python python_upgrade::python_upgrade_ignored_with_python_pin
+        PASS [   1.810s] (1699/1700) uv::python python_upgrade::python_upgrade_transparent_from_venv_module_in_venv
+        PASS [   4.190s] (1700/1700) uv::python python_upgrade::python_upgrade_without_version
+────────────
+     Summary [  75.153s] 1700 tests run: 1699 passed, 1 failed, 3449 skipped
+        FAIL [   0.104s] (1679/1700) uv-shell spawn::tests::test_env_interpreter_with_flags
+  stdout ───
+
+    running 1 test
+    test spawn::tests::test_env_interpreter_with_flags ... FAILED
+
+    failures:
+
+    ---- spawn::tests::test_env_interpreter_with_flags stdout ----
+    ---- spawn::tests::test_env_interpreter_with_flags stderr ----
+
+
+    failures:
+        spawn::tests::test_env_interpreter_with_flags
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.09s
+    
+  stderr ───
+
+    thread 'main' (2196) panicked at crates\uv-shell\src\spawn.rs:175:13:
+    assertion failed: missing_spawn_interpreter(script.as_os_str(),
+            temp_dir.path().as_os_str()).is_some()
+    stack backtrace:
+       0: std::panicking::panic_handler
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:676
+       1: core::panicking::panic_fmt
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:80
+       2: core::panicking::panic
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:150
+       3: temp_env::with_var::<&str, &str, uv_shell::spawn::tests::test_env_interpreter_with_flags::{closure#0}, ()>
+       4: <std::fs::ReadDir as core::iter::traits::iterator::Iterator::advance_by::SpecAdvanceBy>::spec_advance_by
+       5: core::ops::function::FnOnce::call_once
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\ops\function.rs:250
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+error: test run failed
+##[error]Process completed with exit code 100.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pending-snapshots-windows-1
+  path: pending-snapshots/
+  if-no-files-found: ignore
+  include-hidden-files: true
+  retention-days: 14
+  compression-level: 6
+[... 98 lines omitted ...]
+
+=== job: test / cargo test on windows 2 of 3 | failed step: Cargo test ===
+[... 3841 lines omitted ...]
+        PASS [   0.055s] ( 897/1693) uv-build-backend metadata::tests::import_namespaces_empty_string
+        SKIP [         ] (─────────) uv-build-backend wheel::test::test_record
+        PASS [   0.059s] ( 898/1693) uv-build-backend metadata::tests::import_names_empty_list
+        SKIP [         ] (─────────) uv-build-backend wheel::test::test_wheel
+        PASS [   2.135s] ( 899/1693) uv::workspace workspace::test_uv_run_virtual_workspace_root
+        SKIP [         ] (─────────) uv-build-backend wheel::test::test_wheel_exclude_error_order
+        SKIP [         ] (─────────) uv-build-frontend error::test::missing_distutils
+        SKIP [         ] (─────────) uv-build-frontend error::test::missing_header
+        SKIP [         ] (─────────) uv-build-frontend error::test::missing_linker_library
+        PASS [   0.021s] ( 900/1693) uv-build-backend tests::format_err_renders_portable_glob_hints
+        PASS [   0.018s] ( 901/1693) uv-build-backend wheel::test::test_exclude_matcher_deduplicates
+        SKIP [         ] (─────────) uv-cache tests::test_link_deserialize
+        SKIP [         ] (─────────) uv-cache tests::test_link_round_trip
+        SKIP [         ] (─────────) uv-cache tests::test_replace_archive_link
+        PASS [   0.022s] ( 902/1693) uv-build-backend tests::existing_files_deleted_on_build_failure
+        SKIP [         ] (─────────) uv-cache-info cache_info::tests::cache_key_extra_field
+        PASS [   0.022s] ( 903/1693) uv-build-backend tests::no_partial_files_on_build_failure
+        SKIP [         ] (─────────) uv-cache-info git_info::tests::commit_and_tags_from_linked_worktree
+[... 38 lines omitted ...]
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_no_referer_if_disabled::test_case_4_temporary_redirect
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_no_referer_if_disabled::test_case_5_permanent_redirect
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_preserves_authorization_header_on_same_origin::test_case_1_moved_permanently
+        PASS [   0.017s] ( 912/1693) uv-cache wheel::tests::direct_wheel_cache_paths_preserve_http_path_spelling
+        PASS [   0.017s] ( 913/1693) uv-cache-info cache_info::tests::cache_key_forms
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_preserves_authorization_header_on_same_origin::test_case_4_temporary_redirect
+        PASS [   0.021s] ( 914/1693) uv-build-frontend error::test::missing_wheel_package
+        PASS [   0.015s] ( 915/1693) uv-cli comma::tests::double_extras
+        PASS [   0.645s] ( 916/1693) uv::workspace workspace_metadata::workspace_metadata_script_exact_sync_removes_extraneous_packages
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_preserves_fragment::test_case_3_see_other
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_preserves_fragment::test_case_4_temporary_redirect
+        PASS [   0.015s] ( 917/1693) uv-cli comma::tests::double_specifiers
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_removes_authorization_header_on_cross_origin::test_case_1_moved_permanently
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_removes_authorization_header_on_cross_origin::test_case_2_found
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_removes_authorization_header_on_cross_origin::test_case_3_see_other
+        SKIP [         ] (─────────) uv-client base_client::tests::test_redirect_removes_authorization_header_on_cross_origin::test_case_4_temporary_redirect
+[... 2150 lines omitted ...]
+        SKIP [         ] (─────────) uv-warnings tests::format_warning_chain_once_preserves_distinct_causes_and_hints
+        PASS [   0.021s] (1656/1693) uv-test packse::server::tests::extracts_package_name_from_index_path::test_case_4_root_without_trailing_slash
+        SKIP [         ] (─────────) uv-warnings tests::warn_user_skips_disabled_arguments
+        SKIP [         ] (─────────) uv-warnings tests::warn_user_with_chain_skips_disabled_arguments
+        SKIP [         ] (─────────) uv-warnings tests::warn_user_with_keyword_arguments
+        SKIP [         ] (─────────) uv-warnings tests::warn_user_with_named_arguments_and_hint
+        PASS [   0.065s] (1657/1693) uv-resolver error::tests::drops_transformed_derivation_tree_without_recursion
+        PASS [   0.022s] (1658/1693) uv-test packse::server::tests::server_index_construction_does_not_load_vendor_artifacts
+        SKIP [         ] (─────────) uv-workspace pyproject::deserialization_tests::build_dependency_retains_read_errors
+        PASS [   0.023s] (1659/1693) uv-test packse::wheel::tests::extra_deps_with_or_markers_preserve_precedence
+        SKIP [         ] (─────────) uv-workspace pyproject::deserialization_tests::extra_build_dependency_requires_match_runtime
+        PASS [   0.026s] (1660/1693) uv-test packse::server::tests::mismatched_distribution_serves_ranged_and_full_bytes
+        PASS [   0.022s] (1661/1693) uv-torch accelerator::tests::windows_device_instance_ids
+        PASS [   0.028s] (1662/1693) uv-test packse::server::tests::relative_index_emits_relative_file_urls::test_case_2_without_trailing_slash
+        PASS [   0.030s] (1663/1693) uv-test packse::server::tests::file_requests_support_byte_ranges
+        PASS [   0.012s] (1664/1693) uv-warnings tests::format_warning_chain
+[... 5 lines omitted ...]
+        PASS [   0.013s] (1670/1693) uv-workspace pyproject::deserialization_tests::build_constraint_requires_hashes
+        PASS [   0.013s] (1671/1693) uv-workspace pyproject::deserialization_tests::extra_build_dependency_representations
+        PASS [   0.050s] (1672/1693) uv-test cache_directory_tests::rejects_environment_override_with_inline_cache_argument
+        PASS [   0.057s] (1673/1693) uv-test path::tests::rejects_directory_link
+        PASS [   0.056s] (1674/1693) uv-test path::tests::rejects_other_metadata_errors
+        PASS [   0.057s] (1675/1693) uv-test path::tests::rejects_incorrect_link_target
+        FAIL [   0.099s] (1676/1693) uv-shell spawn::tests::test_env_interpreter_resolved_through_path
+  stdout ───
+
+    running 1 test
+    test spawn::tests::test_env_interpreter_resolved_through_path ... FAILED
+
+    failures:
+
+    ---- spawn::tests::test_env_interpreter_resolved_through_path stdout ----
+    ---- spawn::tests::test_env_interpreter_resolved_through_path stderr ----
+
+
+    failures:
+        spawn::tests::test_env_interpreter_resolved_through_path
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.09s
+    
+  stderr ───
+
+    thread 'main' (10260) panicked at crates\uv-shell\src\spawn.rs:160:13:
+    assertion failed: missing_spawn_interpreter(script.as_os_str(),
+            temp_dir.path().as_os_str()).is_some()
+    stack backtrace:
+       0: std::panicking::panic_handler
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:676
+       1: core::panicking::panic_fmt
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:80
+       2: core::panicking::panic
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:150
+[... 19 lines omitted ...]
+        PASS [   1.965s] (1690/1693) uv::python python_upgrade::python_transparent_upgrade_venv_venv
+        PASS [   0.607s] (1691/1693) uv::python python_upgrade::python_upgrade_force_install
+        PASS [   0.950s] (1692/1693) uv::python python_upgrade::python_upgrade_implementation
+        PASS [   1.450s] (1693/1693) uv::python python_upgrade::python_upgrade_transparent_from_venv_module
+────────────
+     Summary [  59.510s] 1693 tests run: 1692 passed, 1 failed, 3456 skipped
+        FAIL [   0.099s] (1676/1693) uv-shell spawn::tests::test_env_interpreter_resolved_through_path
+  stdout ───
+
+    running 1 test
+    test spawn::tests::test_env_interpreter_resolved_through_path ... FAILED
+
+    failures:
+
+    ---- spawn::tests::test_env_interpreter_resolved_through_path stdout ----
+    ---- spawn::tests::test_env_interpreter_resolved_through_path stderr ----
+
+
+    failures:
+        spawn::tests::test_env_interpreter_resolved_through_path
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.09s
+    
+  stderr ───
+
+    thread 'main' (10260) panicked at crates\uv-shell\src\spawn.rs:160:13:
+    assertion failed: missing_spawn_interpreter(script.as_os_str(),
+            temp_dir.path().as_os_str()).is_some()
+    stack backtrace:
+       0: std::panicking::panic_handler
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std\src\panicking.rs:676
+       1: core::panicking::panic_fmt
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:80
+       2: core::panicking::panic
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\panicking.rs:150
+       3: temp_env::with_var::<&str, &str, uv_shell::spawn::tests::test_env_interpreter_resolved_through_path::{closure#0}, ()>
+       4: <std::fs::ReadDir as core::iter::traits::iterator::Iterator::advance_by::SpecAdvanceBy>::spec_advance_by
+       5: core::ops::function::FnOnce::call_once
+                 at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core\src\ops\function.rs:250
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+error: test run failed
+##[error]Process completed with exit code 100.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pending-snapshots-windows-2
+  path: pending-snapshots/
+  if-no-files-found: ignore
+  include-hidden-files: true
+  retention-days: 14
+  compression-level: 6
+[... 98 lines omitted ...]

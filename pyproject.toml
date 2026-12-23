@@ -24,6 +24,8 @@ build-backend = "uv_build"
 
 [tool.ruff]
 line-length = 100
+# Fetched text is data: it must never be linted or reformatted.
+extend-exclude = ["evals/candidates"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PT", "ASYNC", "S"]

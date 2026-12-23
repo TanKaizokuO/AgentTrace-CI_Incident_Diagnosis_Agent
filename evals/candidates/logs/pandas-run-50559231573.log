@@ -1,0 +1,297 @@
+=== job: windows-2025-vs2026 py313 | failed step: Test ===
+[... 1510 lines omitted ...]
+        with monkeypatch.context() as m:
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+_ TestExpressions.test_scalar_arith_out_of_bounds_raises[Index-__rsub__-int64-18446744073709551616-too large to convert] _
+[gw1] win32 -- Python 3.13.18 D:\a\pandas\pandas\.pixi\envs\py313\python.exe
+
+self = <pandas.tests.test_expressions.TestExpressions object at 0x000001A7BCC4C480>
+dtype = 'int64', scalar = 18446744073709551616, msg = 'too large to convert'
+opname = '__rsub__', box = <class 'pandas.Index'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A7F87D0FE0>
+
+    @pytest.mark.parametrize(
+[... 51 lines omitted ...]
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+_ TestExpressions.test_scalar_arith_out_of_bounds_raises[Series-__rsub__-int64-18446744073709551616-too large to convert] _
+[gw1] win32 -- Python 3.13.18 D:\a\pandas\pandas\.pixi\envs\py313\python.exe
+
+self = <pandas.tests.test_expressions.TestExpressions object at 0x000001A7BCC4D620>
+dtype = 'int64', scalar = 18446744073709551616, msg = 'too large to convert'
+opname = '__rsub__', box = <class 'pandas.Series'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A7F87D2260>
+
+    @pytest.mark.parametrize(
+[... 15 lines omitted ...]
+        with monkeypatch.context() as m:
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+_ TestExpressions.test_scalar_arith_out_of_bounds_raises[DataFrame-__add__-int64-18446744073709551616-too large to convert] _
+[gw1] win32 -- Python 3.13.18 D:\a\pandas\pandas\.pixi\envs\py313\python.exe
+
+self = <pandas.tests.test_expressions.TestExpressions object at 0x000001A7BCC4DF20>
+dtype = 'int64', scalar = 18446744073709551616, msg = 'too large to convert'
+opname = '__add__', box = <class 'pandas.DataFrame'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A7F87D3560>
+
+    @pytest.mark.parametrize(
+[... 15 lines omitted ...]
+        with monkeypatch.context() as m:
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+_ TestExpressions.test_scalar_arith_out_of_bounds_raises[DataFrame-__rsub__-int64-18446744073709551616-too large to convert] _
+[gw1] win32 -- Python 3.13.18 D:\a\pandas\pandas\.pixi\envs\py313\python.exe
+
+self = <pandas.tests.test_expressions.TestExpressions object at 0x000001A7BCC4E820>
+dtype = 'int64', scalar = 18446744073709551616, msg = 'too large to convert'
+opname = '__rsub__', box = <class 'pandas.DataFrame'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A7F87D35E0>
+
+    @pytest.mark.parametrize(
+[... 15 lines omitted ...]
+        with monkeypatch.context() as m:
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+============================ slowest 30 durations =============================
+4.26s call     pandas/tests/tseries/offsets/test_offsets.py::TestCommon::test_add_empty_datetimeindex[False-HalfYearEnd-None]
+3.75s setup    pandas/tests/extension/test_string.py::TestStringArray::test_repeat_raises[string=str[pyarrow]-False-True-2-kwargs3-TypeError-'foo']
+3.71s call     pandas/tests/plotting/test_datetimelike.py::TestTSPlot::test_finder_hourly
+2.99s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-float_na_values]
+2.66s call     pandas/tests/arrays/arrow/test_conversion.py::test_from_sequence_of_strings_pa_array[timestamp[s, tz=UTC]]
+2.31s call     pandas/tests/arithmetic/test_datetime64.py::TestDatetime64DateOffsetArithmetic::test_dt64arr_add_sub_DateOffsets[Series-ms-None-0-False-MonthEnd]
+1.79s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-na_values]
+1.59s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-category]
+[... 12 lines omitted ...]
+0.42s call     pandas/tests/plotting/frame/test_frame.py::TestDataFramePlots::test_errorbar_timeseries[bar]
+0.42s call     pandas/tests/io/parser/test_parallel_read.py::test_row_blocked_conversion_late_dtype_miss[1]
+0.42s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[7-False]
+0.42s call     pandas/tests/io/parser/test_parallel_read.py::test_row_blocked_conversion_leading_overflow[1]
+0.41s call     pandas/tests/plotting/frame/test_frame.py::TestDataFramePlots::test_errorbar_timeseries[barh]
+0.40s setup    pandas/tests/io/formats/test_ipython_compat.py::TestTableSchemaRepr::test_publishes
+0.40s setup    pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_excel_010_hemstring[False-3-2-True-odf-.ods]
+0.40s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[duplicated-object]
+0.40s call     pandas/tests/plotting/test_datetimelike.py::TestTSPlot::test_mixed_freq_bday_onto_finer_axis[s]
+0.39s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[7-True]
+=========================== short test summary info ===========================
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[Index-__add__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[Index-__rsub__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[Series-__add__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[Series-__rsub__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[DataFrame-__add__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[DataFrame-__rsub__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+== 6 failed, 257824 passed, 6609 skipped, 1281 xfailed in 761.30s (0:12:41) ===
+##[error]Process completed with exit code 1.
+##[end-action id=__self_2.__run;outcome=failure;conclusion=failure;duration_ms=790294]
+Post job cleanup.
+##[start-action display=Install py313;id=__587d59ae-cdba-4624-9ee5-047f79de3437.__prefix-dev_setup-pixi]
+Post job cleanup.
+##[end-action id=__587d59ae-cdba-4624-9ee5-047f79de3437.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=549]
+Post job cleanup.
+[command]"C:\Program Files\Git\bin\git.exe" version
+git version 2.56.1.windows.2
+Temporarily overriding HOME='D:\a\_temp\122dae00-4fb6-493b-ad03-60f0f3ad1256' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[... 12 lines omitted ...]
+
+=== job: windows-2025-vs2026 py315 | failed step: Test ===
+[... 1487 lines omitted ...]
+        with monkeypatch.context() as m:
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+_ TestExpressions.test_scalar_arith_out_of_bounds_raises[Index-__rsub__-int64-18446744073709551616-too large to convert] _
+[gw1] win32 -- Python 3.15.2 D:\a\pandas\pandas\.pixi\envs\py315\python.exe
+
+self = <pandas.tests.test_expressions.TestExpressions object at 0x000001C3A987F1E0>
+dtype = 'int64', scalar = 18446744073709551616, msg = 'too large to convert'
+opname = '__rsub__', box = <class 'pandas.Index'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C3D95D3F60>
+
+    @pytest.mark.parametrize(
+[... 51 lines omitted ...]
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+_ TestExpressions.test_scalar_arith_out_of_bounds_raises[Series-__rsub__-int64-18446744073709551616-too large to convert] _
+[gw1] win32 -- Python 3.15.2 D:\a\pandas\pandas\.pixi\envs\py315\python.exe
+
+self = <pandas.tests.test_expressions.TestExpressions object at 0x000001C3A9888180>
+dtype = 'int64', scalar = 18446744073709551616, msg = 'too large to convert'
+opname = '__rsub__', box = <class 'pandas.Series'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C3D654E160>
+
+    @pytest.mark.parametrize(
+[... 15 lines omitted ...]
+        with monkeypatch.context() as m:
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+_ TestExpressions.test_scalar_arith_out_of_bounds_raises[DataFrame-__add__-int64-18446744073709551616-too large to convert] _
+[gw1] win32 -- Python 3.15.2 D:\a\pandas\pandas\.pixi\envs\py315\python.exe
+
+self = <pandas.tests.test_expressions.TestExpressions object at 0x000001C3A9888960>
+dtype = 'int64', scalar = 18446744073709551616, msg = 'too large to convert'
+opname = '__add__', box = <class 'pandas.DataFrame'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C3D654C560>
+
+    @pytest.mark.parametrize(
+[... 15 lines omitted ...]
+        with monkeypatch.context() as m:
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+_ TestExpressions.test_scalar_arith_out_of_bounds_raises[DataFrame-__rsub__-int64-18446744073709551616-too large to convert] _
+[gw1] win32 -- Python 3.15.2 D:\a\pandas\pandas\.pixi\envs\py315\python.exe
+
+self = <pandas.tests.test_expressions.TestExpressions object at 0x000001C3A9889140>
+dtype = 'int64', scalar = 18446744073709551616, msg = 'too large to convert'
+opname = '__rsub__', box = <class 'pandas.DataFrame'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C3D95D3BE0>
+
+    @pytest.mark.parametrize(
+[... 15 lines omitted ...]
+        with monkeypatch.context() as m:
+            m.setattr(expr, "_MIN_ELEMENTS", 0)
+            expr.set_test_mode(True)
+            try:
+>               with pytest.raises(OverflowError, match=msg):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: Regex pattern did not match.
+E                 Expected regex: 'too large to convert'
+E                 Actual message: 'int too big to convert'
+
+pandas\tests\test_expressions.py:664: AssertionError
+============================ slowest 30 durations =============================
+3.55s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[7-True]
+2.98s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-float_na_values]
+2.42s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-na_values]
+2.36s call     pandas/tests/indexing/test_indexing.py::TestDatetimelikeCoercion::test_setitem_dt64_string_values['UTC-02:15'-iloc-key0-list]
+1.82s call     pandas/tests/arithmetic/test_numeric.py::TestDivisionByZero::test_divmod_zero[numexpr-zero10-Index2]
+1.71s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-parse_dates_fallback]
+1.22s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[read_csv-category]
+1.16s call     pandas/tests/io/sas/test_sas7bdat.py::test_deleted_rows[4-False]
+[... 12 lines omitted ...]
+0.57s call     pandas/tests/plotting/test_misc.py::test_savefig[index1-data0-hexbin]
+0.56s call     pandas/tests/libs/test_hashtable.py::test_khash_allocation_failure[Int64HashTable.map_locations-masked]
+0.55s call     pandas/tests/io/test_html.py::TestReadHtml::test_encoding_name_normalized[lxml-iso-2022-jp-\u65e5\u672c]
+0.54s setup    pandas/tests/io/formats/test_ipython_compat.py::TestTableSchemaRepr::test_publishes
+0.53s call     pandas/tests/frame/methods/test_info.py::test_info_verbose_with_counts_spacing[10001- #      Column  Non-Null Count  Dtype  ----     ------  --------------  -----  - 0      0       3 non-null      float64- 10000  10000   3 non-null      float64]
+0.53s call     pandas/tests/plotting/test_misc.py::test_savefig[index2-data0-hexbin]
+0.52s call     pandas/tests/plotting/test_datetimelike.py::TestTSPlot::test_mixed_freq_bday_onto_finer_axis[s]
+0.52s call     pandas/tests/io/excel/test_readers.py::TestReaders::test_read_excel_multiindex[('odf', '.ods')]
+0.52s call     pandas/tests/plotting/test_misc.py::TestDataFramePlots::test_scatter_matrix_axis[True]
+0.51s call     pandas/tests/plotting/test_misc.py::TestDataFramePlots::test_scatter_matrix_axis_smaller[True]
+=========================== short test summary info ===========================
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[Index-__add__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[Index-__rsub__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[Series-__add__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[Series-__rsub__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[DataFrame-__add__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+FAILED pandas/tests/test_expressions.py::TestExpressions::test_scalar_arith_out_of_bounds_raises[DataFrame-__rsub__-int64-18446744073709551616-too large to convert] - AssertionError: Regex pattern did not match.
+  Expected regex: 'too large to convert'
+  Actual message: 'int too big to convert'
+== 6 failed, 257820 passed, 6623 skipped, 1272 xfailed in 1099.55s (0:18:19) ==
+##[error]Process completed with exit code 1.
+##[end-action id=__self_2.__run;outcome=failure;conclusion=failure;duration_ms=1130967]
+Post job cleanup.
+##[start-action display=Install py315;id=__ccc0c475-5626-43bb-b37d-24f71829ab51.__prefix-dev_setup-pixi]
+Post job cleanup.
+##[end-action id=__ccc0c475-5626-43bb-b37d-24f71829ab51.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=155]
+Post job cleanup.
+[command]"C:\Program Files\Git\bin\git.exe" version
+git version 2.56.1.windows.2
+Temporarily overriding HOME='D:\a\_temp\d3558c19-4a8c-4fb5-a646-c2caef4e6dec' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[... 11 lines omitted ...]

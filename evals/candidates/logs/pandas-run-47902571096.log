@@ -1,0 +1,104 @@
+=== job: Doc Build and Upload (ubuntu-24.04) | failed step: Commit and push to pandas-dev.github.io ===
+[... 450 lines omitted ...]
+DEBUG pixi_config: Loading shared config from /etc/rattler/config.toml
+DEBUG pixi_config: Loading config from /etc/pixi/config.toml
+DEBUG pixi_config: Loading shared config from /home/runner/.config/rattler/config.toml
+DEBUG pixi_config: Loading config from /home/runner/.config/pixi/config.toml
+DEBUG pixi_config: Loading config from /home/runner/.pixi/config.toml
+DEBUG pixi_config: Loading config from /home/runner/work/pandas/pandas/.pixi/config.toml
+DEBUG pixi_config: Failed to load local config: /home/runner/work/pandas/pandas/.pixi/config.toml (error: no file was found at /home/runner/work/pandas/pandas/.pixi/config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'default' on host subdir 'linux-64' (host virtual packages: [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=sapphirerapids]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [linux-64]; selected 'linux-64'
+DEBUG pixi_core::environment: Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/default/conda-meta/pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py312' on host subdir 'linux-64' (host virtual packages: [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=sapphirerapids]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [linux-64]; selected 'linux-64'
+DEBUG pixi_core::environment: Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py312/conda-meta/pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py313' on host subdir 'linux-64' (host virtual packages: [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=sapphirerapids]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [linux-64]; selected 'linux-64'
+DEBUG pixi_core::environment: Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py313/conda-meta/pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py314' on host subdir 'linux-64' (host virtual packages: [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=sapphirerapids]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [linux-64]; selected 'linux-64'
+DEBUG pixi_core::environment: Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py314/conda-meta/pixi"
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'py315' on host subdir 'linux-64' (host virtual packages: [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=sapphirerapids]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [linux-64]; selected 'linux-64'
+[... 246 lines omitted ...]
+DEBUG pixi_config: Loading shared config from /etc/rattler/config.toml
+DEBUG pixi_config: Loading config from /etc/pixi/config.toml
+DEBUG pixi_config: Loading shared config from /home/runner/.config/rattler/config.toml
+DEBUG pixi_config: Loading config from /home/runner/.config/pixi/config.toml
+DEBUG pixi_config: Loading config from /home/runner/.pixi/config.toml
+DEBUG pixi_config: Loading config from /home/runner/work/pandas/pandas/.pixi/config.toml
+DEBUG pixi_config: Failed to load local config: /home/runner/work/pandas/pandas/.pixi/config.toml (error: no file was found at /home/runner/work/pandas/pandas/.pixi/config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'docs-and-web' on host subdir 'linux-64' (host virtual packages: [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=sapphirerapids]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [linux-64]; selected 'linux-64'
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'docs-and-web' on host subdir 'linux-64' (host virtual packages: [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=sapphirerapids]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [linux-64]; selected 'linux-64'
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /home/runner/work/pandas/pandas/.pixi/envs/default/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /home/runner/work/pandas/pandas/.pixi/envs/py312/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /home/runner/work/pandas/pandas/.pixi/envs/py313/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /home/runner/work/pandas/pandas/.pixi/envs/py314/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /home/runner/work/pandas/pandas/.pixi/envs/py315/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /home/runner/work/pandas/pandas/.pixi/envs/no-pyarrow/conda-meta/pixi_env_prefix
+DEBUG pixi_core::environment: verifying prefix location is unchanged, with prefix file: /home/runner/work/pandas/pandas/.pixi/envs/minimum-versions/conda-meta/pixi_env_prefix
+[... 28 lines omitted ...]
+DEBUG pixi_config: Loading shared config from /etc/rattler/config.toml
+DEBUG pixi_config: Loading config from /etc/pixi/config.toml
+DEBUG pixi_config: Loading shared config from /home/runner/.config/rattler/config.toml
+DEBUG pixi_config: Loading config from /home/runner/.config/pixi/config.toml
+DEBUG pixi_config: Loading config from /home/runner/.pixi/config.toml
+DEBUG pixi_config: Loading config from /home/runner/work/pandas/pandas/.pixi/config.toml
+DEBUG pixi_config: Failed to load local config: /home/runner/work/pandas/pandas/.pixi/config.toml (error: no file was found at /home/runner/work/pandas/pandas/.pixi/config.toml)
+DEBUG pixi_core::workspace::environment: selecting best platform for environment 'docs-and-web' on host subdir 'linux-64' (host virtual packages: [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=sapphirerapids]); environment declares [linux-64, linux-aarch64, osx-64-macos-13-3, osx-arm64-macos-13-3, win-64]; host-runnable candidates [linux-64]; selected 'linux-64'
+ INFO pixi_core::lock_file::update: the lock file is up-to-date
+Environment: docs-and-web
+Installed for: linux-64
+Name                              Version       Build                        Size  Kind   Source
+_openmp_mutex                     4.5           20_gnu                  28.27 KiB  conda  https://conda.anaconda.org/conda-forge
+_python_abi3_support              1.0           hd8ed1ab_3               7.95 KiB  conda  https://conda.anaconda.org/conda-forge
+accessible-pygments               0.0.5         pyhd8ed1ab_1             1.26 MiB  conda  https://conda.anaconda.org/conda-forge
+adbc-driver-manager               1.13.0        py312ha6a3dbb_0        385.97 KiB  conda  https://conda.anaconda.org/conda-forge
+[... 1918 lines omitted ...]
++ git commit -m 'Update site from pandas-dev/pandas@27dbbfe24b143ef8536c9d54af0d2a6e4f59ade6'
+[main 44c7a828] Update site from pandas-dev/pandas@27dbbfe24b143ef8536c9d54af0d2a6e4f59ade6
+ 140 files changed, 46872 insertions(+), 46882 deletions(-)
++ git push
+To github.com:pandas-dev/pandas-dev.github.io.git
+ ! [rejected]          main -> main (fetch first)
+error: failed to push some refs to 'github.com:pandas-dev/pandas-dev.github.io.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
++ git pull --rebase
+From github.com:pandas-dev/pandas-dev.github.io
+   b7c87c3f..b065d1e4  main       -> origin/main
+Auto-merging pandas-docs/dev/.buildinfo
+[... 256 lines omitted ...]
+Auto-merging pandas-docs/dev/user_guide/enhancingperf.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/enhancingperf.html
+Auto-merging pandas-docs/dev/user_guide/groupby.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/groupby.html
+Auto-merging pandas-docs/dev/user_guide/indexing.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/indexing.html
+Auto-merging pandas-docs/dev/user_guide/io.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/io.html
+Auto-merging pandas-docs/dev/user_guide/pyarrow.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/pyarrow.html
+Auto-merging pandas-docs/dev/user_guide/scale.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/scale.html
+Auto-merging pandas-docs/dev/user_guide/style.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/style.html
+Auto-merging pandas-docs/dev/user_guide/style.ipynb
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/style.ipynb
+Auto-merging pandas-docs/dev/user_guide/timeseries.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/user_guide/timeseries.html
+Auto-merging pandas-docs/dev/whatsnew/v3.1.3.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/whatsnew/v3.1.3.html
+Auto-merging pandas-docs/dev/whatsnew/v3.2.0.html
+CONFLICT (content): Merge conflict in pandas-docs/dev/whatsnew/v3.2.0.html
+Rebasing (1/1)
+error: could not apply 44c7a828... Update site from pandas-dev/pandas@27dbbfe24b143ef8536c9d54af0d2a6e4f59ade6
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply 44c7a828... # Update site from pandas-dev/pandas@27dbbfe24b143ef8536c9d54af0d2a6e4f59ade6
+##[error]Process completed with exit code 1.
+Post job cleanup.
+[command]/usr/bin/git version
+[... 54 lines omitted ...]

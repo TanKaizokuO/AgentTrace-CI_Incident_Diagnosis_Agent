@@ -1,0 +1,38 @@
+=== job: Lint: node-26, ubuntu-latest | failed step: Lint ===
+[... 296 lines omitted ...]
+packages/vite build: $ tsc --project tsconfig.check.json
+packages/vite build: Done
+packages/plugin-legacy build$ tsdown
+packages/plugin-legacy build: ℹ tsdown v0.23.7 powered by rolldown v1.3.4
+packages/plugin-legacy build: ℹ config file: /home/runner/work/vite/vite/packages/plugin-legacy/tsdown.config.ts 
+packages/plugin-legacy build: ℹ entry: src/index.ts
+packages/plugin-legacy build: ℹ target: node20
+packages/plugin-legacy build: ℹ tsconfig: tsconfig.json
+packages/plugin-legacy build: ℹ Build start
+packages/plugin-legacy build: ℹ dist/index.js    30.29 kB │ gzip: 8.57 kB
+packages/plugin-legacy build: ℹ dist/index.d.ts   1.28 kB │ gzip: 0.51 kB
+packages/plugin-legacy build: ℹ 2 files, total: 31.57 kB
+packages/plugin-legacy build: ✔ Build complete in 77ms
+packages/plugin-legacy build: Done
+##[group]Run pnpm run lint
+pnpm run lint
+shell: /usr/bin/bash -e {0}
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+  VITEST_SEGFAULT_RETRY: 3
+  PNPM_HOME: /home/runner/setup-pnpm
+  PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+##[endgroup]
+$ oxlint .
+##[error]packages/vite/src/node/__tests_dts__/utils.ts:56:41: Union type constituent is duplicated with  { bar: boolean }.
+
+Found 0 warnings and 1 error.
+Finished in 2.8s on 1481 files with 225 rules using 4 threads.
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[command]/home/runner/setup-pnpm/pnpm store prune
+Checking 2 registered project(s) for global virtual store usage
+[... 26 lines omitted ...]

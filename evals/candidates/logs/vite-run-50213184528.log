@@ -1,0 +1,228 @@
+=== job: Lint: node-26, ubuntu-latest | failed step: Typecheck ===
+[... 359 lines omitted ...]
+packages/vite typecheck$ tsc && tsc -p src/node && tsc -p src/client && tsc -p src/module-runner && tsc -p src/shared && tsc -p src/node/__tests_dts__ && tsc -p src/module-runner/__tests_dts__
+playground typecheck$ tsc
+packages/plugin-legacy typecheck$ tsc
+packages/create-vite typecheck: Done
+packages/plugin-legacy typecheck: Done
+playground typecheck: Done
+packages/vite typecheck: src/node/build.ts(16,3): error TS2305: Module '"rolldown"' has no exported member 'RenderedBundle'.
+packages/vite typecheck: src/node/build.ts(1503,7): error TS2367: This comparison appears to be unintentional because the types 'HookName' and '"renderBundle"' have no overlap.
+packages/vite typecheck: src/node/build.ts(1509,47): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'OutputAsset | OutputChunk | RenderedChunk'.
+packages/vite typecheck: src/node/constants.ts(13,3): error TS2322: Type '"renderBundle"' is not assignable to type 'RollupPluginHooks'.
+packages/vite typecheck: src/node/plugins/css.ts(1136,21): error TS7006: Parameter 'opts' implicitly has an 'any' type.
+packages/vite typecheck: src/node/plugins/css.ts(1136,27): error TS7006: Parameter 'bundle' implicitly has an 'any' type.
+packages/vite typecheck: src/node/plugins/css.ts(1140,22): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: string; }; handler(opts: any, bundle: any): Map<string, { code: string; }> | undefined; }'.
+packages/vite typecheck: src/node/plugins/css.ts(1144,64): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: string; }; handler(opts: any, bundle: any): Map<string, { code: string; }> | undefined; }'.
+packages/vite typecheck: src/node/plugins/css.ts(1148,28): error TS2339: Property 'code' does not exist on type 'unknown'.
+packages/vite typecheck: src/node/plugins/css.ts(1148,34): error TS2339: Property 'fileName' does not exist on type 'unknown'.
+packages/vite typecheck: src/node/plugins/css.ts(1148,44): error TS2339: Property 'imports' does not exist on type 'unknown'.
+packages/vite typecheck: src/node/plugins/css.ts(1149,52): error TS7006: Parameter 'file' implicitly has an 'any' type.
+packages/vite typecheck: src/node/plugins/css.ts(1155,19): error TS2740: Type '{ order: string; filter: { code: string; }; handler(opts: any, bundle: any): Map<string, { code: string; }> | undefined; }' is missing the following properties from type 'PluginContext': fs, emitFile, getFileName, getModuleIds, and 12 more.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(430,5): error TS2353: Object literal may only specify known properties, and 'renderBundle' does not exist in type 'Plugin<any>'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(433,21): error TS7006: Parameter 'opts' implicitly has an 'any' type.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(433,27): error TS7006: Parameter 'bundle' implicitly has an 'any' type.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(440,16): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(441,53): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(442,50): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(470,54): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(476,33): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(477,68): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(483,56): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(486,22): error TS2339: Property 'getFileName' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(487,36): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(497,45): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(500,16): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(502,58): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(505,19): error TS2339: Property 'code' does not exist on type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(505,25): error TS2339: Property 'fileName
+[... cut ...]
+n'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(507,23): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(525,18): error TS2339: Property 'error' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(531,36): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(538,62): error TS2740: Type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }' is missing the following properties from type 'PluginContext': fs, emitFile, getFileName, getModuleIds, and 12 more.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(632,21): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(633,21): error TS2345: Argument of type '(fileName: string, importer: string) => { css: Set<unknown>; js?: undefined; imports?: undefined; } | { js: string; imports: string[]; css: Set<unknown>; } | undefined' is not assignable to parameter of type '(fileName: string, importer: string) => PreloadDependency | undefined'.
+packages/vite typecheck:   Type '{ css: Set<unknown>; js?: undefined; imports?: undefined; } | { js: string; imports: string[]; css: Set<unknown>; } | undefined' is not assignable to type 'PreloadDependency | undefined'.
+packages/vite typecheck:     Type '{ css: Set<unknown>; js?: undefined; imports?: undefined; }' is not assignable to type 'PreloadDependency'.
+packages/vite typecheck:       The types of 'css[Symbol.iterator]().next(...)' are incompatible between these types.
+packages/vite typecheck:         Type 'IteratorResult<unknown, undefined>' is not assignable to type 'IteratorResult<string, any>'.
+packages/vite typecheck:           Type 'IteratorYieldResult<unknown>' is not assignable to type 'IteratorResult<string, any>'.
+packages/vite typecheck:             Type 'IteratorYieldResult<unknown>' is not assignable to type 'IteratorYieldResult<string>'.
+packages/vite typecheck:               Type 'unknown' is not assignable to type 'string'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(651,38): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(654,31): error TS2740: Type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }' is missing the following properties from type 'PluginContext': fs, emitFile, getFileName, getModuleIds, and 12 more.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(674,53): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(718,31): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(742,30): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(745,25): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(749,25): error TS2740: Type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }' is missing the following properties from type 'MinimalPluginContext': error, info, warn, debug, and 2 more.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(753,35): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(768,34): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(771,29): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(780,28): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(783,23): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(789,23): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(810,54): error TS18046: 'chunk' is of type 'unknown'.
+packages/vite typecheck: src/node/plugins/importAnalysisBuild.ts(859,25): error TS2339: Property 'environment' does not exist on type '{ order: string; filter: { code: { include: string[]; }; }; handler(opts: any, bundle: any): Promise<Map<string, { code: string; map: SourceMapInput; }> | undefined>; }'.
+packages/vite typecheck: Failed
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/runner/work/vite/vite/packages/vite
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[command]/home/runner/setup-pnpm/pnpm store prune
+Checking 2 registered project(s) for global virtual store usage
+Removed 1 package from global virtual store
+Removed all cached metadata files
+[... 24 lines omitted ...]
+
+=== job: Build&Test: node-26, windows-latest | failed step: Test unit ===
+[... 415 lines omitted ...]
+rendering chunks...
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+ ❯ packages/vite/src/node/__tests__/build.spec.ts (114 tests | 25 failed) 2889ms
+   ❯ build (48)
+     × renderBundle receives the environment and metadata for rendered chunks 66ms
+     ✓ renderBuiltUrl hooks compose in order for the current environment 18ms
+     ✓ file hash should change when css changes for dynamic entries 106ms
+     ✓ transform hook meta keeps rolldown magicString and ast 31ms
+     ✓ file hash should change when renderBuiltUrl changes 35ms
+     × file hash should change when resolveDependencies changes preloads (chunkImportMap: false) 56ms
+     × file hash should change when resolveDependencies changes preloads (chunkImportMap: true) 79ms
+     × file hash should change when chunk import map preload dependencies change 36ms
+     × file hash should change when a shared chunk becomes pure css 51ms
+     × file hash should change when a chunk behind a mapped chunk changes (modulePreload: true) 108ms
+     × file hash should change when a chunk behind a mapped chunk changes (modulePreload: false) 63ms
+     ✓ renderBuiltUrl receives asset postfixes in JS and CSS 62ms
+     ✓ renderBuiltUrl preserves unrelated percent escapes in emitted asset URLs 21ms
+     ✓ experimental.renderBuiltUrl takes precedence over the plugin hook 19ms
+     ✓ renderBuiltUrl renders built and public asset URLs in HTML, CSS, and JS 34ms
+     × renderBuiltUrl rewrites imports and preloads in no mode 32ms
+     × renderBuiltUrl rewrites imports and preloads in full mode 25ms
+     × renderBuiltUrl rewrites imports and preloads in partial mode 25ms
+     × renderBuiltUrl rewrites imports and preloads in bare mode 35ms
+     × renderBuiltUrl rewrites imports and preloads in relative mode 26ms
+[... 2758 lines omitted ...]
++ 		return baseModule().catch(handlePreloadError);
++ 	});
++ };
++ // packages/vite/src/node/__tests__/fixtures/dynamic-import-query-fragment/entry.js
++ window.loadLazy = () => __vitePreload(() => import("./lazy-l0IH7
+
+##[error]AssertionError: expected '// packages/vite/src/node/__tests__/f…' not to match /\bimport\s*\(/
+
+- Expected:
+/\bimport\s*\(/
+
++ Received:
+"// packages/vite/src/node/__tests__/fixtures/dynamic-import-query-fragment/css-entry.js
+window.loadLazy = () => import(\"./lazy-Bv7h5RQm.mjs?dpl=test\");
+"
+
+ ❯ packages/vite/src/node/__tests__/build.spec.ts:1399:32
+
+
+
+##[error]AssertionError: expected '// \0vite/preload-helper.js\nvar scri…' to contain 'assets/lazy-DaWPCi7o.css'
+
+- Expected
++ Received
+
+- assets/lazy-DaWPCi7o.css
++ // \0vite/preload-helper.js
++ var scriptRel = "modulepreload";
++ var assetsURL = function(dep) {
++ 	return "/" + dep;
+[... 100 lines omitted ...]
++ 		return baseModule().catch(handlePreloadError);
++ 	});
++ };
++ // packages/vite/src/node/__tests__/fixtures/dynamic-import-query-fragment/entry.js
++ window.loadLazy = () => __vitePreload(() => import("./lazy-l0IH7
+
+##[error]AssertionError: expected '// packages/vite/src/node/__tests__/f…' not to match /\bimport\s*\(/
+
+- Expected:
+/\bimport\s*\(/
+
++ Received:
+"// packages/vite/src/node/__tests__/fixtures/dynamic-import-query-fragment/css-entry.js
+window.loadLazy = () => import(\"./lazy-Bv7h5RQm.mjs#fragment\");
+"
+
+ ❯ packages/vite/src/node/__tests__/build.spec.ts:1399:32
+
+
+
+##[error]AssertionError: expected 'var e=function(e){return`/`+e},t={},n…' to contain 'assets/lazy-CktTRir9.css'
+
+Expected: "assets/lazy-CktTRir9.css"
+Received: "var e=function(e){return`/`+e},t={},n={},r=function(e){return e.pathname.endsWith(`.css`)},i=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i};(function(a,o,s){let c=Promise.resolve();if(o&&o.length>0){let a,l=document.querySelector(`meta[property=csp-nonce]`),u=l?.nonce||l?.getAttribute(`n [cut]
+
+ ❯ packages/vite/src/node/__tests__/build.spec.ts:2327:22
+
+
+
+##[error]AssertionError: expected 'var e=function(e,t){return new URL(e,…' to contain '/assets/lazy-DmZlTvHi.js'
+
+Expected: "/assets/lazy-DmZlTvHi.js"
+Received: "var e=function(e,t){return new URL(e,t).href},t={},n={},r=function(e){return e.pathname.endsWith(`.css`)},i=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i};(function(a,o,s){let c=Promise.resolve();if(o&&o.length>0){let a,l=document.querySelector(`meta[property=csp-nonce]`),u=l?.nonce||l?. [cut]
+
+ ❯ packages/vite/src/node/__tests__/build.spec.ts:2359:22
+
+
+
+##[error]AssertionError: expected 'var e=function(e){return`/sub/`+e},t=…' to contain 'assets/lazy-CktTRir9.css'
+
+Expected: "assets/lazy-CktTRir9.css"
+Received: "var e=function(e){return`/sub/`+e},t={},n={},r=function(e){return e.pathname.endsWith(`.css`)},i=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i};(function(a,o,s){let c=Promise.resolve();if(o&&o.length>0){let a,l=document.querySelector(`meta[property=csp-nonce]`),u=l?.nonce||l?.getAttribut [cut]
+
+ ❯ packages/vite/src/node/__tests__/build.spec.ts:2399:22
+
+
+
+##[error]AssertionError: expected 'var e=function(e){return`/`+e},t={},n…' to contain 'assets/lazy-xwbrHUwT.css'
+
+Expected: "assets/lazy-xwbrHUwT.css"
+Received: "var e=function(e){return`/`+e},t={},n={},r=function(e){return e.pathname.endsWith(`.css`)},i=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i};(function(a,o,s){let c=Promise.resolve();if(o&&o.length>0){let a,l=document.querySelector(`meta[property=csp-nonce]`),u=l?.nonce||l?.getAttribute(`n [cut]
+
+ ❯ packages/vite/src/node/__tests__/build.spec.ts:2535:33
+
+
+
+##[error]AssertionError: expected 'var e=function(e){return`/`+e},t={},n…' not to contain 'import('
+
+Expected: "import("
+Received: "var e=function(e){return`/`+e},t={},n={},r=function(e){return e.pathname.endsWith(`.css`)},i=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i};(function(a,o,s){let c=Promise.resolve();if(o&&o.length>0){let a,l=document.querySelector(`meta[property=csp-nonce]`),u=l?.nonce||l?.getAttribute(`n [cut]
+
+ ❯ packages/vite/src/node/__tests__/build.spec.ts:2582:26
+
+
+
+##[error]AssertionError: expected '// \0entry.js\nvar loadStyle = () => …' not to contain 'import('
+
+- Expected
++ Received
+
+- import(
++ // \0entry.js
++ var loadStyle = () => import("./assets/_style-CKowjUMB.mjs");
++ export { loadStyle };
++
+
+ ❯ packages/vite/src/node/__tests__/build.spec.ts:2640:26
+
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 22 lines omitted ...]

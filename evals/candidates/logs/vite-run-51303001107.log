@@ -1,0 +1,78 @@
+=== job: Build&Test: node-26, windows-latest | failed step: Test serve ===
+[... 400 lines omitted ...]
+rendering chunks...
+ ✓ packages/vite/src/node/__tests__/build.spec.ts (106 tests) 3581ms
+ ✓ packages/vite/src/node/__tests__/dev.spec.ts (20 tests) 1702ms
+   ✓ the dev server (19)
+     ✓ retains a successful load when an overlapping load fails 1101ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the channel that in-process runners share > brings a build error to the runner, and then the fix
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-KHH0g1/dep.js:1:22 ]
+   │
+ 1 │ export const value =
+   │                      │ 
+   │                      ╰─ 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-iI4M9h/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+9:57:44 AM [vite] (ssr) Internal Server Error
+Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-iI4M9h/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+[... 130 lines omitted ...]
+stderr | playground/tsconfig-json/__tests__/tsconfig-json.spec.ts > transformWithEsbuild > merge tsconfigRaw object
+`transformWithEsbuild` is deprecated and will be removed in the future. Please migrate to `transformWithOxc`.
+
+·····························································································--··············x··························--------·-·················--·························-···················-··········-------··········································--················--··········------········---·············-·····················································-··············· [cut]
+✓ 11 modules transformed.
+rendering chunks...
+computing gzip size...
+-·-··············---···············································--·-·················-··········-·-··--·-····---··········--·························--························································--·················-··········-·········--·········-·········---·-··--·················-·········---·-··········----------------··-····--······-··-····-········-····························· [cut]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   serve  playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > acceptExports > indiscriminate imports: import * > import * from ... > accepts itself if all its exports are accepted
+Error: Timeout waiting for console logs. Waiting for: /hot updated/
+ ❯ Timeout._onTimeout playground/hmr-ssr/__tests__/hmr-ssr.spec.ts:1104:9
+    1102|         : target
+
+    1103|       reject(
+    1104|         new Error(
+       |         ^
+    1105|           `Timeout waiting for console logs. Waiting for: ${nextTarget…
+ Test Files  1 failed | 98 passed | 20 skipped (119)
+    1106|         ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+      Tests  1 failed | 1351 passed | 205 skipped (1557)
+   Start at  09:57:55
+   Duration  53.69s (tests 97%, import 1%, transform 1%, setup 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 22 lines omitted ...]

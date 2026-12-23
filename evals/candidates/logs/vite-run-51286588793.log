@@ -1,0 +1,87 @@
+=== job: Build&Test: node-26, windows-latest | failed step: Test serve (bundled dev) ===
+[... 379 lines omitted ...]
+`server.hmr.protocol/host/port/path/clientPort/timeout/server` is deprecated. Use `server.ws.*` instead. Note that this option may be set by a plugin. Set VITE_DEPRECATION_TRACE=1 to see where it is called.
+
+ ✓ packages/vite/src/node/ssr/__tests__/ssrTransform.spec.ts (78 tests) 1007ms
+   ✓ combine mappings 889ms
+ ✓ packages/vite/src/node/__tests__/config.spec.ts (128 tests) 1425ms
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+✘ Build error: Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-IL1jp6/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+
+stderr | packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts > the generation of a pull > before the first output > a query without one goes to the engine as it is
+ ✓ packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts (22 tests) 2273ms
+8:28:47 AM [vite] (ssr) Internal Server Error
+Build failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+   ╭─[ C:/Users/runneradmin/AppData/Local/Temp/vite-bundled-dev-IL1jp6/main.js:1:14 ]
+   │
+ 1 │ export const = 1
+   │              ┬  
+   │              ╰── 
+───╯
+
+[... 227 lines omitted ...]
+}
+
+
+-·-···----········---·················---··-·----············-·······--·-·················-···········-·-··--·-··-··---···--·········-·-··-······--····--------------------------------------------------------------------·····-·······--················-···············----···-----··--···········-······-····-·····---···--···---------·--------·-·-·--·······-····--·-······--····-·-··-·····-------------- [cut]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   serve-bundled  playground/assets/__tests__/encoded-base/assets-encoded-base.spec.ts > import-expression from simple script
+AssertionError: expected '' to match '[success][success]'
+
+- Expected
++ Received
+
+- [success][success]
+
+ ❯ playground/assets/__tests__/encoded-base/assets-encoded-base.spec.ts:47:56
+     45|
+     46| test('import-expression from simple script', async () => {
+[... 1 lines omitted ...]
+       |                                                        ^
+     48|     '[success][success]',
+     49|   )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   serve-bundled  playground/assets/__tests__/encoded-base/assets-encoded-base.spec.ts > css url() references > fonts
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ playground/assets/__tests__/encoded-base/assets-encoded-base.spec.ts:86:7
+     84|     expect(
+     85|       await page.evaluate(() => document.fonts.check('700 32px Inter')…
+     86|     ).toBe(true)
+       |       ^
+     87|   })
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 92 passed | 24 skipped (117)
+      Tests  2 failed | 946 passed | 525 skipped | 36 todo (1509)
+   Start at  08:30:07
+   Duration  47.40s (tests 97%, import 2%, setup 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[group]Running pnpm store prune...
+[... 22 lines omitted ...]

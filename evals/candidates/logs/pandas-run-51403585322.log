@@ -1,0 +1,41 @@
+=== job: Type Checking | failed step: Typing Checks ===
+[... 1516 lines omitted ...]
+
+0 errors, 0 warnings, 0 informations
+
+mypy.....................................................................Failed
+- hook id: mypy
+- duration: 14.67s
+- exit code: 1
+
+pandas/tests/arrays/test_datetimelike.py:1519: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/test_parallel_read.py:2034: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/arrays/arrow/test_string.py:923: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/io/parser/common/test_read_errors.py:376: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/frame/test_constructors.py:1960: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/core/indexes/multi.py:4607: error: Incompatible types in assignment (expression has type "Literal[False] | numpy.bool[builtins.bool]", variable has type "builtins.bool")  [assignment]
+pandas/core/indexes/multi.py:4614: error: Incompatible types in assignment (expression has type "Literal[False] | numpy.bool[builtins.bool]", variable has type "builtins.bool")  [assignment]
+pandas/tests/extension/base/methods.py:983: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:993: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:994: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/tests/extension/base/methods.py:1001: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Found 2 errors in 1 file (checked 1490 source files)
+
+mypy (stubtest)..........................................................Failed
+- hook id: stubtest
+- duration: 26.52s
+- exit code: 1
+
+error: not checking stubs due to mypy build errors:
+pandas/core/indexes/multi.py:4607: error: Incompatible types in assignment (expression has type "Literal[False] | numpy.bool[builtins.bool]", variable has type "builtins.bool")  [assignment]
+pandas/core/indexes/multi.py:4614: error: Incompatible types in assignment (expression has type "Literal[False] | numpy.bool[builtins.bool]", variable has type "builtins.bool")  [assignment]
+
+##[error]Process completed with exit code 1.
+Post job cleanup.
+##[start-action display=Install typing;id=__1717012c-e11c-4dae-ae72-168d886f173d.__prefix-dev_setup-pixi]
+Post job cleanup.
+##[end-action id=__1717012c-e11c-4dae-ae72-168d886f173d.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=63]
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+[... 13 lines omitted ...]

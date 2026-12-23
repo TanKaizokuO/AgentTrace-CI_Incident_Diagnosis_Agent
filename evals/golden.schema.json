@@ -1,0 +1,171 @@
+{
+  "additionalProperties": false,
+  "description": "One owner-labelled incident: a line of `evals/golden.jsonl`.",
+  "properties": {
+    "id": {
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "repo": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Repo"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Source Url"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Run Id"
+    },
+    "commit_sha": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Commit Sha"
+    },
+    "issue_number": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Issue Number"
+    },
+    "fetched_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Fetched On"
+    },
+    "artifacts": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "adversarial": {
+      "title": "Adversarial",
+      "type": "boolean"
+    },
+    "failure_type": {
+      "anyOf": [
+        {
+          "enum": [
+            "flaky_test",
+            "dependency",
+            "build",
+            "lint_type",
+            "timeout_infra",
+            "regression",
+            "other"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Type"
+    },
+    "expected_cause": {
+      "minLength": 10,
+      "title": "Expected Cause",
+      "type": "string"
+    },
+    "expected_tools": {
+      "items": {
+        "enum": [
+          "get_issue",
+          "get_issue_comments",
+          "get_ci_log",
+          "search_runbook"
+        ],
+        "type": "string"
+      },
+      "title": "Expected Tools",
+      "type": "array"
+    },
+    "refuse": {
+      "title": "Refuse",
+      "type": "boolean"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "labelled_by": {
+      "const": "owner",
+      "title": "Labelled By",
+      "type": "string"
+    },
+    "labelled_on": {
+      "format": "date",
+      "title": "Labelled On",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "repo",
+    "source_url",
+    "run_id",
+    "commit_sha",
+    "issue_number",
+    "fetched_on",
+    "artifacts",
+    "synthetic",
+    "adversarial",
+    "expected_cause",
+    "expected_tools",
+    "refuse",
+    "labelled_by",
+    "labelled_on"
+  ],
+  "title": "GoldenCase",
+  "type": "object"
+}
