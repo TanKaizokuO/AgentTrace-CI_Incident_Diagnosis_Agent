@@ -1,27 +1,31 @@
 # AgentTrace
 
-An incident-triage agent that reads GitHub issues, CI logs and a runbook, then proposes a diagnosis. Every change to it is scored against a labelled golden dataset in CI before it can merge.
+An incident-triage agent that reads GitHub issues, CI logs and a runbook, then proposes a diagnosis. Every change to it will be scored against a labelled golden dataset in CI before it can merge. The plan is in [`PLAN.md`](PLAN.md).
 
-> **Status:** in development (started 2 Oct 2026). The build plan is in [`PLAN.md`](PLAN.md).
+> **Status:** milestone M0 (skeleton). **There is no agent yet.**
 
-## Features (planned)
+## What works
 
-- **LangGraph agent:** router, tool nodes and a synthesizer, with capped tool rounds and timeouts plus retries on every tool call
-- **Two MCP servers:** GitHub (issues, CI logs) and a runbook store (pgvector search)
-- **Guardrails:** Pydantic-validated structured output, a per-run token and ₹ budget, a prompt-injection check on tool outputs
-- **Evals:** a golden set of 50+ labelled incidents (including adversarial and should-refuse cases), deterministic checks plus a calibrated LLM judge
-- **CI gate:** a PR that lowers the eval pass rate fails, and the results are posted as a PR comment
-- **Tracing and cost:** Langfuse traces per node; a Redis semantic cache measured before and after
+- A Python package with typed settings and a model-provider interface with a scripted fake.
+- A local Compose stack: Postgres with pgvector, Redis, and self-hosted Langfuse.
+- CI: lint, format, types, tests and a Compose file check. It needs no model or API key.
+- A list of candidate [dataset sources](docs/dataset-sources.md), not yet labelled.
 
-## Stack
+## What does not work yet
 
-Python · FastAPI · LangGraph · Claude / OpenAI SDK · MCP SDK · PostgreSQL + pgvector · Redis · Langfuse · DeepEval / Ragas · Docker · GitHub Actions · Relay (background runs)
+The agent, the two MCP servers, guardrails, the golden dataset, evals, the CI eval gate, tracing, the semantic cache, the HTTP API, and any live model provider. No metric has been measured.
 
-## Results
+## Run it
 
-| Metric | Value |
-|---|---|
-| Eval pass rate (N scenarios) | not measured yet |
-| Judge-to-human agreement | not measured yet |
-| p95 run latency | not measured yet |
-| Cost per 100 runs (before → after cache) | not measured yet |
+Needs [uv](https://docs.astral.sh/uv/) and Docker Compose 2.23 or newer.
+
+```sh
+uv sync
+uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest
+
+docker compose up -d --wait   # first start pulls images and runs Langfuse migrations
+docker compose ps
+docker compose stop           # keeps the data volumes
+```
+
+Langfuse is at <http://localhost:3100>. All ports bind to 127.0.0.1 and can be changed; see [`.env.example`](.env.example). The passwords in `compose.yaml` are throwaway local defaults, so do not expose this stack.

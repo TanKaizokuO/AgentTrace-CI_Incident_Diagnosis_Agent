@@ -1,0 +1,183 @@
+# Local development only. Every password below is a throwaway default, and every
+# published port is bound to 127.0.0.1. Langfuse services follow
+# https://langfuse.com/self-hosting/deployment/docker-compose (optional AI gateway left out).
+name: agenttrace
+
+x-langfuse-env: &langfuse-env
+  DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD:-langfuse}@langfuse-db:5432/langfuse
+  SALT: ${LANGFUSE_SALT:-local-dev-salt}
+  ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+  NEXTAUTH_URL: http://localhost:${AGENTTRACE_LANGFUSE_PORT:-3100}
+  TELEMETRY_ENABLED: "false"
+  HOSTNAME: 0.0.0.0
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: langfuse-redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: ${LANGFUSE_REDIS_AUTH:-langfuse}
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-miniosecret}
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-miniosecret}
+  # Browsers upload media straight to MinIO, so this is the host address.
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://localhost:${AGENTTRACE_MINIO_PORT:-9190}
+  LANGFUSE_S3_MEDIA_UPLOAD_INTERNAL_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+
+x-langfuse-depends-on: &langfuse-depends-on
+  langfuse-db: { condition: service_healthy }
+  langfuse-redis: { condition: service_healthy }
+  clickhouse: { condition: service_healthy }
+  minio: { condition: service_healthy }
+
+x-check: &check
+  interval: 5s
+  timeout: 5s
+  retries: 20
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agenttrace
+      POSTGRES_PASSWORD: ${AGENTTRACE_DB_PASSWORD:-agenttrace}
+      POSTGRES_DB: agenttrace
+    configs:
+      - source: enable-pgvector
+        target: /docker-entrypoint-initdb.d/pgvector.sql
+    ports:
+      - 127.0.0.1:${AGENTTRACE_DB_PORT:-55432}:5432
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h forces TCP: the temporary server used during init only listens on the socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "agenttrace", "-d", "agenttrace"]
+      <<: *check
+
+  redis:
+    image: redis:7.4.12-alpine
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:${AGENTTRACE_REDIS_PORT:-56379}:6379
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      <<: *check
+
+  langfuse-web:
+    image: docker.langfuse.com/langfuse/langfuse:4.104.0
+    restart: unless-stopped
+    depends_on: *langfuse-depends-on
+    environment:
+      <<: *langfuse-env
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-local-dev-secret}
+      # Optional first-boot org, project, API keys and user. Empty means sign up in the UI.
+      LANGFUSE_INIT_ORG_ID: ${LANGFUSE_INIT_ORG_ID:-}
+      LANGFUSE_INIT_PROJECT_ID: ${LANGFUSE_INIT_PROJECT_ID:-}
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${AGENTTRACE_LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${AGENTTRACE_LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_INIT_USER_EMAIL:-}
+      LANGFUSE_INIT_USER_NAME: ${LANGFUSE_INIT_USER_NAME:-}
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_INIT_USER_PASSWORD:-}
+    ports:
+      - 127.0.0.1:${AGENTTRACE_LANGFUSE_PORT:-3100}:3000
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/api/public/health?failIfDatabaseUnavailable=true"]
+      <<: *check
+      start_period: 180s
+
+  langfuse-worker:
+    image: docker.langfuse.com/langfuse/langfuse-worker:4.104.0
+    restart: unless-stopped
+    depends_on: *langfuse-depends-on
+    environment: *langfuse-env
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3030/api/health"]
+      <<: *check
+      start_period: 180s
+
+  langfuse-db:
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:-langfuse}
+      POSTGRES_DB: langfuse
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - langfuse-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "langfuse", "-d", "langfuse"]
+      <<: *check
+
+  # Separate from `redis`: Langfuse needs noeviction, the app's cache will not.
+  langfuse-redis:
+    image: redis:7.4.12-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${LANGFUSE_REDIS_AUTH:-langfuse}", "--maxmemory-policy", "noeviction"]
+    environment:
+      REDISCLI_AUTH: ${LANGFUSE_REDIS_AUTH:-langfuse}
+    volumes:
+      - langfuse-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      <<: *check
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.3.62.3
+    restart: unless-stopped
+    user: "101:101"
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse}
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - clickhouse-logs:/var/log/clickhouse-server
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8123/ping"]
+      <<: *check
+
+  minio:
+    # Chainguard publishes no version tags on the free tier, so pin the digest.
+    image: cgr.dev/chainguard/minio@sha256:c993248207127cc1e7d551822093bfc1c23b11b23fa27dea9b97544de95571b7
+    restart: unless-stopped
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-miniosecret}
+    ports:
+      - 127.0.0.1:${AGENTTRACE_MINIO_PORT:-9190}:9000
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      <<: *check
+
+configs:
+  enable-pgvector:
+    content: CREATE EXTENSION IF NOT EXISTS vector;
+
+volumes:
+  db-data:
+  redis-data:
+  langfuse-db-data:
+  langfuse-redis-data:
+  clickhouse-data:
+  clickhouse-logs:
+  minio-data:
