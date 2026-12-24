@@ -1,7 +1,7 @@
 """The labelling sheet, and the golden file built from it.
 
-The owner writes labels in the sheet. Draft suggestions live in separate `draft_*` columns and
-are never copied into a label.
+Claude, an AI model, wrote the labels in the sheet; no human has checked them.
+Draft suggestions live in separate `draft_*` columns and are never copied into a label.
 """
 
 import csv
@@ -172,7 +172,7 @@ def build(root: Path, today: date) -> tuple[int, int]:
                 "expected_tools": _parse_tools(row["expected_tools"]),
                 "refuse": _parse_refuse(row["refuse"]),
                 "notes": row["notes"],
-                "labelled_by": "owner",
+                "labelled_by": "claude",
                 "labelled_on": today,
             }
             case = GoldenCase.model_validate(data)

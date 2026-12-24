@@ -8,6 +8,8 @@
 
 ---
 
+> **Change of 2026-12-25:** the plan below speaks of hand labels. The owner had Claude (an AI model) write the golden labels instead, and no human has checked them. Calibrating a Claude judge against them (M3) would be circular, so M3 needs a set of human-checked labels, or must report the agreement as unproven.
+
 ## Stack
 
 Python, FastAPI, LangGraph, Claude / OpenAI SDK with structured outputs (Pydantic v2), two MCP servers (GitHub and runbook) written with the MCP SDK, PostgreSQL + pgvector, Redis semantic cache, Langfuse (self-hosted) or OpenTelemetry, DeepEval or Ragas, GitHub Actions, Docker. Background runs are enqueued on **Relay**.
