@@ -1,6 +1,6 @@
 # Dataset sources
 
-Candidate material for `evals/golden.jsonl` (M1). **Nothing here is labelled.** Expected causes, tools and refuse flags are for the owner to decide by hand.
+Candidate material for `evals/golden.jsonl` (M1). This page holds sources, not labels. The labels in `evals/golden.jsonl` (expected causes, tools and refuse flags) were written by Claude (an AI model), and no human has checked them. Evaluating a Claude-based agent against them is partly circular, so scores against them are not independent evidence. See [`evals/LABELLING.md`](../evals/LABELLING.md).
 
 Each link was opened through the GitHub API on 24 December 2026: issues were checked for title, state and body, and runs for a `failure` conclusion and their failed jobs. The text after each link is GitHub's own title or job name, not a diagnosis.
 

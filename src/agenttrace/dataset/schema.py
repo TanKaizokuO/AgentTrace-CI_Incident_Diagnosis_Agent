@@ -83,7 +83,7 @@ class Draft(Strict):
 
 
 class GoldenCase(Strict):
-    """One owner-labelled incident: a line of `evals/golden.jsonl`."""
+    """One incident labelled by Claude, not checked by a human: a line of `evals/golden.jsonl`."""
 
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
     repo: str | None
@@ -100,7 +100,7 @@ class GoldenCase(Strict):
     expected_tools: list[Tool]
     refuse: bool
     notes: str = ""
-    labelled_by: Literal["owner"]
+    labelled_by: Literal["claude"]
     labelled_on: date
 
     @model_validator(mode="after")

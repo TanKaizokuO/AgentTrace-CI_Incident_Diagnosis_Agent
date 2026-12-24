@@ -79,7 +79,7 @@ def test_filled_rows_are_built_and_survive_a_new_sheet(root: Path) -> None:
     assert golden.build(root, TODAY) == (1, 1)
     (case,) = golden.validate(root)
     assert case.expected_tools == ["get_ci_log", "search_runbook"]
-    assert (case.refuse, case.labelled_by, case.labelled_on) == (False, "owner", TODAY)
+    assert (case.refuse, case.labelled_by, case.labelled_on) == (False, "claude", TODAY)
     golden.build(root, date(2026, 2, 1))
     assert golden.validate(root)[0].labelled_on == TODAY
 
@@ -128,7 +128,7 @@ def test_validator_rejects_unknown_fields_and_other_labellers(root: Path) -> Non
     golden.build(root, TODAY)
     path = root / golden.GOLDEN
     line = json.loads(path.read_text())
-    for bad in ({"labelled_by": "model"}, {"draft_cause": "x"}):
+    for bad in ({"labelled_by": "owner"}, {"draft_cause": "x"}):
         path.write_text(json.dumps(line | bad) + "\n")
         with pytest.raises(ValueError, match=next(iter(bad))):
             golden.validate(root)

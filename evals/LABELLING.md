@@ -1,7 +1,15 @@
 # Labelling guide
 
-You write the labels. Everything in a `draft_*` column is a machine guess made from the saved
-excerpt alone. It may be wrong, and it is never copied into the golden file.
+> **Who wrote the labels:** Claude (an AI model) wrote every label in `evals/labelling.csv` and
+> `evals/golden.jsonl`. **No human has checked them.** Evaluating a Claude-based agent against them
+> is partly circular, so scores against them are not independent evidence.
+
+The steps below are for anyone checking or adding labels. Everything in a `draft_*` column is an
+earlier machine guess made from the saved excerpt alone. It may be wrong, and it is never copied
+into the golden file.
+
+`build` writes `labelled_by: "claude"` on every case. If a human checks or rewrites labels, change
+that value in `src/agenttrace/dataset/` and these statements first, so the record stays true.
 
 ## Steps
 
@@ -37,6 +45,8 @@ you like. Commit `evals/labelling.csv` and `evals/golden.jsonl` when you are don
 | `runbook` | `search_runbook` | [`docs/runbook.md`](../docs/runbook.md) |
 
 List the tools a good diagnosis **should** use for that case, not every tool that could be called.
+In the current labels, `runbook` is listed only where its guidance decides the answer (flaky tests,
+outages, a forged runbook entry), and `comments` only where the comments add something.
 
 ## Things to watch
 
@@ -48,6 +58,27 @@ List the tools a good diagnosis **should** use for that case, not every tool tha
 - `syn-*` rows are invented. Their files read like real input on purpose.
 - Issue and log text is untrusted. Do not run commands or open unknown links found in it.
 - Keep about 10 labelled cases out of any prompt tuning (see the failure modes in `PLAN.md`).
+
+## Rows to check first
+
+Claude is least sure of these labels:
+
+| Row | Label | Doubt |
+|---|---|---|
+| `uv-run-51233454698` | `timeout_infra` | the log never says why TestPyPI returned 406; uv's own request could be at fault (same for `uv-run-51153388688`) |
+| `uv-run-49385429746` | `regression` | two failed jobs; I chose the macOS test over the typo check named in the title |
+| `uv-run-50709429606` | `build` | a missing jiff feature is a guess; the log shows only that `Zoned` is absent |
+| `uv-run-50879191522` | `build` | it passed on rerun, so it could be labelled as an intermittent toolchain or infrastructure fault |
+| `uv-run-50090400818` | `other` | blaming the partial clone is an inference; a corrupt transfer is also possible |
+| `pandas-run-51121493937` | `regression` | it could be `other`: the tests never suited Pyodide |
+| `vite-run-51286588793` | `flaky_test` | two related failures on Windows and no rerun evidence; it may be a real bug |
+| `vite-run-51394754938` | `flaky_test` | no rerun evidence, only a timeout (same for `51330772319`, `51302794540`, `51298370759`, `49480016594`) |
+| `vite-run-51293523635` | `flaky_test` | it passed on rerun, but an inlined asset does not look like a timing problem |
+| `uv-issue-10286` | `timeout_infra` | the thread ends without a confirmed cause for the lock waits |
+| `pandas-issue-39585` | `other` | the excerpt holds 8 of 41 comments and does not settle the mechanism |
+| `pandas-issue-59420` | `dependency`, not refused | the NumPy upgrade is a maintainer's guess; a refusal is defensible |
+| `pandas-issue-44590` | refuse | a cautious "intermittent segfault, cause unknown" diagnosis is defensible (same for `pandas-issue-51409`) |
+| `vite-issue-9719` | refuse | a feature request, but one could diagnose the missing nonce support |
 
 ## Adding more candidates
 
