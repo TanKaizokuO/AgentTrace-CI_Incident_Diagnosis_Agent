@@ -1,6 +1,6 @@
 """Typed settings, read from the environment and an optional `.env` file."""
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -22,6 +22,11 @@ class Settings(BaseSettings):
     inr_per_usd: float = 95.56
     tool_timeout_s: float = 20.0
     tool_attempts: int = 3
+
+    # The cache in front of the model, used with --cache. Similar prompts count from this cosine
+    # up; leave it out to reuse only identical prompts.
+    cache_threshold: float | None = Field(default=None, gt=0, le=1)
+    cache_ttl_s: int = Field(default=7 * 24 * 3600, gt=0)
 
     # Claude Code, for local runs on the owner's subscription.
     claude_model: str = "sonnet"

@@ -7,6 +7,7 @@ An incident-triage agent that reads GitHub issues, CI logs and a runbook, then p
 ## What works
 
 - A Python package with typed settings and a model-provider interface with a scripted fake.
+- A Redis cache for model calls and Langfuse tracing, both optional. A repeated incident takes 2.3 s instead of 21.5 s (median of 20). How that was measured, and which similarity setting is safe: [`docs/cache-and-tracing.md`](docs/cache-and-tracing.md).
 - A local Compose stack: Postgres with pgvector, Redis, and self-hosted Langfuse.
 - CI: lint, format, types, tests and a Compose file check. It needs no model or API key.
 - A list of candidate [dataset sources](docs/dataset-sources.md).
@@ -18,7 +19,7 @@ An incident-triage agent that reads GitHub issues, CI logs and a runbook, then p
 
 ## What does not work yet
 
-Human-checked labels and judge calibration, tracing, the semantic cache and the HTTP API.
+Human-checked labels and judge calibration, and the HTTP API.
 
 ## Run it
 
