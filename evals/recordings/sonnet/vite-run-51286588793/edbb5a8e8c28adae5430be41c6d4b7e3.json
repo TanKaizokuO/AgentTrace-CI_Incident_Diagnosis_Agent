@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 3323,
+  "output_tokens": 260,
+  "cost_usd": 0.0042699,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "flaky playground browser test in serve-bundled (bundled dev) on Windows: assets not loaded yet, expected '' to match, document.fonts.check false"
+  }
+}

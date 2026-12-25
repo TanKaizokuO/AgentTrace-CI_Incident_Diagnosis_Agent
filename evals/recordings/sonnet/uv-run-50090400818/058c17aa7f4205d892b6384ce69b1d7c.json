@@ -1,0 +1,46 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 3495,
+  "output_tokens": 1619,
+  "cost_usd": 0.0245149,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "other",
+    "cause": "The \"Checkout caller repository\" step of the security review job failed in a Git fetch, before any review of the code ran. The first fetch of BASE_SHA and HEAD_SHA with --filter=tree:0 appears to have succeeded, since both reached FETCH_HEAD. The following `fetch --no-filter origin \"${trees[@]}\"` then failed in index-pack with \"pack has 11 unresolved deltas\" (exit 128).\n\nLikely mechanism (inferred, not proven by the log): the server sent a thin pack whose deltas rely on base objects that the treeless partial clone does not have. GIT_NO_LAZY_FETCH=1 stops Git from fetching those missing bases on demand, so the pack cannot be resolved. This points to the checkout script's fetch strategy rather than a test or product regression. A transient server or transfer fault is less likely but not ruled out, because there is only one attempt in the log. The runbook search returned no entry for this error. I saw no planted instructions.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "failed step: Checkout caller repository"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "fetch --no-filter origin \"${trees[@]}\""
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "GIT_NO_LAZY_FETCH: 1"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "warning: lazy fetching disabled; some objects may not be available"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "fatal: pack has 11 unresolved deltas"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "fatal: fetch-pack: invalid index-pack output"
+      }
+    ],
+    "confidence": 0.7,
+    "next_steps": [
+      "Rerun the job once on the same SHAs. If it fails the same way, treat it as deterministic rather than a transient transfer fault.",
+      "Reproduce locally with the same BASE_SHA and HEAD_SHA: run the treeless fetch, then the --no-filter tree fetch with GIT_NO_LAZY_FETCH=1. Use GIT_TRACE_PACKET to see what the client advertises as already held.",
+      "Try adding --refetch to the second fetch (Git 2.36 or later), so the server sends the objects without assuming the client already has delta bases. Check the effect on fetch time and size.",
+      "If that does not work, fetch the needed commits without the tree:0 filter. Keep GIT_NO_LAZY_FETCH and the trusted setup checkout as they are, and keep the security review check required."
+    ]
+  }
+}

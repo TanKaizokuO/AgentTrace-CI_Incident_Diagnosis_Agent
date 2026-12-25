@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 3791,
+  "output_tokens": 267,
+  "cost_usd": 0.0043906,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "flaky Playwright HMR test in bundled dev mode: page reload count assertion expected 2 received 1 after fallback page and update error fix"
+  }
+}

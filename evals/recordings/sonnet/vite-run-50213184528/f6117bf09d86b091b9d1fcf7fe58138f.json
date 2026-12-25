@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1767,
+  "output_tokens": 132,
+  "cost_usd": 0.0057944,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: Vite uses the `renderBundle` hook and `RenderedBundle` type that the installed rolldown lacks, causing the type errors and preload build test failures."
+  }
+}

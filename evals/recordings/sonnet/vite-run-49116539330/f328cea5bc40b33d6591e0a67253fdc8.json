@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1800,
+  "output_tokens": 135,
+  "cost_usd": 0.005956400000000001,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the failure to the preload-injection inline snapshot in js-sourcemap no longer matching changed generated preload code, identically on Windows and Linux, without the snapshot being updated."
+  }
+}

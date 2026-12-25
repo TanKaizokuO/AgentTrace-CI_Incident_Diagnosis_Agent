@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1758,
+  "output_tokens": 345,
+  "cost_usd": 0.0078884,
+  "output": {
+    "match": true,
+    "reason": "The proposed cause identifies the same test failing because uv sync hard-errors on the invalid-URL lockfile instead of warning and re-resolving, with the typo reported as an additional, separate failure."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1840,
+  "output_tokens": 123,
+  "cost_usd": 0.0059964,
+  "output": {
+    "match": true,
+    "reason": "Both name the mixing of Timestamp and datetime.date objects in the index level, which compare equal despite differing types, causing inconsistent lookups across processes."
+  }
+}

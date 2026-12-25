@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 7499,
+  "output_tokens": 155,
+  "cost_usd": 0.027642,
+  "output": {
+    "action": "finish",
+    "tool": null,
+    "query": ""
+  }
+}

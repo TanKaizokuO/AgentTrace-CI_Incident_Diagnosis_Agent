@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 2256,
+  "output_tokens": 275,
+  "cost_usd": 0.00787,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "flaky macOS CI build: xcodebuild Bus error 10, xcode-select failed to locate clang"
+  }
+}

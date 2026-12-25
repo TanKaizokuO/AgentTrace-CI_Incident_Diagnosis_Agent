@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1582,
+  "output_tokens": 132,
+  "cost_usd": 0.0050544000000000006,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: oxlint flagging a duplicated `{ bar: boolean }` union member at packages/vite/src/node/__tests_dts__/utils.ts:56."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 3181,
+  "output_tokens": 669,
+  "cost_usd": 0.0137589,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "lint_type",
+    "cause": "The Typecheck step failed because `tsc` in the `playground` project reported TS6133: `isBundled` is declared but never read, at glob-import/__tests__/glob-import.spec.ts(10,3). This is the first real error. The later `packages/vite` exit code 137 is most likely the parallel run killing that sibling task after `playground` failed. The log does not show an out-of-memory message, though memory pressure can't be fully ruled out from this excerpt. No planted instructions were seen.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "playground typecheck: glob-import/__tests__/glob-import.spec.ts(10,3): error TS6133: 'isBundled' is declared but its value is never read."
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "× \"pnpm recursive run\" failed in /home/runner/work/vite/vite/playground"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "packages/vite typecheck: Failed\n[ELIFECYCLE] Command failed with exit code 137."
+      }
+    ],
+    "confidence": 0.93,
+    "next_steps": [
+      "In playground/glob-import/__tests__/glob-import.spec.ts, line 10, remove the unused `isBundled` import or declaration, or use it if a check that needs it was meant to be there.",
+      "Run `pnpm run typecheck` locally to confirm that both `playground` and `packages/vite` pass, since `packages/vite` did not finish in this run.",
+      "If exit code 137 still appears after the TS6133 error is fixed, check the runner's memory use during the typecheck."
+    ]
+  }
+}

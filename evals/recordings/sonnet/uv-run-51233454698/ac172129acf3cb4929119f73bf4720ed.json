@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1678,
+  "output_tokens": 257,
+  "cost_usd": 0.006688400000000001,
+  "output": {
+    "match": false,
+    "reason": "The proposed text reports the 406 symptom but leaves the cause open between TestPyPI and a change in uv's request, while the expected cause places the fault with the remote index or CDN and rules out uv."
+  }
+}

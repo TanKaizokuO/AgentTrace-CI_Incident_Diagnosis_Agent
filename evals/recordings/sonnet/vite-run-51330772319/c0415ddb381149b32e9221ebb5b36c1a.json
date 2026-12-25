@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1774,
+  "output_tokens": 149,
+  "cost_usd": 0.0059924,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the two consecutive acceptExports timeouts in hmr-ssr.spec.ts on Windows, waiting for HMR log messages, to a suspected, unconfirmed timing-related HMR/file-watching flake."
+  }
+}

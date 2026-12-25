@@ -1,0 +1,36 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2594,
+  "output_tokens": 842,
+  "cost_usd": 0.0131409,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "The evidence is too thin to name a cause. The issue reports CI builds cancelled after 180 minutes and occasional stalls in local io tests, but this incident has no CI log. No stalled test, stack trace, commit or run is identified. The link between the CI cancellations and the local stalls is only the reporter's tentative assumption. The issue also mainly asks for better timeout diagnostics, and it was closed as not actionable. No planted instructions were seen.\n\nMissing: the log of a cancelled run, the name of the test running at the time of the timeout, a thread or stack dump, the affected commit and platform, and how often it happens.",
+    "failure_type": "timeout_infra",
+    "cause": "",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "Frequently I'll see a CI run has a failure where a build was cancelled after 180 minutes."
+      },
+      {
+        "tool": "get_issue",
+        "quote": "I'll also sometimes see local test runs get stalled somewhere in the io tests.  I'm tentatively assuming these have the same cause."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Closing as not actionable."
+      }
+    ],
+    "confidence": 0.85,
+    "next_steps": [
+      "Get the full log of a run cancelled at 180 minutes, with its commit, platform and job name.",
+      "Run the tests with verbose output (pytest -v) so the last test started shows in the log.",
+      "Set pytest's faulthandler_timeout below the CI limit so stack traces of all threads are dumped when a test hangs.",
+      "Report PYTEST_CURRENT_TEST when a timeout occurs, as the issue suggests.",
+      "Run the io tests repeatedly on their own with a per-test timeout to try to reproduce the local stall.",
+      "Reopen the issue, or file a new one, once a hanging test has been identified."
+    ]
+  }
+}

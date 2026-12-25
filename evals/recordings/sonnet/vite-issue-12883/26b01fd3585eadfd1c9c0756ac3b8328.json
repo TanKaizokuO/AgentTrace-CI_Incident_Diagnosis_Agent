@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 3182,
+  "output_tokens": 269,
+  "cost_usd": 0.011514,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "flaky Playwright e2e tests against Vite server: server not ready at test start, or server errors under repeated runs"
+  }
+}

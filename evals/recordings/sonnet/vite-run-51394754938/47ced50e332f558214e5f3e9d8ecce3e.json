@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1763,
+  "output_tokens": 144,
+  "cost_usd": 0.005898400000000001,
+  "output": {
+    "match": true,
+    "reason": "Both identify the same single failure, the csp.spec.ts \"reconnects after a server restart\" test timing out on reconnect messages, and attribute it most likely to timing flakiness, with the proposed text appropriately hedging."
+  }
+}

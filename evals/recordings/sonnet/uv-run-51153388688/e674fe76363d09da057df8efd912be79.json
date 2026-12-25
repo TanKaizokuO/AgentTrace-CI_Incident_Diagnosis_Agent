@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 2801,
+  "output_tokens": 215,
+  "cost_usd": 0.00945,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "uv publish upload to test.pypi.org fails with 406 Not Acceptable, empty response body, registry/publishing session failure"
+  }
+}

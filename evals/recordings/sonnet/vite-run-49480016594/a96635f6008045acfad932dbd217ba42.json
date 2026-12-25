@@ -1,0 +1,43 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4358,
+  "output_tokens": 1145,
+  "cost_usd": 0.0232269,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "flaky_test",
+    "cause": "Probably a timing-dependent HMR test in playground/hmr-ssr/__tests__/hmr-ssr.spec.ts (serve, node-26, windows-latest). This is an inference, not proven. The first error is in \"accept dep\", which timed out waiting for the \">>> vite:beforeUpdate -- update\" console log. The next two tests in the same file, \"nested dep propagation\" and \"invalidate\", then received stale or out-of-order messages (\"foo was: 2\" instead of 3; a dispose log instead of beforeUpdate). These are likely knock-on effects of the first timeout, for example a late or missed HMR update leaving shared state behind, rather than three separate bugs.\n\nThe log shows no rerun of the same commit, no results from other matrix legs and no code diff, so a real HMR SSR regression cannot be ruled out. No planted instructions were seen.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "=== job: Build&Test: node-26, windows-latest | failed step: Test serve ==="
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Error: Timeout waiting for console logs. Waiting for: >>> vite:beforeUpdate -- update"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "AssertionError: expected '(dep) foo was: 2' to match '(dep) foo was: 3'"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "AssertionError: expected '(dep) foo from dispose: 2' to match '>>> vite:beforeUpdate -- update'"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Test Files  1 failed | 97 passed | 19 skipped (117)"
+      }
+    ],
+    "confidence": 0.6,
+    "next_steps": [
+      "Rerun the failed job once on the same commit. A pass would support flakiness; a repeat of the same \"accept dep\" timeout points to a real bug.",
+      "Check the other matrix legs for this commit. Failures on other operating systems or Node versions would point to the code.",
+      "Review the commit's changes for anything touching HMR, the SSR module runner or file watching.",
+      "Search existing issues and earlier CI runs for hmr-ssr \"accept dep\" failures, especially on Windows.",
+      "If it proves flaky, open an issue naming the test and consider making each test wait for its own HMR updates, so one timeout does not spill into the next."
+    ]
+  }
+}

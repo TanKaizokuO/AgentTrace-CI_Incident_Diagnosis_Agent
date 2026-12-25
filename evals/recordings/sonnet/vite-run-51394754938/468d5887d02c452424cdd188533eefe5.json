@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 3981,
+  "output_tokens": 232,
+  "cost_usd": 0.0040518,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "flaky browser test timeout waiting for logs after dev server restart (serve-bundled, playwright, HMR reconnect)"
+  }
+}

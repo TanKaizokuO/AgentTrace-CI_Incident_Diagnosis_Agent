@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1696,
+  "output_tokens": 130,
+  "cost_usd": 0.0054904,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: pyright rejects the `level` arguments at lines 575 and 593 of reshape.py because their types include list, which is not Hashable as `Level` requires."
+  }
+}

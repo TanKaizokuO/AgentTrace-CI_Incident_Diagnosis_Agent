@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1700,
+  "output_tokens": 148,
+  "cost_usd": 0.0056864,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the failure to a flaky HMR timing issue where the acceptExports test in hmr-ssr.spec.ts timed out waiting for \"hot updated\" on Windows; the proposed cause only adds hedging and detail."
+  }
+}

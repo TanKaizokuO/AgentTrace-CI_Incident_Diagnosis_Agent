@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1662,
+  "output_tokens": 143,
+  "cost_usd": 0.0054844,
+  "output": {
+    "match": true,
+    "reason": "Both name result_large_err in uv-python-discovery, caused by the large PythonSelectionError variant, failing the Windows Clippy step because warnings are denied; the caveats about unseen log lines don't change the fault."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1650,
+  "output_tokens": 132,
+  "cost_usd": 0.0053264,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: the docs publish push to pandas-dev.github.io lost a race, was rejected, and the fallback git pull --rebase hit merge conflicts in generated files."
+  }
+}

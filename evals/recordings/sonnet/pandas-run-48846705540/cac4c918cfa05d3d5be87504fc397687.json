@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1623,
+  "output_tokens": 122,
+  "cost_usd": 0.0051184,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: Sphinx's load_context startup handler requested api.github.com, hit a 5-second read timeout, and stopped the docs build."
+  }
+}

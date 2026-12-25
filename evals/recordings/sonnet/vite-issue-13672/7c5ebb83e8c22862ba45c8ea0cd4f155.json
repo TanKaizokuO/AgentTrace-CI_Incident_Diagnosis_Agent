@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1736,
+  "output_tokens": 132,
+  "cost_usd": 0.0056704,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the changing hashes to the Rollup CommonJS plugin generating different wrappers depending on module processing order, fixed by the strictRequires: true default in Vite 6."
+  }
+}

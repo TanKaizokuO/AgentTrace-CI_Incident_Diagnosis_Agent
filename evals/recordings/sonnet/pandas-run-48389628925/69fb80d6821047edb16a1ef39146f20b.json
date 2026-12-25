@@ -1,0 +1,39 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4118,
+  "output_tokens": 1114,
+  "cost_usd": 0.0219569,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "regression",
+    "cause": "`test_build_site_root_creates_redirects` (doc/sphinxext/tests/test_make.py) fails because `shutil.copytree` tries to copy `source/_static/img` from the test's temporary source tree, and that directory does not exist. It fails with the same missing path on both ubuntu-24.04 and windows-2025, so it is not an OS or runner problem.\n\nLikely explanation (inferred, not shown in the visible log): a change made the site-root build copy the static images unconditionally, and this test's fixture was not updated to create `_static/img`, or the code does not handle its absence. The traceback frames naming the caller are in the omitted lines, and the diff is not available. No planted instructions were seen.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "FAILED doc/sphinxext/tests/test_make.py::test_build_site_root_creates_redirects - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_build_site_root_creates_r0/source/_static/img'"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": ">       with os.scandir(src) as itr:"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "E       FileNotFoundError: [WinError 3] The system cannot find the path specified:"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "========================= 1 failed, 6 passed in 0.33s =========================="
+      }
+    ],
+    "confidence": 0.75,
+    "next_steps": [
+      "Read the omitted traceback frames to find which function in the site-root build calls copytree on `_static/img`.",
+      "Check the recent diff to the doc build code (likely doc/make.py) and its tests for a newly added static image copy.",
+      "If real source trees always contain `_static/img`, update the test fixture to create that directory with a sample file.",
+      "If the directory is meant to be optional, make the copy step skip it when it is absent.",
+      "Rerun doc/sphinxext/tests locally, then confirm both the Ubuntu and Windows doc jobs pass."
+    ]
+  }
+}

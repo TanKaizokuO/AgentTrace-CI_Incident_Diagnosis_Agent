@@ -1,0 +1,40 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4013,
+  "output_tokens": 1240,
+  "cost_usd": 0.022796900000000002,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "There isn't enough evidence to name a specific cause. The report shows uv waiting for cache locks when concurrent jobs share an NFS cache, but only as warnings. It includes no final timeout error, and there is no CI log. A maintainer thought it was probably a bug but noted it would be hard to fix without reproducing it. The later hardlink message is a separate, harmless warning, and the issue was closed without confirming that the lock waits stopped after upgrading to uv 0.5.14.\n\nMissing: the full timeout error and verbose uv log from a run on a current version, the original uv version, the NFS version, server and mount options (especially how locking is set up), how many jobs run at once, how long the lock waits last, and whether a job holding a lock was killed or was still building.",
+    "failure_type": null,
+    "cause": "Not established. One unconfirmed hypothesis is that file locking on the shared NFS cache is slow or stuck, or that jobs are queuing while another job holds a lock during a long wheel build.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "Whenever I've multiple jobs running concurrently I get lock wait timeouts."
+      },
+      {
+        "tool": "get_issue",
+        "quote": "warning: Waiting to acquire lock for /mnt/shared-cache/python/uv-cache/built-wheels-v3/index/0ab6a37ad624c78f/reportlab/3.6.13"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "It's probably a bug though it may be hard for us to fix without being able to reproduce it."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Critically that's not an error -- just a warning."
+      }
+    ],
+    "confidence": 0.75,
+    "next_steps": [
+      "Check whether the lock waits still happen on a current uv version with several jobs running at once.",
+      "If they do, capture the verbose uv log (`uv -v`), including the final timeout error and how long each wait lasted.",
+      "Record the NFS version and mount options, and check that file locking works between two runners on the share.",
+      "Compare against a runner-local `UV_CACHE_DIR`. If the waits disappear, that points to the shared NFS cache.",
+      "Set `UV_LINK_MODE=copy` if you only want to silence the hardlink warning. It does not address the lock waits.",
+      "If it reproduces, open a new issue with these details and link this one."
+    ]
+  }
+}

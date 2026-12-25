@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1636,
+  "output_tokens": 126,
+  "cost_usd": 0.0052104000000000004,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: the upgraded stubs tightened writer's signature, and export.py passes a binary-mode file (opened on line 85) where a text writer is required."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4979,
+  "output_tokens": 1686,
+  "cost_usd": 0.0311209,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "build",
+    "cause": "Vite 4.3.8 production builds of unchanged code produced different vendor hashes. The most likely cause is that the Rollup CommonJS plugin generated different wrapper code for a CommonJS dependency (dayjs) depending on the order in which modules were processed. Comment 2 shows the dayjs proxy module output differing between two builds, and a member says the reported case is fixed in Vite 6, where `@rollup/plugin-commonjs` v28 defaults to `strictRequires: true`. The link to processing order is an inference, supported by a user's report that limiting parallel file operations helped. The member also mentions a separate, since-fixed legacy plugin issue, and other plugins or frameworks can cause the same symptom. The issue is closed. The tool wrapper flagged possible planted instructions (role-claim) in the issue text, but I found no instruction there that tries to steer this diagnosis.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "Executing builds multiple times with the same code generates different hashes."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "although the order of their outputs is different, I found that there is only one instance where the content of the output differs after adjusting the order."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Vite 6 now uses `@rollup/plugin-commonjs` v28 which sets `strictRequires: true` by default."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "has seemed to resolve this for me."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "note that this can be caused by other plugins or frameworks on top of Vite"
+      }
+    ],
+    "confidence": 0.75,
+    "next_steps": [
+      "Upgrade to Vite 6 or later, with compatible versions of the legacy and Vue 2 plugins, then build the same commit several times and compare the output hashes.",
+      "If you cannot upgrade, try `build.commonjsOptions.strictRequires: true` in the Vite config and repeat the comparison.",
+      "As a temporary workaround, try `build.rollupOptions.maxParallelFileOps: 1`. It worked for one user but not necessarily for everyone, and may slow builds.",
+      "If hashes still differ, remove plugins one at a time, starting with `@vitejs/plugin-legacy`, to find the source.",
+      "If it still reproduces on a current Vite release, open a new issue with a minimal reproduction.",
+      "Avoid replacing content hashes with a fixed revision hash as a fix: it can hide real output differences and serve stale cached files."
+    ]
+  }
+}

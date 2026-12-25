@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1605,
+  "output_tokens": 141,
+  "cost_usd": 0.0052364,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: the nightly wheel run's CreateArtifact upload failed with ENOTFOUND, a DNS or network host-resolution problem; the proposal only adds caveats about limited evidence."
+  }
+}

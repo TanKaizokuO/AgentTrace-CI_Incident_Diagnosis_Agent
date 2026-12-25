@@ -1,0 +1,47 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4683,
+  "output_tokens": 1848,
+  "cost_usd": 0.0315569,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "dependency",
+    "cause": "Upgrading Vite from 7.1.12 to 7.2.x broke the IDP login redirect through the dev server proxy, ending in a 404. The most likely cause is a change in how Vite's proxy library, http-proxy-3, handles forwarded headers over HTTPS. The reporter's .NET API gateway has a ForwardedHeaders setting that acts on those headers, and removing it made the expected headers available again. This points to the gateway building the wrong redirect URL from what the newer proxy sends.\n\nA fix was released in http-proxy-3 1.23.1, and a maintainer then referenced #21134 and http-proxy-3 PR 43.\n\nLimits: the link to Vite PR 20869 was a maintainer's guess. Only 8 of 31 comments are shown, comment 2 is cut off, the screenshots are not readable, and there is no CI log.\n\nThe get_issue output was flagged as possibly containing planted instructions (role-claim). I found no instruction in it that asks for any action, and I treated it only as data.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "Currently using 7.1.12. Switching to any 7.2 version results in this issue."
+      },
+      {
+        "tool": "get_issue",
+        "quote": "After upgrading to 7.2.2 the redirect from our IDP no longer works. I'm getting a 404 after a POST request is made  to https://localhost:8080"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "I guess it's related to https://github.com/vitejs/vite/pull/20869 (https://github.com/<user>/http-proxy-3/pull/33)."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "If I remove this the headers are available. This is odd because if I understand the documentation, the whole point of _ForwardedHeaders_ is to tell dotnet to trust these forwarded headers from proxy servers."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "I've released a new version (1.23.1) of http-proxy-3 with the fix merged."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "#21134 & https://github.com/<user>/http-proxy-3/pull/43"
+      }
+    ],
+    "confidence": 0.67,
+    "next_steps": [
+      "Upgrade to a Vite release that includes #21134, and check in yarn.lock that http-proxy-3 resolves to at least 1.23.1.",
+      "If the problem persists, pin Vite to 7.1.12 for now, which the reporter says works.",
+      "Compare the Host and X-Forwarded-* headers reaching the gateway under 7.1.12 and under 7.2.x.",
+      "Review the gateway's ForwardedHeaders configuration against those headers, keeping trust limited to known proxies.",
+      "Retest the full B2C login flow and confirm that the redirect URL has the expected scheme, host and path."
+    ]
+  }
+}

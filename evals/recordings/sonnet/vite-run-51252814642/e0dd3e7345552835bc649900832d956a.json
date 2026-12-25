@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 7005,
+  "output_tokens": 354,
+  "cost_usd": 0.027656,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "Two CI failures: git diff --exit-code after build/format shows stale generated packages/vite/LICENSE.md; flaky playground HMR serve test \"deduplicate server rendered link stylesheet\" expect.poll timeout"
+  }
+}

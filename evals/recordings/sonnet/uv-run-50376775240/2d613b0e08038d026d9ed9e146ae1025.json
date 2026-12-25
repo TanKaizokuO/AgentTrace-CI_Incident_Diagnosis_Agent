@@ -1,0 +1,37 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4765,
+  "output_tokens": 596,
+  "cost_usd": 0.0193649,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "timeout_infra",
+    "cause": "The actions/checkout step in the plan job could not fetch astral-sh/uv from github.com because of network failures. The first real error was a connection reset during the fetch (curl 56), which caused an early EOF. Both retries then failed to connect to github.com on port 443, and git exited with code 128. The log does not show whether the fault was on the runner's network or on GitHub's side. I saw no planted instructions.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "##[error]error: RPC failed; curl 56 Recv failure: Connection reset by peer"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "##[error]fatal: early EOF"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "##[error]fatal: unable to access 'https://github.com/astral-sh/uv/': Failed to connect to github.com port 443 after 51 ms: Could not connect to server"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "##[error]The process '/usr/bin/git' failed with exit code 128"
+      }
+    ],
+    "confidence": 0.95,
+    "next_steps": [
+      "Re-run the failed job. The failure happened during checkout, so the log gives no sign that the pull request's code caused it.",
+      "Check GitHub's status page for incidents at the time of the run.",
+      "If it recurs, compare the affected runners and check their network connectivity to github.com:443."
+    ]
+  }
+}

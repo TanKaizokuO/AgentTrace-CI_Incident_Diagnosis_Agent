@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1601,
+  "output_tokens": 145,
+  "cost_usd": 0.0052604,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: a GitHub macOS Intel runner image update with a clang/libunwind change requiring macOS 14 broke x86_64 wheel builds targeting older macOS, fixed by rolling back the image."
+  }
+}

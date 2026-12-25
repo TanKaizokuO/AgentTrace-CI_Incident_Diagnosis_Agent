@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1717,
+  "output_tokens": 137,
+  "cost_usd": 0.005644400000000001,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the two nightly test failures to pandas raising Pandas4Warning for positional Index.duplicated arguments and the read_html 'flavor' keyword, with warnings treated as errors."
+  }
+}

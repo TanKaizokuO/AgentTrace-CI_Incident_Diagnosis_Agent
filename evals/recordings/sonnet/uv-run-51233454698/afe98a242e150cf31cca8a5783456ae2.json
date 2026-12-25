@@ -1,0 +1,43 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 3743,
+  "output_tokens": 1147,
+  "cost_usd": 0.020786900000000004,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "other",
+    "cause": "In the \"Publish test packages\" step, TestPyPI (https://test.pypi.org/legacy/) rejected `uv publish`'s upload of astral_test_token-0.20261223030520.303-py3-none-any.whl with HTTP 406 Not Acceptable and an empty response body. uv exited with status 2, and test_publish.py raised CalledProcessError, ending the job.\n\nWhy TestPyPI returned 406 is not established. A server-side change or fault at TestPyPI and a change in the request uv sends are both possible. The log excerpt has no rerun, earlier passing run or full response headers to separate them, so I have not classed this as a flaky test or a regression. I saw no planted instructions.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "DEBUG Response code for https://test.pypi.org/legacy/: 406 Not Acceptable"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "error: Failed to publish `dist/astral_test_token-0.20261223030520.303-py3-none-any.whl` to `https://test.pypi.org/legacy/`"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "cause: Server returned status code 406 Not Acceptable. Server says:"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "DEBUG Upload error response:"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "returned non-zero exit status 2."
+      }
+    ],
+    "confidence": 0.5,
+    "next_steps": [
+      "Rerun the job once on the same commit. A pass suggests a transient TestPyPI problem; a repeat 406 points to a persistent rejection.",
+      "Compare with the last passing run of this job: uv commits to the publish or HTTP client code, and changes to request headers such as Accept, Content-Type and User-Agent.",
+      "Get the untruncated response headers from the TRACE line to see whether the CDN or the application produced the 406.",
+      "Check TestPyPI's status page and recent Warehouse (PyPI server) changes to upload request handling around 2026-12-23 03:05 GMT.",
+      "Check whether other publish targets or matrix jobs in the same run also failed, to tell a TestPyPI-specific problem from a uv one."
+    ]
+  }
+}

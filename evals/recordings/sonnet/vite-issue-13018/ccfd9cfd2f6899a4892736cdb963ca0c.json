@@ -1,0 +1,47 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4854,
+  "output_tokens": 1493,
+  "cost_usd": 0.0286909,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "regression",
+    "cause": "With dependency optimization enabled in build mode, Vite's `vite:optimized-deps-build` load hooks wait for optimization, which only starts once the module crawl ends. When at least as many of these loads are pending as Rollup's `maxParallelFileOps` allows (default 20), they appear to hold every slot, so the crawl cannot finish. The result is a deadlock: the build exits early with unresolved promises, or hangs. The log shows exactly 20 unfinished loads. The slot-holding mechanism is inferred from the report and log, not checked against source code.\n\nComments point to vitejs/vite PR #12851 (released in 4.3.0-beta.6) as the change that introduced it. This is a commenter's observation that a maintainer could not reproduce, so it is likely but not proven. The issue is closed, but the output does not show which change fixed it, if any. No CI log exists for this incident. I saw no planted instructions.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "can result in a failed build if there are more than Rollup's `maxParallelFileOps` (default 20) awaiting optimization before the crawl has ended (which actually triggers the optimization)."
+      },
+      {
+        "tool": "get_issue",
+        "quote": "Error: Unexpected early exit. This happens when Promises returned by plugins cannot resolve. Unfinished hook action(s) on exit:"
+      },
+      {
+        "tool": "get_issue",
+        "quote": "(vite:optimized-deps-build) load \"/zygote/node_modules/.vite/deps_build-d123dee8/react.js\""
+      },
+      {
+        "tool": "get_issue",
+        "quote": "In my case, increasing up the `rollupOptions.maxParallelFileOps` solved the issue."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "(released in vite 4.3.0-beta.6) seems to make the `rollupOptions.maxParallelFileOps` workaround necessary. (Though the build hangs indefinitely for me without additional logs)"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "The current workaround is to set the `rollupOptions.maxParallelFileOps` to 100(arbitrary)."
+      }
+    ],
+    "confidence": 0.85,
+    "next_steps": [
+      "Work around it by setting `build.rollupOptions.maxParallelFileOps` above the number of optimized dependencies (users report 100 works).",
+      "If build-time dependency optimization is not needed, consider turning it off (`optimizeDeps.disabled`) and check that dev and prod behaviour still match.",
+      "Make a minimal reproduction: several CommonJS dependencies with `maxParallelFileOps` set lower than their count.",
+      "Compare builds before and after vite 4.3.0-beta.6 to confirm PR #12851 introduced the deadlock.",
+      "Check the Vite changelog for a fix linked to this closed issue, and upgrade if there is one."
+    ]
+  }
+}

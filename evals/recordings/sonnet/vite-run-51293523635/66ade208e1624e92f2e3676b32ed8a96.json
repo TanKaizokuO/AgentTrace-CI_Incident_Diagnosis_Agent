@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1745,
+  "output_tokens": 146,
+  "cost_usd": 0.005846400000000001,
+  "output": {
+    "match": false,
+    "reason": "The expected cause characterizes the inlined data: URL failure as intermittent (passed on rerun), while the proposed cause leans toward a deterministic change in asset inlining or an outdated test expectation and does not identify flakiness."
+  }
+}

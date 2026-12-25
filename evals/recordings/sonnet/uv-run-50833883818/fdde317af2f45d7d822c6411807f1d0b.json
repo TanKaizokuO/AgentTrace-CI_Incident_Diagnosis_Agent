@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 4568,
+  "output_tokens": 276,
+  "cost_usd": 0.017128,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "CI token exchange request failed (403) obtaining dependency audit token; cargo-vet step skipped (fork PR, OIDC permissions, token service policy)"
+  }
+}

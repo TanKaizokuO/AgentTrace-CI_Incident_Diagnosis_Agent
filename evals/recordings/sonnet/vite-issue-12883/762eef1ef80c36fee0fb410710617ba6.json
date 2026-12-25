@@ -1,0 +1,38 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4110,
+  "output_tokens": 1485,
+  "cost_usd": 0.025634900000000002,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "The evidence is too thin to name a cause. This is a report of flaky Playwright tests on a React-Vite app, but the error itself appears only in a screenshot I can't read, and there is no CI log or server output.\n\nA maintainer suggested that tests start before Vite's preview server is ready. Nothing shown confirms this. The reproduction steps start the dev server (`npm run dev`), not the preview server. A startup race alone may also not explain intermittent failures across 300 repeats against a server started by hand. The reporter's suspicion of uncaught Vite server errors is also unconfirmed. The issue is closed, but the one comment shown doesn't record a confirmed fix.\n\nMissing:\n- The Playwright error text, stack trace and trace file\n- Vite server output from the time of a failure\n- The full Playwright config and the failing test\n- Whether failures happen only in the first tests or throughout the run\n\nThe tool wrapper flagged the issue text for a possible role claim. I found no instruction in it directed at me.",
+    "failure_type": null,
+    "cause": "",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "When running Playwright tests in our React-Vite application the tests are flaky. The error that arises can be seen here:"
+      },
+      {
+        "tool": "get_issue",
+        "quote": "We think the problem is related to the Vite server throwing errors that are not caught."
+      },
+      {
+        "tool": "get_issue",
+        "quote": "npx playwright test --project firefox --repeat-each 300"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Vite's preview server is async, and can take some time to startup depending on the plugins used."
+      }
+    ],
+    "confidence": 0.8,
+    "next_steps": [
+      "Paste the Playwright error and stack trace as text, not as a screenshot.",
+      "Rerun with `--trace retain-on-failure` and capture the Vite server's terminal output and the browser console for a failed test.",
+      "Let Playwright's `webServer` option start Vite and wait on its `url`, or use `wait-on`, to test the maintainer's startup-timing theory.",
+      "Run the same repeats against both `vite` (dev) and `vite build` plus `vite preview`, and compare failure rates and when the failures occur."
+    ]
+  }
+}
