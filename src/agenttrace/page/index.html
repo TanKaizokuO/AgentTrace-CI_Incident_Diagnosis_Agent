@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentTrace</title>
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<main>
+  <h1>AgentTrace</h1>
+  <p id="mode">Loading saved incidents…</p>
+  <form id="form">
+    <label for="incident">Saved incident</label>
+    <div class="row">
+      <select id="incident" required></select>
+      <button id="go" disabled>Diagnose</button>
+    </div>
+  </form>
+  <p id="state" role="status"></p>
+  <article id="result" hidden>
+    <h2 id="verdict"></h2>
+    <p id="cause"></p>
+    <section><h3>Evidence</h3><ul id="evidence"></ul></section>
+    <section><h3>Next steps</h3><ol id="steps"></ol></section>
+    <section><h3>Run</h3><dl id="run"></dl></section>
+  </article>
+</main>
+<script src="/page.js"></script>
+</body>
+</html>

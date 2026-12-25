@@ -31,3 +31,11 @@ class Settings(BaseSettings):
     # Claude Code, for local runs on the owner's subscription.
     claude_model: str = "sonnet"
     claude_timeout_s: float = 180.0
+
+    # The HTTP API. With api_replay it answers from saved replies and needs no model.
+    api_bind: str = "127.0.0.1"
+    api_port: int = 8090
+    api_hosts: list[str] = ["localhost", "127.0.0.1"]
+    api_queue: int = Field(default=20, gt=0)
+    api_replay: bool = False
+    api_cache: bool = False

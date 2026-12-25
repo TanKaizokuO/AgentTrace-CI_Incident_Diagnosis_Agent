@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!evals
+!docs/runbook.md
+evals/results
+**/__pycache__
+**/.env*

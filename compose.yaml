@@ -66,6 +66,20 @@ services:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "agenttrace", "-d", "agenttrace"]
       <<: *check
 
+  # The demo page: saved incidents and recorded model replies. It needs none of the others.
+  api:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - 127.0.0.1:${AGENTTRACE_API_PORT:-8090}:8090
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8090/health', timeout=2)"]
+      <<: *check
+
   redis:
     image: redis:7.4.12-alpine
     restart: unless-stopped
