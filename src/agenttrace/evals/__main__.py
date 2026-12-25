@@ -1,4 +1,4 @@
-"""`python -m agenttrace.evals run|report|compare|sheet|calibrate`, run from the repo root.
+"""`python -m agenttrace.evals run|report|compare|sheet|calibrate|cache`, run from the repo root.
 
 Exit codes: 0 done or passed, 1 failed or incomplete, 2 error, 3 no baseline yet.
 """
@@ -12,6 +12,7 @@ from pathlib import Path
 
 from agenttrace.claude_code import ClaudeCodeProvider
 from agenttrace.dataset.schema import GoldenCase
+from agenttrace.evals import cache_eval
 from agenttrace.evals.calibrate import CALIBRATION, calibrate, read_sheet, write_sheet
 from agenttrace.evals.cases import load_cases, load_held_out, select
 from agenttrace.evals.gate import (
@@ -170,6 +171,21 @@ def calibration(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+async def _capture(settings: Settings) -> list[cache_eval.Call]:
+    make = providers("replay", settings)
+    calls: list[cache_eval.Call] = []
+    async with open_toolbox(Path.cwd(), settings) as tools:
+        for case in select(load_cases(), load_held_out()):
+            calls += await cache_eval.capture(case, make(case.id), tools, settings)
+    return calls
+
+
+def cache(settings: Settings) -> int:
+    calls = asyncio.run(_capture(settings))
+    print(cache_eval.to_markdown(calls, cache_eval.measure(calls)))
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(prog="python -m agenttrace.evals")
     commands = top.add_subparsers(dest="command", required=True)
@@ -209,6 +225,8 @@ def parser() -> argparse.ArgumentParser:
     five = commands.add_parser("calibrate", help="compare the judge with human verdicts")
     add_mode(five)
     five.add_argument("--csv", type=Path, default=CALIBRATION)
+
+    commands.add_parser("cache", help="measure the cache on recorded replies")
     return top
 
 
@@ -223,6 +241,8 @@ def main(argv: list[str] | None = None) -> int:
             return gate_command(args, Settings())
         if args.command == "sheet":
             return sheet(args)
+        if args.command == "cache":
+            return cache(Settings())
         return calibration(args, Settings())
     except (ValueError, ProviderError) as error:
         print(f"error: {error}", file=sys.stderr)
