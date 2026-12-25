@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1595,
+  "output_tokens": 117,
+  "cost_usd": 0.0049564000000000006,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: mypy rejects an int() call on an `object`-typed value at pandas/core/reshape/tile.py:435."
+  }
+}

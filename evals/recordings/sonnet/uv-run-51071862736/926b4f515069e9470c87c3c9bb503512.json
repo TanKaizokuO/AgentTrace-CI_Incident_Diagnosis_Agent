@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 3509,
+  "output_tokens": 211,
+  "cost_usd": 0.012242,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "Sigstore Rekor 502 Bad Gateway during attestation signing in PyPI publish job: external service outage, retry guidance"
+  }
+}

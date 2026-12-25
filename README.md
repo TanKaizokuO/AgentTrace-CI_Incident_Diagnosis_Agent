@@ -2,7 +2,7 @@
 
 An incident-triage agent that reads GitHub issues, CI logs and a runbook, then proposes a diagnosis. Changes to it are to be scored against a labelled golden dataset in CI before they can merge. The plan is in [`PLAN.md`](PLAN.md).
 
-> **Status:** milestone M0 (skeleton) done, M1 (golden dataset) has 73 cases, **labelled by an AI model and not checked by a human**. M2 (the agent) is written; its end-to-end runs have not been done yet. M3 (the eval harness and CI gate) is written but has not been run: there are no recordings, no baseline and no measured numbers, and the judge is not calibrated.
+> **Status:** milestone M0 (skeleton) done, M1 (golden dataset) has 73 cases, **labelled by an AI model and not checked by a human**. M2 (the agent) and M3 (the eval harness and CI gate) work. First measured run: 48 of 63 cases (76%), and 5 of 10 held-out cases. The labels and the judge are unchecked, so [read what these numbers do not show](docs/evals.md#results-of-2026-12-25).
 
 ## What works
 
@@ -14,11 +14,11 @@ An incident-triage agent that reads GitHub issues, CI logs and a runbook, then p
 - A golden dataset, [`evals/golden.jsonl`](evals/golden.jsonl): 73 cases. **The labels were written by Claude (an AI model) and no human has checked them.** Evaluating a Claude-based agent against them is partly circular, so scores against them are not independent evidence.
 
 - A LangGraph agent that plans, calls read-only tools on two MCP servers (GitHub, runbook) and returns a structured diagnosis. Quotes that are not in the tool output are dropped. See [`docs/agent.md`](docs/agent.md).
-- An eval harness, written but not yet run: deterministic checks, a model judge, a held-out set of 10 cases and a CI gate that replays recordings. See [`docs/evals.md`](docs/evals.md).
+- An eval harness: deterministic checks, a model judge, a held-out set of 10 cases and a CI gate that replays recordings. See [`docs/evals.md`](docs/evals.md).
 
 ## What does not work yet
 
-Human-checked labels and judge calibration, tracing, the semantic cache and the HTTP API. The eval gate checks nothing until recordings and a baseline are committed. No metric has been measured.
+Human-checked labels and judge calibration, tracing, the semantic cache and the HTTP API.
 
 ## Run it
 

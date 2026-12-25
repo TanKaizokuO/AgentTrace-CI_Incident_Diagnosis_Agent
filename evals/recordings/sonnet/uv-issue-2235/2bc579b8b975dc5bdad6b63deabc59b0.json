@@ -1,0 +1,46 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 3362,
+  "output_tokens": 1273,
+  "cost_usd": 0.0205229,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "build",
+    "cause": "uv fails while unpacking the project's own source distribution (bluecellulab-0.0.1.dev1.tar.gz) during the tox install. The entry tests/examples/circuit_sonata_quick_scx_multi_circuit/components/CircuitB/mo collides with a directory at the destination, giving \"Is a directory (os error 21)\".\n\nThe likely mechanism is that the sdist records this path as something other than a directory, possibly a symlink whose static files were excluded from the package, and that uv mishandles it. This is inferred from a maintainer's reading of the trace and has not been confirmed by inspecting the archive. A later mention of an upcoming release suggests a fix on the uv side, but the comments shown do not name the version or the change.\n\nNo CI log was available, and only 8 of the 38 comments were shown. The issue is closed. I saw no planted instructions.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "Caused by: Failed to extract archive: /home/runner/.cache/uv/.tmppavima/extracted"
+      },
+      {
+        "tool": "get_issue",
+        "quote": "Caused by: Is a directory (os error 21)"
+      },
+      {
+        "tool": "get_issue",
+        "quote": "When I restart the CI in the 2nd attempt, it works perfectly fine."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "is not marked as a directory in the archive, i.e., the headers don't indicate that it's a directory."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Those directories contain static files required to run some tests and those are excluded from the package."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "With the newer versions of uv and tox-uv, restarting the workflow does not change the outcome."
+      }
+    ],
+    "confidence": 0.65,
+    "next_steps": [
+      "Build the sdist and list it with `tar -tvzf`, then check the entry type of components/CircuitB/mo. Check in the repository whether that path is a symlink.",
+      "If it is a symlink or a partly excluded tree, adjust the packaging config (for example MANIFEST.in) so the sdist either includes a complete, valid target or leaves out the link too. Keep the test files in the repository.",
+      "Check the uv changelog for a fix to this extraction error, then upgrade to that release or later in CI and locally.",
+      "If it still fails, get the full CI log with the exact uv and tox-uv versions and review the remaining comments on the issue."
+    ]
+  }
+}

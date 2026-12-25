@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1622,
+  "output_tokens": 126,
+  "cost_usd": 0.0051544,
+  "output": {
+    "match": true,
+    "reason": "Both name disk exhaustion during layer export, triggered by the added second platform making both platforms build on the same runner; the proposal's hedging doesn't change the fault named."
+  }
+}

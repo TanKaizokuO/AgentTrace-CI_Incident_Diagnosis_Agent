@@ -1,0 +1,42 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 5915,
+  "output_tokens": 904,
+  "cost_usd": 0.0270449,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "other",
+    "cause": "This is a bug in Vite's HMR propagation (reported on Vite 4.1.1). In hmr.ts, `propagateUpdate` adds objects to a `boundaries` Set. A Set compares objects by reference, not by their properties, so identical boundary entries are not deduplicated. When a branch switch changes many files at once, HMR propagation runs repeatedly and the Set grows until it exceeds its maximum size, throwing `RangeError: Set maximum size exceeded`. A maintainer comment confirms the Set was meant to dedupe. The issue is closed: a member reports that two users confirmed PR #12658 fixed it. The PR's contents were not available, so I can't say how it fixes the problem. No CI log exists for this incident, so the diagnosis rests on the issue and its comments (8 of 28 shown). I saw no planted instructions. I classed it as \"other\" because it is a runtime bug, and nothing shows which code change introduced it as a regression.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "RangeError: Set maximum size exceeded\nat Set.add (<anonymous>)\nat propagateUpdate"
+      },
+      {
+        "tool": "get_issue",
+        "quote": "It seems like HMR is not able to keep up with so many files changing so quickly."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Set are not smart enough to deduplicate objects based on their property, for this to work as intended, the entries we want deduplicated would have to reference the same variable"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "By digging down the history, it seems this `Set` is intended to be used to dedupe the `boundaries` variable."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Closing this issue as I guess it's fixed. There's two reports that confirmed #12658 fixed their issues"
+      }
+    ],
+    "confidence": 0.82,
+    "next_steps": [
+      "Upgrade Vite from 4.1.1 to a release that includes PR #12658; check the changelog to find which release that is.",
+      "Until you upgrade, stop the dev server before running `git checkout` between very different branches, then restart it.",
+      "After upgrading, repeat the branch switch to confirm the crash is gone.",
+      "If it still crashes, open a new issue with a minimal reproduction, the Vite version and the full stack trace."
+    ]
+  }
+}

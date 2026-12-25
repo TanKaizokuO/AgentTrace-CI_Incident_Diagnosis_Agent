@@ -49,10 +49,16 @@ def _flat(text: str) -> str:
     return " ".join(text.split())
 
 
-def supported(evidence: Evidence, observations: Sequence[Observation]) -> bool:
-    """Whether the quote really is in what that tool returned, ignoring white space."""
+def supported(evidence: Evidence, observations: Sequence[Observation], refuse: bool) -> bool:
+    """Whether the quote really is in what that tool returned, ignoring white space.
+
+    That a lookup failed can support a refusal ("there is no CI log"), never a diagnosis.
+    """
     quote = _flat(evidence.quote)
-    return any(o.ok and o.tool == evidence.tool and quote in _flat(o.text) for o in observations)
+    return any(
+        (o.ok or refuse) and o.tool == evidence.tool and quote in _flat(o.text)
+        for o in observations
+    )
 
 
 class TriageAgent:
@@ -119,7 +125,7 @@ class TriageAgent:
             if diagnosis is None:
                 return {}
             seen = state["observations"]
-            kept = [e for e in diagnosis.evidence if supported(e, seen)]
+            kept = [e for e in diagnosis.evidence if supported(e, seen, diagnosis.refuse)]
             dropped = [e for e in diagnosis.evidence if e not in kept]
             if diagnosis.refuse or kept:
                 return {

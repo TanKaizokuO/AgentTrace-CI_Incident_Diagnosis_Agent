@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1716,
+  "output_tokens": 141,
+  "cost_usd": 0.0056804,
+  "output": {
+    "match": true,
+    "reason": "Both say the sdist records a directory path as a non-directory entry, so uv unpacks it as such and hits \"Is a directory\"; the proposal's symlink suggestion and hedging are extra detail on the same fault."
+  }
+}

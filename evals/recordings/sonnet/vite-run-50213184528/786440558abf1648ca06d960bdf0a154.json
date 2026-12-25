@@ -1,0 +1,42 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 8588,
+  "output_tokens": 1235,
+  "cost_usd": 0.0410469,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "dependency",
+    "cause": "Vite's code uses a `renderBundle` plugin hook and a `RenderedBundle` type that the `rolldown` version installed in CI does not provide. The first error shown is TS2305 at packages/vite/src/node/build.ts(16,3). The later type errors in constants.ts, css.ts and importAnalysisBuild.ts appear to follow from the unknown hook, which leaves handlers untyped.\n\nThe Windows unit test failures (25 of 114 in build.spec.ts) are most likely the same problem at runtime. If rolldown never calls `renderBundle`, the processing done there is skipped. That would explain the raw `import(` calls left in the output and the missing CSS preload references. This runtime link is an inference from the log.\n\nThe likely fix is that the change needs a rolldown release with `renderBundle` support, and `package.json` or the lockfile has not been updated to it, or that release is not yet published. The log does not show the installed rolldown version. No planted instructions were seen in the log.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "src/node/build.ts(16,3): error TS2305: Module '\"rolldown\"' has no exported member 'RenderedBundle'."
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "src/node/constants.ts(13,3): error TS2322: Type '\"renderBundle\"' is not assignable to type 'RollupPluginHooks'."
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "error TS2353: Object literal may only specify known properties, and 'renderBundle' does not exist in type 'Plugin<any>'."
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "× renderBundle receives the environment and metadata for rendered chunks"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "packages/vite/src/node/__tests__/build.spec.ts (114 tests | 25 failed)"
+      }
+    ],
+    "confidence": 0.88,
+    "next_steps": [
+      "Check the rolldown version in packages/vite/package.json and the lockfile, and what CI actually installed.",
+      "Find the rolldown release that exports `RenderedBundle` and supports the `renderBundle` hook. If one exists, update the dependency and lockfile to it.",
+      "If no such release is published yet, hold this change until it is, or keep using the hook the current rolldown supports.",
+      "After the change, rerun the typecheck and build.spec.ts. Investigate any test that still fails as a separate problem."
+    ]
+  }
+}

@@ -58,6 +58,7 @@ class CaseResult(BaseModel):
     cost_usd: float | None
     replay_error: str = ""
     judge_error: str = ""
+    model_error: str = ""
 
     @property
     def retry(self) -> bool:
@@ -245,6 +246,7 @@ async def run_case(
         cost_usd=cost,
         replay_error=replay_error,
         judge_error=judge_error,
+        model_error=result.detail if result.stop_reason == "model_error" else "",
     )
 
 

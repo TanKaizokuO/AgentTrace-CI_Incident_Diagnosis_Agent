@@ -5,7 +5,7 @@ from collections.abc import Iterable, Mapping, Sequence
 
 from pydantic import BaseModel, ValidationError
 
-from agenttrace.llm import Completion, Message, ProviderError, Usage
+from agenttrace.llm import Completion, Message, ProviderError, Usage, malformed
 
 
 class FakeProvider:
@@ -24,7 +24,7 @@ class FakeProvider:
         try:
             output = schema.model_validate(self._replies.popleft())
         except ValidationError as error:
-            raise ProviderError(f"reply does not match {schema.__name__}") from error
+            raise malformed(error, schema) from error
         # Word counts: deterministic stand-ins for tokens, so budget tests are repeatable.
         usage = Usage(
             input_tokens=sum(len(m.content.split()) for m in messages),

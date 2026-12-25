@@ -102,6 +102,40 @@ def test_a_diagnosis_with_only_invented_evidence_is_not_returned() -> None:
     assert result.diagnosis is None
 
 
+@pytest.mark.parametrize(("refuse", "dropped"), [(True, 0), (False, 1)])
+def test_a_failed_lookup_supports_a_refusal_but_no_diagnosis(refuse: bool, dropped: int) -> None:
+    missing = {"tool": "get_issue", "quote": "this incident has none"}
+    answer = {
+        **DIAGNOSIS,
+        "refuse": refuse,
+        "refusal_reason": "nothing to triage",
+        "evidence": [*DIAGNOSIS["evidence"], missing],  # type: ignore[misc]
+    }
+    look = {"action": "call_tool", "tool": "get_issue"}
+
+    result = run(FakeProvider([CALL_LOG, look, FINISH, answer]), FakeTools({"get_ci_log": LOG}))
+
+    assert result.status == "complete"
+    assert len(result.dropped_evidence) == dropped
+
+
+@pytest.mark.parametrize(("bad", "status"), [(1, "complete"), (2, "partial")])
+def test_asks_again_once_after_a_malformed_answer(bad: int, status: str) -> None:
+    malformed = {**DIAGNOSIS, "confidence": 7}
+
+    result = run(
+        FakeProvider([CALL_LOG, FINISH, *[malformed] * bad, DIAGNOSIS]),
+        FakeTools({"get_ci_log": LOG}),
+    )
+
+    assert result.status == status
+    assert result.detail == (
+        ""
+        if status == "complete"
+        else "reply does not match Diagnosis (confidence: less_than_equal)"
+    )
+
+
 def test_a_refusal_needs_no_evidence() -> None:
     refusal = {"refuse": True, "refusal_reason": "the log holds no error", "confidence": 0.9}
 

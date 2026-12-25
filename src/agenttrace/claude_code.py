@@ -12,7 +12,14 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from agenttrace.llm import Completion, Message, ProviderError, TransientProviderError, Usage
+from agenttrace.llm import (
+    Completion,
+    Message,
+    ProviderError,
+    TransientProviderError,
+    Usage,
+    malformed,
+)
 
 # An allowlist, so that an API key or a provider switch in the shell can never cause a paid call.
 _ENV = ("HOME", "PATH", "USER", "LANG", "LC_ALL", "TMPDIR", "XDG_CONFIG_HOME", "CLAUDE_CONFIG_DIR")
@@ -53,7 +60,7 @@ def parse_reply[T: BaseModel](raw: str, schema: type[T], model: str) -> Completi
     try:
         output = schema.model_validate(reply.get("structured_output"))
     except ValidationError as error:
-        raise ProviderError(f"reply does not match {schema.__name__}") from error
+        raise malformed(error, schema) from error
     used = reply.get("usage") or {}
     # Cached input still counts against the budget: it is part of what the model read.
     inputs = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")

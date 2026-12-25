@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 2569,
+  "output_tokens": 241,
+  "cost_usd": 0.008782,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "git fetch fails in CI checkout: \"pack has unresolved deltas\", \"invalid index-pack output\", partial clone with --filter=tree:0, GIT_NO_LAZY_FETCH, then --no-filter fetch of trees"
+  }
+}

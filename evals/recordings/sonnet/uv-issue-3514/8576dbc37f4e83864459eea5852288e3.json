@@ -1,0 +1,44 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 3514,
+  "output_tokens": 1274,
+  "cost_usd": 0.0211409,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "timeout_infra",
+    "cause": "uv 0.1.41 aborts when a connection is reset while it is reading a response body. In the posted log, the first failure is fetching the plotly==4.12.0 wheel: archive extraction fails on \"Connection reset by peer (os error 104)\". The likely gap, as maintainers suggested in the thread, is that requests are retried by default but TCP-level errors such as io::ErrorKind::ConnectionReset are not classed as retryable. This has not been confirmed in code. The network trigger may differ by environment: the original report suspects a rate-limited Artifactory mirror, and a later commenter (using pypi.org) describes a Palo Alto firewall that sometimes kills connections.\n\nLimits: there is no CI log, and only 8 of 50 comments were shown. The issue is closed, but the visible text does not say how it was resolved. A regression mentioned later (issue 8144) may be a separate problem. No planted instructions were seen.",
+    "evidence": [
+      {
+        "tool": "get_issue_comments",
+        "quote": "Caused by: Failed to fetch wheel: plotly==4.12.0"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Caused by: error reading a body from connection\n  Caused by: Connection reset by peer (os error 104)"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "We don't retry on TCP layer e.g. connection reset errors afaik. I think we'll need to add custom middleware to retry these."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "`io::ErrorKind::ConnectionReset` would need to be checked separately."
+      },
+      {
+        "tool": "get_issue",
+        "quote": "we use a local artifactory based pypi mirror which appears rate limited."
+      }
+    ],
+    "confidence": 0.65,
+    "next_steps": [
+      "Read the remaining comments and any linked pull request to find how and in which uv version the issue was closed, then upgrade to a version with that fix.",
+      "Reproduce on the current uv with `--verbose`, and check whether a reset during body download or extraction is retried.",
+      "If it is not retried, propose treating connection resets, including those during body streaming, as transient, with a bounded and configurable retry count and backoff.",
+      "As a workaround, lower download concurrency if your uv version supports it, and avoid `--no-cache` to reduce load on the mirror.",
+      "Ask the network or Artifactory owners to check rate limits and firewall logs for reset or empty-body responses.",
+      "Triage issue 8144 separately before treating it as the same regression."
+    ]
+  }
+}

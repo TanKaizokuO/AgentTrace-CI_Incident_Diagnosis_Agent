@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1733,
+  "output_tokens": 122,
+  "cost_usd": 0.0055584,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the two encoded-base test failures on Windows to assertions running before the dynamically imported script text and the font had loaded, a likely timing flake."
+  }
+}

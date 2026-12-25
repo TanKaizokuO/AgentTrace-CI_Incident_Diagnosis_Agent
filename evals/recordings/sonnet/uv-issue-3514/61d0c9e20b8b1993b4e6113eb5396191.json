@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1750,
+  "output_tokens": 115,
+  "cost_usd": 0.0055563999999999995,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: connection resets while uv reads the response body are not retried, with a rate-limited index or firewall as the trigger."
+  }
+}

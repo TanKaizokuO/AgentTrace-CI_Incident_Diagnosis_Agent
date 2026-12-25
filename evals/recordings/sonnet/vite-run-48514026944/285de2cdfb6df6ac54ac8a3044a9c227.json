@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1677,
+  "output_tokens": 145,
+  "cost_usd": 0.0055644,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: rolldown (1.4.0) requires a `markNotCacheable` member on PluginContext that Vite's plugin context classes in pluginContainer.ts don't implement, causing the type check to fail."
+  }
+}

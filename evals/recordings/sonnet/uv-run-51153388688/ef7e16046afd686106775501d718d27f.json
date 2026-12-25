@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1694,
+  "output_tokens": 418,
+  "cost_usd": 0.0083624,
+  "output": {
+    "match": false,
+    "reason": "The proposed cause reports the same 406 rejection but leaves its origin unestablished, including a possible change in what uv sends, whereas the expected cause attributes it to the remote index or CDN and not to uv."
+  }
+}

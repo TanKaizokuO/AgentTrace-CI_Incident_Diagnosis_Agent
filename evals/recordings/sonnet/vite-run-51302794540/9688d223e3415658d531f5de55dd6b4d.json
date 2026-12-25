@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 3522,
+  "output_tokens": 252,
+  "cost_usd": 0.012704,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "flaky HMR test timeout waiting for console logs, Windows CI, playground serve (hmr-ssr)"
+  }
+}

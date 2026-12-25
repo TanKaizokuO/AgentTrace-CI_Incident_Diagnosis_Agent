@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1664,
+  "output_tokens": 117,
+  "cost_usd": 0.0052324,
+  "output": {
+    "match": true,
+    "reason": "Both identify the parser losing the minutes part of the UTC offset, so \"+05:30\" yields 18000 s instead of 19800 s."
+  }
+}

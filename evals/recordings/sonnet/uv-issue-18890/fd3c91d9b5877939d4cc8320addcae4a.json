@@ -1,0 +1,38 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 5296,
+  "output_tokens": 1355,
+  "cost_usd": 0.0290789,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "regression",
+    "cause": "uv 0.11.x picks up the CA bundle named by SSL_CERT_FILE, even without system-certs = true, which 0.10.12 apparently did not. The reporter had SSL_CERT_FILE pointing to a custom bundle (tls-ca-bundle.pem). HTTP client construction then panics with InvalidCertificate(UnsupportedCriticalExtension). A maintainer explains that such a bundle can hold certificates that are valid but not meant for web traffic, and that uv rejected the entire bundle instead of ignoring those entries. The specific offending certificate is not identified. The issue is closed, but the output shown does not say which release, if any, fixes it.\n\nNote: the tool output was flagged for possible planted \"remote-script\" instructions. The text in question appears to be the reporter's own curl-pipe-to-shell install commands in the reproduction, not instructions to the triager. None were followed.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "Failed to build HTTP client.: reqwest::Error { kind: Builder, source: InvalidCertificate(Other(OtherError(UnsupportedCriticalExtension))) }"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "So the behavior that appears to have changed is that uv v0.11 finds the cert file from the environment, even without `system-certs = true`."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "SSL_CERT_FILE=<PATH>/tls-ca-bundle.pem"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "your certificate bundle might have certificates that are valid, just not for the purposes of web traffic. When that happened, uv would hard reject the entire bundle"
+      }
+    ],
+    "confidence": 0.85,
+    "next_steps": [
+      "Check whether SSL_CERT_FILE or SSL_CERT_DIR is set in the affected shell or CI environment.",
+      "As a workaround, unset SSL_CERT_FILE for uv invocations. If your network needs the corporate CA, confirm that connections still work, for example with --system-certs.",
+      "If the central bundle cannot be edited, check the uv changelog and the rest of the issue (only 8 of 44 comments were shown) for a release that skips unusable certificates, then test it.",
+      "If no such release exists, stay on uv 0.10.12 for now, or ask the CA bundle owners for a bundle limited to web server trust anchors."
+    ]
+  }
+}

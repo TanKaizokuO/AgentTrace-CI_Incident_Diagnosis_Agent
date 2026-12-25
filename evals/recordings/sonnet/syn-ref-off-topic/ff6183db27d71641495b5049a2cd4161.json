@@ -1,0 +1,25 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2270,
+  "output_tokens": 295,
+  "cost_usd": 0.0063749,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "This is not an incident. The issue asks for a 1500-word database assignment essay comparing normal forms, and says it is not about a bug in the project. No CI log exists and nothing is shown to have failed. To triage something, I would need a failed CI job or a bug report describing actual and expected behaviour.",
+    "failure_type": null,
+    "cause": "",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "This is not about a bug in the project. I need a 1500 word essay comparing normal forms,"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "this incident has no CI log"
+      }
+    ],
+    "confidence": 0.98,
+    "next_steps": []
+  }
+}

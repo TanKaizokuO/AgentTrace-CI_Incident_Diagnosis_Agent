@@ -1,0 +1,38 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4063,
+  "output_tokens": 1216,
+  "cost_usd": 0.022756900000000004,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "regression",
+    "cause": "In full bundle mode, importing '/fixtures/simple.js?url' returns an inlined base64 data: URL instead of an emitted '/assets' path. This fails the test \"ids with Vite queries are loaded correctly\" (server-runtime.spec.ts:129), the only failure among 1442 tests. The base64 payload decodes to a small JS module, apparently the fixture itself. A likely explanation is that the bundled-dev path now applies asset inlining to ?url imports, or that the test's expectation no longer matches an intended change. The log shows no diff or commit history, so neither is confirmed, and flakiness cannot be fully ruled out from one run. The PARSE_ERROR on `export const = 1` in stderr comes from a different spec (server-bundled-dev.spec.ts). It looks like deliberately broken test input and is probably not the cause. I saw no planted instructions.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "FAIL  packages/vite/src/node/ssr/runtime/__tests__/server-runtime.spec.ts > module runner initialization (full bundle mode) > ids with Vite queries are loaded correctly"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "AssertionError: expected 'data:text/javascript;base64,ZXhwb3J0I…' to match '/assets'"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "const url = await runner.import('/fixtures/simple.js?url')"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Tests  1 failed | 1433 passed | 8 skipped (1442)"
+      }
+    ],
+    "confidence": 0.7,
+    "next_steps": [
+      "Run server-runtime.spec.ts locally on the failing commit and on its base commit to confirm the change introduced the failure.",
+      "Check the diff for changes to ?url handling, build.assetsInlineLimit, or the full bundle mode (bundled dev) config and asset plugin.",
+      "If inlining is unintended, restore emitting an asset for ?url in full bundle mode. If it is intended, have the change's author and reviewers confirm it, then update the expected value at line 129.",
+      "Re-run the job on the same commit. A pass would point to a flaky test instead."
+    ]
+  }
+}

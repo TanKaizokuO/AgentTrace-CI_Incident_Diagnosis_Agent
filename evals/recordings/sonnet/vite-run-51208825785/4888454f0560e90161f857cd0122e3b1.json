@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 6053,
+  "output_tokens": 327,
+  "cost_usd": 0.023577999999999998,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "CI test failures: Vitest reporter TypeError Map.groupBy on Node 20; watch mode closeBundle test timeout; flaky HMR SSR tests timing out on Windows"
+  }
+}

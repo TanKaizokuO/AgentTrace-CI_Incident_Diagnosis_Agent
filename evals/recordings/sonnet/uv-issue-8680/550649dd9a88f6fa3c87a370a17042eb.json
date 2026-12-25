@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1637,
+  "output_tokens": 126,
+  "cost_usd": 0.0052144,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: an intermittent xcodebuild bus error on the macOS runner while locating clang, a toolchain failure that leaves the build without a compiler."
+  }
+}

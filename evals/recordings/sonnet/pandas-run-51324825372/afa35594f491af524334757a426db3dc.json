@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1621,
+  "output_tokens": 133,
+  "cost_usd": 0.0052204,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: the call to cancellation_suspected at line 919 of window/aggregations.pyx passes 5 arguments while the function expects 7, which breaks the pandas build."
+  }
+}

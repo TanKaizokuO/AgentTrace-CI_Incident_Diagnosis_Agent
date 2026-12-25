@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 3118,
+  "output_tokens": 261,
+  "cost_usd": 0.011177999999999999,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "uv cache lock timeout on shared NFS cache directory with concurrent CI jobs"
+  }
+}

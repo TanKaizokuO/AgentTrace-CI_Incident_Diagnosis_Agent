@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 2441,
+  "output_tokens": 223,
+  "cost_usd": 0.00809,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "flaky or failing HMR playground test: expect.poll timeout, full reload fallback in full bundle mode, Test serve step"
+  }
+}

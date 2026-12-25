@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1602,
+  "output_tokens": 118,
+  "cost_usd": 0.0049944,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the failure of the Get uv token step to the token exchange service returning HTTP 502, after the earlier sync work had succeeded."
+  }
+}

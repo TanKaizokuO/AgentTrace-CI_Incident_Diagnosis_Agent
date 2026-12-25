@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1776,
+  "output_tokens": 278,
+  "cost_usd": 0.007290400000000001,
+  "output": {
+    "match": true,
+    "reason": "The proposal's first and primary failure is the same fault (the build regenerated LICENSE.md with an uncommitted bundled dependency licence, failing the formatting check's diff), and the separately reported HMR test failure is extra detail that doesn't contradict it."
+  }
+}

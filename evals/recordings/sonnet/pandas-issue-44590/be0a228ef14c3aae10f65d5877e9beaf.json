@@ -1,0 +1,40 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2989,
+  "output_tokens": 978,
+  "cost_usd": 0.0160809,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "The evidence is too thin to name a cause. No CI log is available for this incident, so the first real error and any output before the segfault can't be checked. The attached logs_205535.zip was not available through these tools, and neither was the comment in #44630 that Comment 3 refers to. A member could not reproduce the crash locally. The issue is closed because it had not been seen in a while, and no fix is recorded.",
+    "failure_type": null,
+    "cause": "Not determined. The issue reports a repeated, apparently random segmentation fault at ci/code_checks.sh line 100 in \"CI / Checks (pull_request)\", which the title ties to the docstring check. Nothing available shows which process or native extension crashed, or why.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "ci/code_checks.sh: line 100:  8142 Segmentation fault      (core dumped)"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Tried reproducing locally without sucess"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Thanks. It seems very random, See #44630 for my comment."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Haven't seen this in a while, so Close"
+      }
+    ],
+    "confidence": 0.2,
+    "next_steps": [
+      "If it recurs, save the full job log, including the output just before the segfault and the command at ci/code_checks.sh line 100 for that commit.",
+      "Run the failing check with `python -X faulthandler` or PYTHONFAULTHANDLER=1 to capture the Python traceback at the crash.",
+      "Keep the core dump and inspect its native backtrace to find the crashing library.",
+      "Compare installed package versions and runner images between passing and failing runs.",
+      "Rerun the same commit several times to confirm whether the failure is intermittent.",
+      "Check the comment in #44630 and the attached logs_205535.zip for more detail."
+    ]
+  }
+}

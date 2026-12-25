@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1775,
+  "output_tokens": 137,
+  "cost_usd": 0.0058764,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: HMR's propagateUpdate adds new objects to the boundaries Set, which compares by reference and so never deduplicates, letting it overflow when a branch switch changes many files."
+  }
+}

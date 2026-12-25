@@ -1,0 +1,46 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 5750,
+  "output_tokens": 1583,
+  "cost_usd": 0.0331749,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "regression",
+    "cause": "The inline snapshot in playground/js-sourcemap/__tests__/js-sourcemap.spec.ts (line 364, \"sourcemap is correct when preload information is injected\") no longer matches the build output. It is the only failed test in both job logs shown: windows-latest with Node 26 and ubuntu-latest with Node 22.\n\nDecoding the start of the two visualization strings shows that the generated chunk grew from 2073 to 2275 bytes. The injected preload helper changed too. The expected code goes straight to `r=function(e){return e.pathname.endsWith(`.css`)}`. The received code first declares `r={},i`, and the `.css` check becomes `a`.\n\nThe likely cause is a change to the preload helper, or to how the bundler emits it, that was made without updating this snapshot. The log does not show the commit diff or any dependency change, so I can't tell which it was, or whether the new output is intended. Identical results on two platforms make flakiness unlikely. The `tokenx` Node engine notice in the ubuntu job is a warning and is not what failed the step.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "FAIL   build  playground/js-sourcemap/__tests__/js-sourcemap.spec.ts > build tests > sourcemap is correct when preload information is injected"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Error: Snapshot `build tests > sourcemap is correct when preload information is injected 1` mismatched"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "LHQ9e30sbj17fSxyPWZ1bmN0aW9uKGUpe3JldHVybiBlLnBhdGhuYW1lLmVuZHNXaXRoKGAuY3NzYCl9LGk9ZnVuY3"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "LHQ9e30sbj17fSxyPXt9LGksYT1mdW5jdGlvbihlKXtyZXR1cm4gZS5wYXRobmFtZS5lbmRzV2l0aChgLmNzc2ApfS"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Tests  1 failed | 1002 passed | 426 skipped (1429)"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Tests  1 failed | 1004 passed | 424 skipped (1429)"
+      }
+    ],
+    "confidence": 0.75,
+    "next_steps": [
+      "Check the commit or PR diff for changes to the preload helper (likely the build import-analysis plugin) and for bundler or minifier version bumps in the lockfile.",
+      "Reproduce locally by building and running the js-sourcemap playground test on the failing commit and on its parent.",
+      "If the new helper code is intended, update the inline snapshot and review the decoded sourcemap to confirm the mappings still point to the right source positions.",
+      "If the change is not intended, fix or revert the change that altered the preload helper and rerun the build tests."
+    ]
+  }
+}

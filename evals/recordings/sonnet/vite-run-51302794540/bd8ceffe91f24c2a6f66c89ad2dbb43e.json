@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1762,
+  "output_tokens": 131,
+  "cost_usd": 0.0057644,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the failure to a probable HMR timing flake in the same hmr-ssr.spec.ts ./unresolved test timing out on \"foo was: 2\" on Windows."
+  }
+}

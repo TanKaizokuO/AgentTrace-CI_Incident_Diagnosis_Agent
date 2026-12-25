@@ -1,0 +1,29 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2174,
+  "output_tokens": 313,
+  "cost_usd": 0.0061709,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "The log shows no failure: the \"lint\" job reports \"failed step: none\", lint/format/type checks succeeded and 231 tests passed. There is no incident to diagnose. If something did fail, please provide the log of the failing job or step, or the issue describing the symptom.",
+    "failure_type": null,
+    "cause": "",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "=== job: lint | failed step: none ==="
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Success: no issues found in 58 source files"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "============================= 231 passed in 12.07s ============================="
+      }
+    ],
+    "confidence": 0.9,
+    "next_steps": []
+  }
+}

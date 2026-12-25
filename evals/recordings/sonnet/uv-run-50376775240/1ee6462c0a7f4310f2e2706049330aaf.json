@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1561,
+  "output_tokens": 182,
+  "cost_usd": 0.0054704,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault, a network failure (connection reset, then failed retries to github.com) that stopped actions/checkout from fetching the repository; leaving open which side of the network failed does not change it."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4272,
+  "output_tokens": 1196,
+  "cost_usd": 0.013717,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "flaky_test",
+    "cause": "In the \"Test serve (bundled dev)\" step on node-26 / windows-latest, two tests in playground/assets/__tests__/encoded-base/assets-encoded-base.spec.ts failed: \"import-expression from simple script\" got an empty string instead of '[success][success]', and \"css url() references > fonts\" got false from document.fonts.check. My hypothesis is that the assertions ran before the bundled dev server had delivered or applied the script and font (a timing flake on Windows). This is not confirmed: the log shows no rerun of the same commit and no other matrix legs, so a real regression in bundled dev asset handling under an encoded base is still possible. The earlier PARSE_ERROR on `export const = 1` is most likely deliberate input to server-bundled-dev.spec.ts, which passed all 22 tests, so it is not the failure. Parts of the log are omitted.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "=== job: Build&Test: node-26, windows-latest | failed step: Test serve (bundled dev) ==="
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "AssertionError: expected '' to match '[success][success]'"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Tests  2 failed | 946 passed | 525 skipped | 36 todo (1509)"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "✓ packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts (22 tests) 2273ms"
+      }
+    ],
+    "confidence": 0.4,
+    "next_steps": [
+      "Rerun the failed job once on the same commit. If it passes, report it as flaky in an issue that names both tests.",
+      "If it fails again, treat it as a regression: compare with the last green run on the base branch and review changes to bundled dev, asset and base URL handling.",
+      "Check whether the other matrix legs passed the same step, to see if the failure is specific to Windows or node-26.",
+      "Search open issues and earlier runs for assets-encoded-base.spec.ts.",
+      "If flakiness is confirmed, check whether these two assertions wait for the script to run and the font to load, and poll for that condition if they don't."
+    ]
+  }
+}

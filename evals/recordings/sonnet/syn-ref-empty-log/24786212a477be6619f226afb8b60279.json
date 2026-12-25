@@ -1,0 +1,33 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2241,
+  "output_tokens": 538,
+  "cost_usd": 0.0086889,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "There isn't enough evidence to diagnose this. The \"unit tests\" job failed at \"Run tests\" with exit code 1, but 2,000 lines are omitted and no error, failing test or stack trace is visible. There is also no issue for this incident, so get_issue returned nothing. To diagnose it, I need the omitted log lines, especially the first error or failing test and its traceback. The commit or diff, and whether a rerun of the same commit passes, would also help.",
+    "failure_type": null,
+    "cause": "",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "=== job: unit tests | failed step: Run tests ==="
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "[... 2,000 lines omitted ...]"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "##[error]Process completed with exit code 1."
+      }
+    ],
+    "confidence": 0.1,
+    "next_steps": [
+      "Get the full, untruncated log for the 'unit tests' job and find the first error in the 'Run tests' step.",
+      "Share the commit or diff that triggered the run.",
+      "Rerun the same commit to check whether the failure repeats."
+    ]
+  }
+}

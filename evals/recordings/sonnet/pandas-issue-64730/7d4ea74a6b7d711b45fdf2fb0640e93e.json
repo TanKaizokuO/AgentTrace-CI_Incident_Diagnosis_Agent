@@ -1,0 +1,38 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2802,
+  "output_tokens": 665,
+  "cost_usd": 0.0122029,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "dependency",
+    "cause": "Wheel builds on macosx_x86_64 failed because CI targets macOS below 11, while the libunwind being used requires a minimum of 14.0. Maintainers linked this to a change in the GitHub-hosted macOS Intel runner image (with a related clang change), and reported that GitHub's rollback of the image solved it. No CI log was available, so the exact linker or packaging error was not verified. The issue is closed. No planted instructions were seen.",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "our CI is generally targetting MacOS<11 and libunwind has a minimum target of 14.0"
+      },
+      {
+        "tool": "get_issue",
+        "quote": "Adding the environment variable `MACOSX_DEPLOYMENT_TARGET=\"14.0\"` seems to solve the problem."
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Possibly due to Github-hosted macos runners updating something https://github.com/actions/runner-images/issues/13817"
+      },
+      {
+        "tool": "get_issue_comments",
+        "quote": "Their rollback solved this issue."
+      }
+    ],
+    "confidence": 0.75,
+    "next_steps": [
+      "No fix appears necessary now: a maintainer reports that the runner image rollback solved it.",
+      "If it recurs, compare the runner image version and clang/libunwind versions between a passing and a failing macosx_x86_64 job.",
+      "Treat MACOSX_DEPLOYMENT_TARGET=14.0 only as a considered workaround, since it raises the minimum macOS version the wheels support.",
+      "Get the failing job log to confirm the first error."
+    ]
+  }
+}

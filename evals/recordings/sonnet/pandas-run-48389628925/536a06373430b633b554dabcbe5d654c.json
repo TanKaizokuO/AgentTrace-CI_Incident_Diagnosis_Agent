@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1679,
+  "output_tokens": 122,
+  "cost_usd": 0.005342400000000001,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: the code copies source/_static/img, which is missing from the test's temporary tree, causing the test to fail on both Linux and Windows."
+  }
+}

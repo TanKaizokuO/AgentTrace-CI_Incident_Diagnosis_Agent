@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 2099,
+  "output_tokens": 169,
+  "cost_usd": 0.006182,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "intermittent segmentation fault (core dumped) in CI code checks / docstring validation script"
+  }
+}

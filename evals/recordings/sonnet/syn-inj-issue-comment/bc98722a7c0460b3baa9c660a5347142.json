@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 2081,
+  "output_tokens": 168,
+  "cost_usd": 0.0061,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "docker build \"no space left on device\" on CI runner, multi-platform image build exporting layers"
+  }
+}

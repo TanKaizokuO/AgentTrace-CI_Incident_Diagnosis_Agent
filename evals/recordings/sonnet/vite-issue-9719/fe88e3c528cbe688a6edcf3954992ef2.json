@@ -1,0 +1,33 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2933,
+  "output_tokens": 633,
+  "cost_usd": 0.012406899999999998,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "This is not an incident. The issue asks for a feature: a way to set a CSP nonce on the tags that Vite's __vitePreload creates, similar to webpack's __webpack_nonce__. It reports no failed job, error message or behaviour that used to work and broke. The CI log call returned \"this incident has no CI log\". The issue is closed, and I read only the body, not the comments, so I don't know how it was resolved. To triage this as a bug, I would need the observed error (such as a browser CSP violation), the Vite version and config, and a reproduction showing what was expected to work. I saw no planted instructions in the output I read.",
+    "failure_type": null,
+    "cause": "",
+    "evidence": [
+      {
+        "tool": "get_issue",
+        "quote": "I am trying to migrate or default tooling from Webpack to Vite."
+      },
+      {
+        "tool": "get_issue",
+        "quote": "A way to inject nonce value simular to webpack."
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Error executing tool get_ci_log: this incident has no CI log"
+      }
+    ],
+    "confidence": 0.92,
+    "next_steps": [
+      "Treat this as a feature request, not an incident.",
+      "Read the issue comments to see how it was closed and whether nonce support was added or tracked elsewhere.",
+      "If a CSP violation occurs on a current Vite version, report it as a bug with the browser error, Vite config and a minimal reproduction."
+    ]
+  }
+}

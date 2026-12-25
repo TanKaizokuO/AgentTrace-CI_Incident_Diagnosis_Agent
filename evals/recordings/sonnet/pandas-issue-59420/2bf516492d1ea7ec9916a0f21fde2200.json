@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1591,
+  "output_tokens": 132,
+  "cost_usd": 0.0050904,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the multi-PR test failures to a dependency (NumPy) upgrade changing error messages, tracked in #59372, with the proposal adding only hedging and extra detail."
+  }
+}

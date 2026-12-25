@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 2057,
+  "output_tokens": 274,
+  "cost_usd": 0.007063999999999999,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "artifact upload failure: Failed to CreateArtifact: Unable to make request: ENOTFOUND (nightly wheel build, GitHub Actions)"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 3750,
+  "output_tokens": 811,
+  "cost_usd": 0.0174549,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "other",
+    "cause": "In the \"Publish test packages\" step of job \"test uv publish\", `uv publish` uploaded astral_test_token-0.20261222195238.642-py3-none-any.whl to https://test.pypi.org/legacy/ and the server rejected it with HTTP 406 Not Acceptable and an empty body. The Python CalledProcessError and exit code 1 follow from that rejection. Why TestPyPI returned 406 is not established: the log shows no reason, and there is no rerun or other-leg result. A server or CDN-side rejection, or a change in what the upload request sends or in publishing-session handling, are untested hypotheses. The log mentions \"Finalizing publishing session: failed\", but that comes after the 406. I saw no planted instructions.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "DEBUG Response code for https://test.pypi.org/legacy/: 406 Not Acceptable"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "error: Failed to publish `dist/astral_test_token-0.20261222195238.642-py3-none-any.whl` to `https://test.pypi.org/legacy/`"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "cause: Server returned status code 406 Not Acceptable. Server says:"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "returned non-zero exit status 2."
+      }
+    ],
+    "confidence": 0.5,
+    "next_steps": [
+      "Rerun the job once on the same commit to see whether the 406 repeats.",
+      "Check whether other publish targets or recent runs on the main branch hit the same 406 against TestPyPI.",
+      "Compare with the last passing run: changes to uv's upload request (headers such as Accept, form fields, publishing-session calls) and to scripts/publish/test_publish.py.",
+      "Check TestPyPI status and announcements for upload API changes around 2026-12-22.",
+      "If it repeats, capture the full response headers (cut off in this log) without exposing credentials, and report it to TestPyPI if the request is unchanged."
+    ]
+  }
+}

@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 
 @dataclass(frozen=True)
@@ -33,7 +33,16 @@ class ProviderError(Exception):
 
 
 class TransientProviderError(ProviderError):
-    """The call failed for a reason that may pass, such as a timeout. It can be retried."""
+    """The call failed for a reason that may pass: a timeout or a malformed reply."""
+
+
+def malformed(error: ValidationError, schema: type[BaseModel]) -> TransientProviderError:
+    """Names the fields that are wrong, never their content."""
+    where = "; ".join(
+        f"{'.'.join(map(str, e['loc'])) or 'reply'}: {e['type']}"
+        for e in error.errors(include_url=False, include_context=False, include_input=False)
+    )
+    return TransientProviderError(f"reply does not match {schema.__name__} ({where})")
 
 
 class ModelProvider(Protocol):

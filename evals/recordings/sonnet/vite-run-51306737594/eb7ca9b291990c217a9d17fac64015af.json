@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1736,
+  "output_tokens": 129,
+  "cost_usd": 0.0056404,
+  "output": {
+    "match": true,
+    "reason": "Both name a bundled-dev HMR test that counted 1 page load instead of 2 because of a timing race, and the proposed cause only adds hedging that this is not confirmed."
+  }
+}

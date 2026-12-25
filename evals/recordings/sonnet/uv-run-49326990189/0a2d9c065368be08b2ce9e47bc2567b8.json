@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1684,
+  "output_tokens": 123,
+  "cost_usd": 0.0053724,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the failure to the model provider refusing the request as a possible cybersecurity risk, causing the Codex action to exit 1 with no code check failing."
+  }
+}

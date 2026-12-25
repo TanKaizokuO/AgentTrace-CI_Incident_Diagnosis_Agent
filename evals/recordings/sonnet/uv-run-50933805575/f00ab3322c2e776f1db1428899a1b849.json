@@ -1,0 +1,12 @@
+{
+  "schema_name": "Step",
+  "model": "sonnet",
+  "input_tokens": 2634,
+  "output_tokens": 198,
+  "cost_usd": 0.008612,
+  "output": {
+    "action": "call_tool",
+    "tool": "search_runbook",
+    "query": "CI token exchange request failed with 502 from token service (Get uv token step)"
+  }
+}

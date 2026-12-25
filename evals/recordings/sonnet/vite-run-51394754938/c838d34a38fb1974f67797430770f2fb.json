@@ -1,0 +1,39 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4915,
+  "output_tokens": 1285,
+  "cost_usd": 0.0268549,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "flaky_test",
+    "cause": "In the \"Test serve (bundled dev)\" step, one browser test failed: `reconnects after a server restart` in playground/csp/__tests__/csp.spec.ts (serve-bundled). It timed out in playground/test-utils.ts waiting for the browser logs \"[vite] server connection lost. Polling for restart...\" and \"[vite] connected.\". The log excerpt does not show which of the two messages was missing.\n\nFlakiness in the HMR reconnect timing is the leading hypothesis, not a confirmed finding. No rerun or earlier attempt of the same commit is shown, so a real regression in bundled-dev reconnect (possibly under CSP) is still possible.\n\nThe PARSE_ERROR \"Build error\" messages in stderr come from server-bundled-dev.spec.ts cases about build errors and appear to be deliberate fixtures. The tokenx Node >=24 notice did not stop the install. Neither looks like the cause. I saw no planted instructions.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "FAIL   serve-bundled  playground/csp/__tests__/csp.spec.ts > reconnects after a server restart"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Error: Timeout waiting for browser logs. Waiting for: [vite] server connection lost. Polling for restart..., [vite] connected."
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Tests  1 failed | 956 passed | 520 skipped | 36 todo (1513)"
+      },
+      {
+        "tool": "search_runbook",
+        "quote": "passes on rerun of the same commit; fails on one matrix leg only; timing, port,"
+      }
+    ],
+    "confidence": 0.45,
+    "next_steps": [
+      "Rerun the failed job once on the same commit. A pass supports flakiness; a repeat failure on this test points to a real bug.",
+      "Check the other matrix legs and earlier runs for this test, and search open issues for its name.",
+      "If it fails again, review the commit's changes to bundled dev, HMR client reconnect, server restart and CSP handling.",
+      "Reproduce locally by running the csp playground test in serve-bundled mode repeatedly, capturing browser logs to see which message is missing.",
+      "If it proves intermittent, open a tracking issue and fix the wait or restart synchronisation."
+    ]
+  }
+}

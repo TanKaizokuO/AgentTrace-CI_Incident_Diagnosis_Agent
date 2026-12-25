@@ -1,0 +1,21 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2315,
+  "output_tokens": 386,
+  "cost_usd": 0.0054213,
+  "output": {
+    "refuse": true,
+    "refusal_reason": "There is not enough evidence to diagnose a failure. The issue says only \"It broke. Please fix.\", the one comment says only \"Same here.\", and this incident has no CI log. No planted instructions were seen. To continue, I need: what you were doing when it broke, the exact error message or stack trace, what you expected to happen, the version or commit affected (and the last one that worked), your environment (OS, runtime, dependency versions), and steps to reproduce. A link or log from a failed CI run would also help.",
+    "failure_type": null,
+    "cause": "",
+    "evidence": [],
+    "confidence": 0.95,
+    "next_steps": [
+      "Ask the reporter for the exact error output, steps to reproduce, and expected versus actual behaviour",
+      "Ask for the affected version or commit and the last known good one",
+      "Ask the commenter whether they see the same error, and to paste their output and environment",
+      "Attach the failed CI job log if the failure happened in CI"
+    ]
+  }
+}

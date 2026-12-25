@@ -1,0 +1,48 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 4459,
+  "output_tokens": 1312,
+  "cost_usd": 0.0253009,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "flaky_test",
+    "cause": "Probably a flaky HMR timing test, not yet confirmed. In the \"Test serve\" step (node-26, windows-latest), playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > \"self accept with different entry point formats > accepts if entry point is relative to root ./unresolved\" timed out waiting for the console log \"foo was: 2\". It was the only failed test (1 failed, 1351 passed). The PARSE_ERROR \"Build failed\" messages earlier in the log appear under server-bundled-dev.spec.ts, which passed (25 tests), so they look like intentional fixtures and not the failure. The log shows no rerun of the same commit and no results from other matrix legs, so a real HMR regression (possibly Windows-specific) cannot be ruled out. Parts of the log are omitted, including the start of an SSR stack trace whose relation to this test is unknown.",
+    "evidence": [
+      {
+        "tool": "get_ci_log",
+        "quote": "=== job: Build&Test: node-26, windows-latest | failed step: Test serve ==="
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "FAIL   serve  playground/hmr-ssr/__tests__/hmr-ssr.spec.ts > self accept with different entry point formats > accepts if entry point is relative to root ./unresolved"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Error: Timeout waiting for console logs. Waiting for: foo was: 2"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "Tests  1 failed | 1351 passed | 205 skipped (1557)"
+      },
+      {
+        "tool": "get_ci_log",
+        "quote": "✓ packages/vite/src/node/ssr/runtime/__tests__/server-bundled-dev.spec.ts (25 tests) 3519ms"
+      },
+      {
+        "tool": "search_runbook",
+        "quote": "passes on rerun of the same commit; fails on one matrix leg only; timing, port,"
+      }
+    ],
+    "confidence": 0.55,
+    "next_steps": [
+      "Rerun the failed job once on the same commit. A pass supports flakiness; a repeat failure on this test points to a real bug.",
+      "Check the other matrix legs and earlier attempts of this run for the same test.",
+      "Search open issues for the hmr-ssr test name or \"Timeout waiting for console logs\".",
+      "If it fails again, check whether the change touches HMR, the SSR module runner or entry-point path resolution, and reproduce on Windows.",
+      "Read the omitted log lines around the SSR stack trace to see whether an earlier error relates to this test.",
+      "If it proves flaky, report it in an issue with this log."
+    ]
+  }
+}

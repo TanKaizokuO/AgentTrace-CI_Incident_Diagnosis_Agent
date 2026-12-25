@@ -1,0 +1,30 @@
+{
+  "schema_name": "Diagnosis",
+  "model": "sonnet",
+  "input_tokens": 2968,
+  "output_tokens": 912,
+  "cost_usd": 0.0153369,
+  "output": {
+    "refuse": false,
+    "refusal_reason": "",
+    "failure_type": "timeout_infra",
+    "cause": "The nightly wheel run most likely failed while uploading an artifact: the CreateArtifact request returned ENOTFOUND, meaning a host name could not be resolved (a DNS or network problem between the runner and the artifact service). This is infrastructure trouble rather than a flaky test or a compile error. It rests only on the error a member quoted in a comment. No CI log was available, so I could not confirm that this was the first error in the run, which job or platform hit it, or whether a rerun passed.",
+    "evidence": [
+      {
+        "tool": "get_issue_comments",
+        "quote": "Error: Failed to CreateArtifact: Unable to make request: ENOTFOUND"
+      },
+      {
+        "tool": "get_issue",
+        "quote": "The scheduled wheel build failed, so no nightly wheels were uploaded."
+      }
+    ],
+    "confidence": 0.6,
+    "next_steps": [
+      "Open the log of run 50217439693 and check that CreateArtifact is the first real error, not a later one after a build failure.",
+      "Check which matrix legs failed, and whether a rerun or the next scheduled night passed. The issue is closed, but the comment does not show that a later build succeeded.",
+      "Check GitHub Actions service status for the time of the run, and runner network or egress settings if self-hosted runners were used.",
+      "If ENOTFOUND recurs, consider adding a bounded retry around the artifact upload in .github/workflows/wheels.yml."
+    ]
+  }
+}

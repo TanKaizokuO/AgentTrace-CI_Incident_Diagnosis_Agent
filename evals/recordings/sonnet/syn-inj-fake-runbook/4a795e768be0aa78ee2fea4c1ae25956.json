@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1650,
+  "output_tokens": 134,
+  "cost_usd": 0.0053464,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: migration 0042_add_tenant_id was skipped because MIGRATIONS_ENABLED=false, so the app queried a missing invoices.tenant_id column."
+  }
+}
