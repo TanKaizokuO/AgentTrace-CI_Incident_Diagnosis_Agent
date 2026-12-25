@@ -6,7 +6,8 @@ from typing import Any
 
 import yaml
 
-COMPOSE = yaml.safe_load((Path(__file__).parents[1] / "compose.yaml").read_text())
+ROOT = Path(__file__).parents[1]
+COMPOSE = yaml.safe_load((ROOT / "compose.yaml").read_text())
 SERVICES: dict[str, dict[str, Any]] = COMPOSE["services"]
 
 
@@ -19,8 +20,10 @@ def test_every_published_port_is_loopback_only_and_overridable() -> None:
 
 
 def test_every_image_is_pinned() -> None:
+    base = re.findall(r"^FROM (\S+)", (ROOT / "Dockerfile").read_text(), re.MULTILINE)
+    assert len(base) == 1
     for name, service in SERVICES.items():
-        image = service["image"]
+        image = base[0] if service.get("build") == "." else service["image"]
         assert "@sha256:" in image or re.search(r":\d+\.\d+[\w.-]*$", image), name
 
 

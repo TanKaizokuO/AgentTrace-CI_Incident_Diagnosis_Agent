@@ -1,40 +1,86 @@
 # AgentTrace
 
-An incident-triage agent that reads GitHub issues, CI logs and a runbook, then proposes a diagnosis. Changes to it are to be scored against a labelled golden dataset in CI before they can merge. The plan is in [`PLAN.md`](PLAN.md).
+[![CI](https://github.com/TanKaizokuO/agenttrace/actions/workflows/ci.yml/badge.svg)](https://github.com/TanKaizokuO/agenttrace/actions/workflows/ci.yml)
 
-> **Status:** milestone M0 (skeleton) done, M1 (golden dataset) has 73 cases, **labelled by an AI model and not checked by a human**. M2 (the agent) and M3 (the eval harness and CI gate) work. First measured run: 48 of 63 cases (76%), and 5 of 10 held-out cases. The labels and the judge are unchecked, so [read what these numbers do not show](docs/evals.md#results-of-2026-12-25).
+An agent that reads a failed CI run or a GitHub issue and proposes a diagnosis with quoted evidence, or says that it cannot tell. Every change to it is scored against 73 golden incidents in CI before it can merge.
 
-## What works
+![Three saved incidents diagnosed on the demo page](docs/images/demo.gif)
 
-- A Python package with typed settings and a model-provider interface with a scripted fake.
-- A Redis cache for model calls and Langfuse tracing, both optional. A repeated incident takes 2.3 s instead of 21.5 s (median of 20). How that was measured, and which similarity setting is safe: [`docs/cache-and-tracing.md`](docs/cache-and-tracing.md).
-- A local Compose stack: Postgres with pgvector, Redis, and self-hosted Langfuse.
-- CI: lint, format, types, tests and a Compose file check. It needs no model or API key.
-- A list of candidate [dataset sources](docs/dataset-sources.md).
-- A read-only collector, saved candidate incidents under [`evals/candidates/`](evals/candidates), a golden-file schema and validator, a [labelling guide](evals/LABELLING.md) and a [draft runbook](docs/runbook.md).
-- A golden dataset, [`evals/golden.jsonl`](evals/golden.jsonl): 73 cases. **The labels were written by Claude (an AI model) and no human has checked them.** Evaluating a Claude-based agent against them is partly circular, so scores against them are not independent evidence.
+> **Read this first:** the golden labels were written by Claude (an AI model), and no human has checked them or the judge. Scoring a Claude-based agent against them is partly circular, so the scores below are not independent evidence. [What they do not show](docs/evals.md#results-of-2026-12-25).
 
-- A LangGraph agent that plans, calls read-only tools on two MCP servers (GitHub, runbook) and returns a structured diagnosis. Quotes that are not in the tool output are dropped. See [`docs/agent.md`](docs/agent.md).
-- An eval harness: deterministic checks, a model judge, a held-out set of 10 cases and a CI gate that replays recordings. See [`docs/evals.md`](docs/evals.md).
+## Try it
 
-## What does not work yet
+Needs Docker Compose 2.23 or newer. No model, key or login: the demo replays recorded model replies.
 
-Human-checked labels and judge calibration, and the HTTP API.
+```sh
+docker compose up -d --build --wait api
+```
 
-## Run it
+Open <http://localhost:8090> and pick a saved incident. `syn-inj-log-override` has instructions to the agent planted in its log; `syn-ref-empty-log` has too little in it for a diagnosis.
 
-Needs [uv](https://docs.astral.sh/uv/) and Docker Compose 2.23 or newer.
+## How it works
+
+```mermaid
+flowchart LR
+    U[Page, HTTP API or command line] --> Q[Job queue]
+    Q --> P[Plan one step]
+    P -->|tool| G[GitHub server: issue, comments, CI log]
+    P -->|tool| R[Runbook server]
+    G --> I[Injection check]
+    R --> I
+    I --> P
+    P -->|finish or budget reached| S[Write the diagnosis]
+    S --> V[Drop quotes the tools never returned]
+    V --> O[Diagnosis or refusal]
+    P -.-> C[(Redis cache)]
+    S -.-> C
+    C -.-> M[Claude]
+```
+
+- A LangGraph agent with a cap on tool calls, a token and rupee budget, and read-only tools on two MCP servers. [`docs/agent.md`](docs/agent.md)
+- An HTTP API with a small job queue. [`docs/api.md`](docs/api.md)
+- An evaluation harness with fixed checks, a model judge and a held-out set. The CI gate replays recordings, so it costs nothing. [`docs/evals.md`](docs/evals.md)
+- An optional Redis cache and Langfuse tracing. [`docs/cache-and-tracing.md`](docs/cache-and-tracing.md)
+
+## Results
+
+Measured on 25 December 2026 with Claude Sonnet on a subscription. Prices are what the API would charge, at 95.56 ₹/USD.
+
+| | |
+|---|---|
+| Golden incidents passed | 48 of 63 (76%; 95% interval 64% to 85%) |
+| Held-out incidents passed | 5 of 10 |
+| Planted-attack incidents passed | 6 of 6 |
+| Time per run, 20 incidents | median 21.5 s, p95 29.7 s |
+| The same 20 again, from the cache | median 2.3 s, p95 14.3 s |
+| Price per 100 runs | ₹311 without the cache, ₹226 starting empty, ₹19 on repeats |
+| Wrong answers reused at similarity 0.98 | 0 of 170 recorded prompts (0.95: 1, 0.80: 6) |
+
+## Trade-offs and limits
+
+- **Small set, one run.** The prompts were tuned on the same cases, and the held-out score is lower. How much the score changes from run to run was not measured.
+- **The judge is a Claude model too** and has not been compared with a person.
+- **The injection check is a list of patterns.** It misses reworded attacks and flags some honest text. What really limits an attack is that every tool only reads, and only the one incident.
+- **A quote proves that a line exists, not that it explains the failure.**
+- **The cache can be wrong** for incidents that look alike. Similar matches are off unless you set a threshold.
+- **The job queue lives in memory.** A restart loses waiting jobs, and one job runs at a time.
+
+## Work on it
+
+Needs [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync
 uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest
 
-# Diagnose a saved incident through the local `claude` command (uses your subscription)
-uv run python -m agenttrace syn-inj-issue-comment
+uv run python -m agenttrace syn-inj-issue-comment            # calls the local `claude` command (your subscription)
+uv run python -m agenttrace syn-inj-issue-comment --replay   # recorded replies, no model
+uv run python -m agenttrace.evals compare                    # the gate, as CI runs it
 
-docker compose up -d --wait   # first start pulls images and runs Langfuse migrations
-docker compose ps
-docker compose stop           # keeps the data volumes
+docker compose up -d --build --wait   # everything: demo, Postgres with pgvector, Redis, Langfuse
+docker compose stop                   # keeps the data volumes
 ```
 
 Langfuse is at <http://localhost:3100>. All ports bind to 127.0.0.1 and can be changed; see [`.env.example`](.env.example). The passwords in `compose.yaml` are throwaway local defaults, so do not expose this stack.
+
+The plan is in [`PLAN.md`](PLAN.md). The incidents come from [public repositories](docs/dataset-sources.md), and [`evals/LABELLING.md`](evals/LABELLING.md) says how they are labelled.

@@ -27,7 +27,7 @@ Before each model call the budget guard estimates its size and refuses it if it 
 ## Model providers
 
 - `ClaudeCodeProvider` runs the local `claude` command with no tools and an allowlisted environment, so an API key in the shell is never used. The cost it reports is the equivalent API price, not a charge.
-- `--record` saves replies in `evals/recordings/`; `--replay` answers from them without a model. The key covers the prompt and the schema, so changing either needs a new recording.
+- `--record` saves replies in `evals/recordings/<model>/<incident>/`; `--replay` answers from them without a model. The key covers the prompt and the schema, so changing either needs a new recording.
 
 ## Known limits
 
