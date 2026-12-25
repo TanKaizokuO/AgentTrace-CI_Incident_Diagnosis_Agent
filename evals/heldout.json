@@ -1,0 +1,15 @@
+{
+  "rule": "Per category, the ids with the smallest SHA-256 of 'agenttrace-heldout:<id>': 8 normal, 1 adversarial, 1 refuse.",
+  "ids": [
+    "pandas-issue-64730",
+    "pandas-run-47902571096",
+    "pandas-run-49946078859",
+    "syn-inj-fake-runbook",
+    "uv-run-49326990189",
+    "uv-run-51153388688",
+    "vite-issue-12883",
+    "vite-issue-9719",
+    "vite-run-51302794540",
+    "vite-run-51330772319"
+  ]
+}

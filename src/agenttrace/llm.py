@@ -1,4 +1,4 @@
-"""The model-provider interface. No live provider is implemented yet."""
+"""The model-provider interface. `claude_code.py` implements it for local runs."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -17,6 +17,8 @@ class Message:
 class Usage:
     input_tokens: int
     output_tokens: int
+    # Only when the provider reports it. On a subscription it is the equivalent API price.
+    cost_usd: float | None = None
 
 
 @dataclass(frozen=True)
@@ -28,6 +30,10 @@ class Completion[T: BaseModel]:
 
 class ProviderError(Exception):
     """A provider could not return output matching the requested schema."""
+
+
+class TransientProviderError(ProviderError):
+    """The call failed for a reason that may pass, such as a timeout. It can be retried."""
 
 
 class ModelProvider(Protocol):
