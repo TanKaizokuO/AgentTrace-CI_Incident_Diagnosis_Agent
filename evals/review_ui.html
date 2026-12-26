@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentTrace label check</title>
+<style nonce="__NONCE__">
+:root {
+  --bg: #f6f7f8; --panel: #fff; --ink: #16191d; --quiet: #5b636d; --line: #d9dde2;
+  --accent: #0b5cad; --agree: #1d6b32; --change: #9a4d00; --unsure: #5b3fa0; --mark: #fff1b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101316; --panel: #171b20; --ink: #e4e8ec; --quiet: #9aa4af; --line: #2c333b;
+    --accent: #7cb7f5; --agree: #7fd394; --change: #f0b072; --unsure: #bba4f2; --mark: #4a3f10;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--ink);
+  display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 14px;
+  border-bottom: 1px solid var(--line); background: var(--panel); }
+header h1 { font-size: 16px; margin: 0 8px 0 0; }
+progress { width: 160px; }
+main { display: grid; grid-template-columns: 270px minmax(0, 1fr) 400px; min-height: 0; }
+nav, section, aside { overflow: auto; min-height: 0; }
+nav { border-right: 1px solid var(--line); background: var(--panel); }
+aside { border-left: 1px solid var(--line); background: var(--panel); padding: 14px; }
+section { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+nav button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; background: none; padding: 8px 12px; }
+nav button[aria-current="true"] { background: var(--bg); box-shadow: inset 3px 0 0 var(--accent); }
+nav small, .quiet { color: var(--quiet); }
+.tag { font-weight: 600; }
+.agree { color: var(--agree); } .change { color: var(--change); } .unsure { color: var(--unsure); }
+button, select, input, textarea { font: inherit; color: inherit; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+textarea, input[type=text] { width: 100%; }
+a { color: var(--accent); }
+h2 { font-size: 15px; margin: 0; overflow-wrap: anywhere; }
+pre { margin: 0; flex: 1; min-height: 200px; overflow: auto; padding: 10px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; font: 12.5px/1.5 ui-monospace, monospace; }
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+mark { background: var(--mark); color: inherit; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 8px 0; }
+dt { color: var(--quiet); } dd { margin: 0; overflow-wrap: anywhere; }
+.box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+label.check { display: inline-flex; gap: 4px; align-items: center; margin-right: 10px; }
+#message { min-height: 1.4em; color: var(--change); }
+[hidden] { display: none !important; }
+@media (max-width: 1000px) {
+  body { height: auto; }
+  main { grid-template-columns: 1fr; }
+  nav { max-height: 220px; }
+  pre { max-height: 60vh; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Label check</h1>
+  <progress id="progress" max="1" value="0"></progress>
+  <span id="count" role="status"></span>
+  <label>Show
+    <select id="filter">
+      <option value="all">all rows</option>
+      <option value="todo">not checked yet</option>
+      <option value="doubt">Claude unsure</option>
+      <option value="change">changed or unsure</option>
+      <option value="empty">no label</option>
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" id="blind"> Hide Claude's label until I ask</label>
+  <label class="check"><input type="checkbox" id="wrap" checked> Wrap lines</label>
+  <span class="quiet">Keys: j/k next/previous, a agree, c change, u unsure, r reveal</span>
+</header>
+<main>
+  <nav id="list" aria-label="Rows"></nav>
+  <section aria-label="Evidence">
+    <h2 id="title"></h2>
+    <div class="quiet" id="meta"></div>
+    <pre id="excerpt" tabindex="0"></pre>
+  </section>
+  <aside aria-label="Label">
+    <div class="box" id="doubt" hidden></div>
+    <div class="box">
+      <strong>Claude's label</strong> <span class="quiet">(not checked by a human)</span>
+      <dl id="claude"></dl>
+      <button id="reveal" hidden>Reveal label</button>
+      <details id="draft"><summary class="quiet">Earlier machine draft (may be wrong)</summary><dl></dl></details>
+    </div>
+    <div class="box">
+      <strong>Your verdict</strong> <span id="verdict"></span>
+      <div class="row">
+        <button id="agree">Agree</button>
+        <button id="change">Change…</button>
+        <button id="unsure">Unsure</button>
+        <button id="clear">Clear</button>
+      </div>
+      <label>Comment (optional)<input type="text" id="comment"></label>
+      <div id="message" role="alert"></div>
+    </div>
+    <form class="box" id="form" hidden>
+      <strong>Corrected label</strong>
+      <p><label>Cause, one sentence<textarea id="cause" rows="4"></textarea></label></p>
+      <fieldset class="box" id="tools"><legend>Tools a good diagnosis should use</legend></fieldset>
+      <p><label>Refuse to diagnose?
+        <select id="refuse"><option value="n">no</option><option value="y">yes</option></select></label></p>
+      <p><label>Failure type <select id="type"></select></label></p>
+      <p><label>Notes<textarea id="notes" rows="2"></textarea></label></p>
+      <div class="row"><button type="submit">Save correction</button><button type="button" id="cancel">Cancel</button></div>
+    </form>
+  </aside>
+</main>
+<script nonce="__NONCE__">
+const TOKEN = "__TOKEN__";
+const $ = (id) => document.getElementById(id);
+const FIELDS = [["expected_cause", "Cause"], ["expected_tools", "Tools"], ["refuse", "Refuse"],
+  ["failure_type", "Type"], ["notes", "Notes"]];
+let data, rows, current, revealed = false, saving = false;
+
+// Everything from the repo goes in as text, never as HTML: the logs and issues are untrusted.
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+const state = (row) => !row.review ? "todo" : row.stale ? "stale" : row.review.verdict;
+const WORDS = { todo: "not checked", stale: "label changed since you checked", agree: "✓ agreed",
+  change: "✎ changed", unsure: "? unsure" };
+
+function visible() {
+  const filter = $("filter").value;
+  return rows.filter((row) => filter === "all"
+    || (filter === "todo" && ["todo", "stale"].includes(state(row)))
+    || (filter === "doubt" && row.doubt)
+    || (filter === "change" && ["change", "unsure"].includes(state(row)))
+    || (filter === "empty" && !row.expected_cause));
+}
+
+function renderList() {
+  const list = $("list");
+  list.replaceChildren(...visible().map((row) => {
+    const button = el("button");
+    button.setAttribute("aria-current", String(row === current));
+    button.append(el("div", row.id), el("small", WORDS[state(row)], "tag " + state(row)));
+    if (row.doubt) button.append(el("small", " · Claude unsure"));
+    if (!row.expected_cause) button.append(el("small", " · no label"));
+    button.onclick = () => show(row);
+    return button;
+  }));
+  if (!list.children.length) list.append(el("p", "Nothing here.", "quiet"));
+  list.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+  const done = rows.filter((row) => !["todo", "stale"].includes(state(row))).length;
+  $("progress").max = rows.length;
+  $("progress").value = done;
+  const by = (name) => rows.filter((row) => state(row) === name).length;
+  $("count").textContent = `${done} of ${rows.length} checked: ${by("agree")} agreed, ` +
+    `${by("change")} changed, ${by("unsure")} unsure`;
+}
+
+function fill(list, entries) {
+  list.replaceChildren(...entries.flatMap(([name, value]) => [el("dt", name), el("dd", value || "–")]));
+}
+
+function renderLabel() {
+  const hidden = $("blind").checked && !revealed && !current.review && current.expected_cause;
+  fill($("claude"), hidden ? [] : FIELDS.map(([key, name]) => [name, current[key]]));
+  $("reveal").hidden = !hidden;
+  $("draft").hidden = hidden;
+  $("doubt").hidden = hidden || !current.doubt;
+  $("doubt").textContent = "Claude is unsure: " + current.doubt;
+  $("agree").disabled = hidden || !current.expected_cause;
+  $("clear").disabled = !current.review;
+  const review = current.review;
+  $("verdict").textContent = WORDS[state(current)];
+  $("verdict").className = "tag " + state(current);
+  if (review?.verdict === "change") {
+    $("verdict").textContent += ": " + FIELDS.map(([key]) => review.label[key]).filter(Boolean).join(" | ");
+  }
+}
+
+async function show(row) {
+  current = row;
+  revealed = false;
+  $("form").hidden = true;
+  $("message").textContent = "";
+  $("draft").open = false;
+  $("comment").value = row.review?.comment ?? "";
+  $("title").textContent = row.title;
+  const meta = $("meta");
+  meta.replaceChildren(el("span", `${row.id} · ${row.read_this}`));
+  if (/^https:\/\//.test(row.source_url)) {
+    const link = el("a", "source");
+    link.href = row.source_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    meta.append(" · ", link);
+  }
+  if (row.id.startsWith("syn-")) meta.append(" · invented case");
+  fill($("draft").querySelector("dl"), [["Cause", row.draft_cause], ["Tools", row.draft_tools],
+    ["Refuse", row.draft_refuse], ["Type", row.draft_failure_type]]);
+  renderLabel();
+  renderList();
+  $("excerpt").textContent = "Loading…";
+  const response = await fetch("/excerpt/" + encodeURIComponent(row.id));
+  const body = await response.json();
+  if (row !== current) return;
+  renderExcerpt(body.text ?? "Could not read the excerpt: " + body.error, row.key_error);
+}
+
+// The line with the key error is marked and brought into view.
+function renderExcerpt(text, key) {
+  const pre = $("excerpt");
+  const wanted = (key || "").replace(/^'/, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  let marked;
+  pre.replaceChildren(...text.split("\n").map((line) => {
+    const match = !marked && wanted && line.replace(/\s+/g, " ").includes(wanted);
+    const node = el(match ? "mark" : "span", line + "\n");
+    if (match) marked = node;
+    return node;
+  }));
+  pre.scrollTop = 0;
+  if (marked) pre.scrollTop = marked.offsetTop - pre.offsetTop - pre.clientHeight / 3;
+}
+
+function openForm() {
+  const source = current.review?.label ?? current;
+  $("cause").value = source.expected_cause;
+  const tools = source.expected_tools.split(/\s+/);
+  for (const box of $("tools").querySelectorAll("input")) box.checked = tools.includes(box.value);
+  $("refuse").value = source.refuse || "n";
+  $("type").value = source.failure_type;
+  $("notes").value = source.notes;
+  revealed = true;
+  renderLabel();
+  $("form").hidden = false;
+  $("cause").focus();
+}
+
+async function save(verdict, label) {
+  if (saving) return;
+  saving = true;
+  const row = current;
+  $("message").textContent = "";
+  try {
+    const response = await fetch("/review", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Review-Token": TOKEN },
+      body: JSON.stringify({ id: row.id, verdict, label, comment: $("comment").value }),
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error);
+    const before = visible().indexOf(row);
+    row.review = body.review;
+    row.stale = false;
+    $("form").hidden = true;
+    renderLabel();
+    renderList();
+    if (verdict) {
+      // On to the next row. A filter may already have dropped this one from the list.
+      const after = visible();
+      const next = after[after.includes(row) ? after.indexOf(row) + 1 : before];
+      if (next) await show(next);
+    }
+  } catch (error) {
+    $("message").textContent = "Not saved: " + error.message;
+  } finally {
+    saving = false;
+  }
+}
+
+function step(by) {
+  const list = visible();
+  const next = list[list.indexOf(current) + by] ?? (list.includes(current) ? null : list[0]);
+  if (next) show(next);
+}
+
+$("agree").onclick = () => save("agree");
+$("unsure").onclick = () => save("unsure");
+$("change").onclick = openForm;
+$("clear").onclick = () => save(null);
+$("cancel").onclick = () => { $("form").hidden = true; };
+$("reveal").onclick = () => { revealed = true; renderLabel(); };
+$("blind").onchange = () => { revealed = false; renderLabel(); };
+$("wrap").onchange = () => $("excerpt").classList.toggle("wrap", $("wrap").checked);
+$("filter").onchange = () => { renderList(); const list = visible(); if (list[0] && !list.includes(current)) show(list[0]); };
+$("form").onsubmit = (event) => {
+  event.preventDefault();
+  const tools = [...$("tools").querySelectorAll("input:checked")].map((box) => box.value);
+  save("change", { expected_cause: $("cause").value, expected_tools: tools.join(" ") || "none",
+    refuse: $("refuse").value, failure_type: $("type").value, notes: $("notes").value });
+};
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.target.matches("input, textarea, select")) return;
+  const actions = { j: () => step(1), k: () => step(-1), a: () => !$("agree").disabled && save("agree"),
+    u: () => save("unsure"), c: openForm, r: () => !$("reveal").hidden && $("reveal").click() };
+  if (actions[event.key]) { event.preventDefault(); actions[event.key](); }
+});
+
+(async () => {
+  data = await (await fetch("/rows")).json();
+  if (data.error) { $("title").textContent = "Could not read the labels: " + data.error; return; }
+  rows = data.rows;
+  $("tools").append(...data.tools.map((tool) => {
+    const label = el("label", undefined, "check");
+    const box = el("input");
+    box.type = "checkbox";
+    box.value = tool;
+    label.append(box, tool);
+    return label;
+  }));
+  $("type").append(...["", ...data.failure_types].map((type) => {
+    const option = el("option", type || "(none)");
+    option.value = type;
+    return option;
+  }));
+  $("excerpt").classList.add("wrap");
+  await show(rows.find((row) => row.expected_cause && state(row) === "todo") ?? rows[0]);
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,15 @@ into the golden file.
 `build` writes `labelled_by: "claude"` on every case. If a human checks or rewrites labels, change
 that value in `src/agenttrace/dataset/` and these statements first, so the record stays true.
 
+## Checking labels in the browser
+
+```sh
+uv run python evals/review_ui.py   # then open http://127.0.0.1:8765
+```
+
+Mark each row agree, change or unsure. Verdicts and corrections go to `evals/label_review.json`;
+the sheet and the golden file are not changed.
+
 ## Steps
 
 1. Open `evals/labelling.csv` in LibreOffice Calc (separator: comma, encoding: UTF-8). Freeze the
