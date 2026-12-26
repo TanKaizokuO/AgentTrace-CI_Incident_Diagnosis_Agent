@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1642,
+  "output_tokens": 134,
+  "cost_usd": 0.002834,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: the Cython call to cancellation_suspected at line 919 of window/aggregations.pyx passes 5 arguments where the signature expects 7, breaking compilation."
+  }
+}

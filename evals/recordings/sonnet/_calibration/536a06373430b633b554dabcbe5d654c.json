@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1678,
+  "output_tokens": 117,
+  "cost_usd": 0.0026754000000000005,
+  "output": {
+    "match": true,
+    "reason": "Both identify the failure as copytree of source/_static/img, a directory missing from the test's temporary source tree, on both Linux and Windows."
+  }
+}

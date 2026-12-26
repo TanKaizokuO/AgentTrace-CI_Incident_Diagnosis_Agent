@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1678,
+  "output_tokens": 140,
+  "cost_usd": 0.0029014999999999996,
+  "output": {
+    "match": false,
+    "reason": "The proposed cause reports the 406 symptom but leaves the reason undetermined, allowing a change in uv's request, whereas the expected cause attributes the rejection to the remote index or CDN and not to uv."
+  }
+}

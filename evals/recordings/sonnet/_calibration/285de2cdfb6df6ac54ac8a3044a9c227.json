@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1675,
+  "output_tokens": 139,
+  "cost_usd": 0.0028873,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the typecheck failure to rolldown's PluginContext (1.4.0) requiring markNotCacheable, which Vite's plugin context classes in pluginContainer.ts don't implement."
+  }
+}

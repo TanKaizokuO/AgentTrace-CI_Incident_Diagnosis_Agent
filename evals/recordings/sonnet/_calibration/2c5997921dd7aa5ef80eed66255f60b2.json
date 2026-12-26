@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1686,
+  "output_tokens": 128,
+  "cost_usd": 0.0027901000000000002,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the failures to the three concurrency tests in test_deferred_take.py starting threads, which Pyodide/WASM cannot do, so they need a platform skip."
+  }
+}

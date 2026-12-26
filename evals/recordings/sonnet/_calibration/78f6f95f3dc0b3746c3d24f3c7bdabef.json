@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1801,
+  "output_tokens": 153,
+  "cost_usd": 0.0030516000000000002,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the wrong redirect to the http-proxy-3 change in Vite 7.2 that alters how HTTPS requests are forwarded, causing the backend to build the wrong URL, fixed in http-proxy-3 1.23.1."
+  }
+}

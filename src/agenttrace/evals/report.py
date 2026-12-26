@@ -13,7 +13,8 @@ DISCLAIMER = (
     "The golden labels were written by an AI model (Claude) and not checked by a human "
     "in depth; the owner looked through them quickly on 2026-12-26. "
     "Scoring a Claude agent against them is partly circular, so these scores are not "
-    "independent evidence. The judge's agreement with humans is unproven."
+    "independent evidence. The judge was compared with one person on 53 pairs, almost all of "
+    "them matches, so how well it catches wrong causes is unproven."
 )
 
 

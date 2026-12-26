@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1669,
+  "output_tokens": 115,
+  "cost_usd": 0.0026545,
+  "output": {
+    "match": true,
+    "reason": "Both identify the same failing test, where the updated text did not appear before the poll timed out, and tentatively attribute it to a timing flake."
+  }
+}

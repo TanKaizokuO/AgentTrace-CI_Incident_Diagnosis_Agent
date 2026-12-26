@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1785,
+  "output_tokens": 141,
+  "cost_usd": 0.0029261000000000005,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the checkout fetch's index-pack unresolved-deltas failure to base objects missing from a treeless (tree:0) partial clone, with lazy fetching disabled so they can't be retrieved."
+  }
+}

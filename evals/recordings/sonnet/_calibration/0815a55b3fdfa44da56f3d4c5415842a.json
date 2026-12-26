@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1827,
+  "output_tokens": 239,
+  "cost_usd": 0.0039064,
+  "output": {
+    "match": false,
+    "reason": "The proposed cause treats the Map.groupBy error as a secondary reporter crash and attributes the failures to unexplained timeouts, rather than naming Node 20's lack of Map.groupBy as the fault."
+  }
+}

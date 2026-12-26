@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1779,
+  "output_tokens": 139,
+  "cost_usd": 0.0029055,
+  "output": {
+    "match": true,
+    "reason": "Both describe the same deadlock: optimised-dependency loads wait for a crawl to finish, but once pending loads reach Rollup's maxParallelFileOps (20), the crawl cannot proceed."
+  }
+}

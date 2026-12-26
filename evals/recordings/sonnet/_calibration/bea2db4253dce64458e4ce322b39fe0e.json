@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1709,
+  "output_tokens": 140,
+  "cost_usd": 0.0029046,
+  "output": {
+    "match": true,
+    "reason": "Both identify the cargo-vet failure as the token exchange for astral-sh/dependency-reviews being refused with HTTP 403 before vetting ran, an authorization refusal rather than a dependency finding."
+  }
+}

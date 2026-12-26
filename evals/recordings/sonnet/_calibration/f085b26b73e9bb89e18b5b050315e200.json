@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1614,
+  "output_tokens": 129,
+  "cost_usd": 0.0027929,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: Dependabot cannot update postcss-selector-parser because it resolves at most to 6.0.10, below the earliest fixed version 6.1.6."
+  }
+}

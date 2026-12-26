@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1602,
+  "output_tokens": 128,
+  "cost_usd": 0.0027739,
+  "output": {
+    "match": true,
+    "reason": "Both identify TS6133 for the unused `isBundled` variable in playground/glob-import/__tests__/glob-import.spec.ts as the cause of the type check failure."
+  }
+}

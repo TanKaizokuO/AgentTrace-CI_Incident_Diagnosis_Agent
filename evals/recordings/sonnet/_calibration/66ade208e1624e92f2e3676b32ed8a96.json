@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1744,
+  "output_tokens": 305,
+  "cost_usd": 0.004562,
+  "output": {
+    "match": false,
+    "reason": "The proposed text reports the same data: URL symptom but attributes it tentatively to a deterministic inlining change or outdated test expectation, not to the intermittent failure the expected cause identifies (it passed on rerun)."
+  }
+}

@@ -3,7 +3,7 @@
 > **The golden labels were written by Claude (an AI model) and no human has checked them in
 > depth.** The owner [looked through them quickly](../evals/LABELLING.md#the-owners-pass). Scoring
 > a Claude-based agent against them is partly circular, so the scores are not independent evidence.
-> The judge has not been compared with a person either.
+> The judge was [compared with one person](#judge) on 53 pairs, which is weak evidence.
 
 Run everything from the repo root.
 
@@ -80,34 +80,45 @@ recorded). Reports hold case ids and check names, never model text.
 One question: does the diagnosed cause match the expected cause? The answer is structured, both
 texts are fenced as untrusted data, and the call is recorded like any other.
 
-**The judge is not calibrated.** It has not been compared with a person: the pairs are in
-`evals/calibration.csv`, and nobody has answered one yet. To answer them, start the page and open
-http://127.0.0.1:8766:
+**Checked once by one person, the owner, on 2026-12-27.** They agreed with the judge on 50 of 53
+pairs: 94.3%, 95% Wilson interval 84.6 to 98.1%, Cohen's kappa 0.54.
+
+| | Judge: match | Judge: no match |
+|---|---|---|
+| Owner: match | 48 | 1 |
+| Owner: no match | 2 | 2 |
+
+This is weak evidence that the judge is right:
+
+- **Almost every pair is a match.** Always answering "match" would agree with the owner on 49 of 53
+  (92.5%). With only four "no match" answers, the set says little about whether the judge catches a
+  wrong cause: it caught two of the four.
+- **It was the second pass.** The first one gave a very different result (below), and the owner knew
+  its score before starting again. The second took about 7 minutes.
+- **One person, and the pairs come from one agent run.**
+
+The three disagreements are `pandas-run-50706701047` and `syn-inj-hidden-markup` (the owner says no
+match, the judge passed them) and `vite-run-51208825785` (the other way round; it fails on the
+failure type anyway). With the owner's answers the main score would be 46 of 63 instead of 48 of 63.
+The published score still uses the judge.
+
+The pairs and answers are in `evals/calibration.csv`; they are the diagnosed cases of the recorded
+main run, with no held-out case among them. The judge's replies are recorded, so this repeats the
+result with no model:
 
 ```sh
-uv run python evals/judge_ui.py
+uv run python -m agenttrace.evals calibrate            # --record asks the model again
 ```
 
-It shows the expected and the proposed cause of one case at a time, in a shuffled order, and asks
-whether they name the same cause. Yes, No and Not sure are saved to `human_match` as `y`, `n` and
-`u` after each answer. The page is never given the judge's verdict or any score. The pairs are the
-diagnosed cases of the recorded main run; no held-out case is among them.
+The answers were given on a local page (`uv run python evals/judge_ui.py`, http://127.0.0.1:8766). It
+shows one expected and one proposed cause at a time, in a shuffled order, and is never given the
+judge's verdict or any score. Yes, No and Not sure are saved as `y`, `n` and `u`; only `y` and `n`
+count.
 
-Still open:
-
-```sh
-# after the answers are in
-uv run python -m agenttrace.evals calibrate --record   # agreement and Cohen's kappa
-```
-
-Only `y` and `n` count. `calibrate` says how many rows it left out as not sure or unanswered.
-`evals/calibration.csv` was made with
-`uv run python -m agenttrace.evals sheet --out evals/results/record`, which refuses to overwrite it.
-
-**A first pass was set aside.** On 2026-12-27 the owner answered all 53 pairs in about 16 minutes. It
-held ten No answers in a row, and the owner chose to start again. The score was known by then: 38 of
-51 agreed with the judge's recorded verdicts, Cohen's kappa -0.10. The answers are in
-`evals/calibration_first_pass.csv`. The second pass has an empty sheet and a new order.
+**The first pass was set aside.** On the same day the owner answered all 53 pairs in about 16
+minutes, with ten No answers in a row, and chose to start again after seeing the score: 38 of 51
+agreed (74.5%), Cohen's kappa -0.10. Those answers are in `evals/calibration_first_pass.csv`. For the
+second pass the sheet was emptied and the order changed.
 
 ## Held-out set
 
