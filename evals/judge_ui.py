@@ -47,7 +47,7 @@ def read_pairs(path: Path) -> tuple[list[str], list[dict[str, str]]]:
 
 def _order(record: dict[str, str]) -> str:
     """Shuffled, and the same every time."""
-    return hashlib.sha256(f"agenttrace-judge-2:{record['id']}".encode()).hexdigest()
+    return hashlib.sha256(f"agenttrace-judge-3:{record['id']}".encode()).hexdigest()
 
 
 def rows_for_page(root: Path, path: Path) -> list[dict[str, str]]:
