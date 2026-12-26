@@ -88,3 +88,5 @@ The plan is in [`PLAN.md`](PLAN.md). The incidents come from [public repositorie
 ## License
 
 [Apache-2.0](LICENSE) for the code. Incident excerpts under `evals/` come from public repositories and stay under the licences listed in [docs/dataset-sources.md](docs/dataset-sources.md).
+
+More of my projects: [github.com/TanKaizokuO](https://github.com/TanKaizokuO)
