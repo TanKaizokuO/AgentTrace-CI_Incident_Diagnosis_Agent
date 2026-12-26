@@ -23,9 +23,15 @@ header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding
 header h1 { font-size: 16px; margin: 0 8px 0 0; }
 progress { width: 160px; }
 main { display: grid; grid-template-columns: 270px minmax(0, 1fr) 400px; min-height: 0; }
-nav, section, aside { overflow: auto; min-height: 0; }
+nav, section, #label { overflow: auto; min-height: 0; }
 nav { border-right: 1px solid var(--line); background: var(--panel); }
-aside { border-left: 1px solid var(--line); background: var(--panel); padding: 14px; }
+aside { border-left: 1px solid var(--line); background: var(--panel); padding: 14px;
+  display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+#label { flex: 1; }
+/* The verdict buttons end the column, so no text above them can move them from row to row. */
+#decide { flex: none; margin: 0; }
+#buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#buttons button { padding: 12px 4px; }
 section { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 nav button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line);
   border-radius: 0; background: none; padding: 8px 12px; }
@@ -57,6 +63,8 @@ label.check { display: inline-flex; gap: 4px; align-items: center; margin-right:
   main { grid-template-columns: 1fr; }
   nav { max-height: 220px; }
   pre { max-height: 60vh; }
+  #label { overflow: visible; }
+  #decide { position: sticky; bottom: 0; background: var(--panel); }
 }
 </style>
 </head>
@@ -86,23 +94,13 @@ label.check { display: inline-flex; gap: 4px; align-items: center; margin-right:
     <pre id="excerpt" tabindex="0"></pre>
   </section>
   <aside aria-label="Label">
+    <div id="label">
     <div class="box" id="doubt" hidden></div>
     <div class="box">
       <strong>Claude's label</strong> <span class="quiet">(not checked by a human)</span>
       <dl id="claude"></dl>
       <button id="reveal" hidden>Reveal label</button>
       <details id="draft"><summary class="quiet">Earlier machine draft (may be wrong)</summary><dl></dl></details>
-    </div>
-    <div class="box">
-      <strong>Your verdict</strong> <span id="verdict"></span>
-      <div class="row">
-        <button id="agree">Agree</button>
-        <button id="change">Change…</button>
-        <button id="unsure">Unsure</button>
-        <button id="clear">Clear</button>
-      </div>
-      <label>Comment (optional)<input type="text" id="comment"></label>
-      <div id="message" role="alert"></div>
     </div>
     <form class="box" id="form" hidden>
       <strong>Corrected label</strong>
@@ -114,6 +112,18 @@ label.check { display: inline-flex; gap: 4px; align-items: center; margin-right:
       <p><label>Notes<textarea id="notes" rows="2"></textarea></label></p>
       <div class="row"><button type="submit">Save correction</button><button type="button" id="cancel">Cancel</button></div>
     </form>
+    </div>
+    <div class="box" id="decide">
+      <strong>Your verdict</strong> <span id="verdict"></span>
+      <label>Comment (optional)<input type="text" id="comment"></label>
+      <div id="message" role="alert"></div>
+      <div id="buttons">
+        <button id="agree">Agree</button>
+        <button id="change">Change…</button>
+        <button id="unsure">Unsure</button>
+        <button id="clear">Clear</button>
+      </div>
+    </div>
   </aside>
 </main>
 <script nonce="__NONCE__">
@@ -192,6 +202,7 @@ async function show(row) {
   $("form").hidden = true;
   $("message").textContent = "";
   $("draft").open = false;
+  $("label").scrollTop = 0;
   $("comment").value = row.review?.comment ?? "";
   $("title").textContent = row.title;
   const meta = $("meta");
@@ -282,10 +293,11 @@ function step(by) {
   if (next) show(next);
 }
 
-$("agree").onclick = () => save("agree");
-$("unsure").onclick = () => save("unsure");
+// The next row's buttons are under the pointer at once: the second half of a double click must not judge it.
+$("agree").onclick = (event) => event.detail < 2 && save("agree");
+$("unsure").onclick = (event) => event.detail < 2 && save("unsure");
 $("change").onclick = openForm;
-$("clear").onclick = () => save(null);
+$("clear").onclick = (event) => event.detail < 2 && save(null);
 $("cancel").onclick = () => { $("form").hidden = true; };
 $("reveal").onclick = () => { revealed = true; renderLabel(); };
 $("blind").onchange = () => { revealed = false; renderLabel(); };
