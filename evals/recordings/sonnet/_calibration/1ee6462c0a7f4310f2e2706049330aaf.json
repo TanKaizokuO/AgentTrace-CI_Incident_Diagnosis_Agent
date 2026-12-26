@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1561,
+  "output_tokens": 204,
+  "cost_usd": 0.0035337000000000007,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault, a network failure during actions/checkout (connection reset, then both retries unable to connect to github.com); the proposal only leaves open whether the runner or GitHub side was responsible."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1733,
+  "output_tokens": 137,
+  "cost_usd": 0.0028809,
+  "output": {
+    "match": true,
+    "reason": "Both name a likely timing flake in the hmr-ssr \"accept dep\" test, which timed out on Windows waiting for an update message and caused knock-on failures in the next two tests through late or stale messages."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1709,
+  "output_tokens": 131,
+  "cost_usd": 0.0028146000000000004,
+  "output": {
+    "match": true,
+    "reason": "Both name the same fault: on Windows, uv's rename of a freshly written directory into its cache is intermittently denied (os error 5), likely because antivirus or another process holds the files open."
+  }
+}

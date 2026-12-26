@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1687,
+  "output_tokens": 141,
+  "cost_usd": 0.0029202000000000004,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the uv-distribution-types compile failure to jiff's zoned-time API (Zoned/to_zoned) being unavailable, likely due to a disabled jiff feature or a changed jiff version."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1727,
+  "output_tokens": 142,
+  "cost_usd": 0.0029303000000000003,
+  "output": {
+    "match": true,
+    "reason": "Both name type-check failures in pandas/io/json/_reader.py and _writer.py caused mainly by json_reader/json_writer being unknown to the checkers (likely missing stubs), plus other annotation errors."
+  }
+}

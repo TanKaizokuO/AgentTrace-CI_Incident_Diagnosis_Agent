@@ -12,6 +12,7 @@ from agenttrace.llm import ModelProvider
 
 CALIBRATION = Path("evals/calibration.csv")
 COLUMNS = ("id", "expected_cause", "proposed_cause", "human_match")
+UNSURE = "u"
 
 
 @dataclass(frozen=True)
@@ -41,29 +42,47 @@ def write_sheet(path: Path, cases: Sequence[GoldenCase], results: Sequence[CaseR
     return len(rows)
 
 
-def read_sheet(path: Path) -> list[Row]:
-    """Rows without a human verdict are skipped."""
+@dataclass(frozen=True)
+class Verdicts:
+    rows: list[Row]
+    unsure: int
+    unanswered: int
+
+
+def read_verdicts(path: Path) -> Verdicts:
+    """Only y and n are verdicts. `u` (the person could not decide) and blank are counted."""
     if not path.exists():
         raise ValueError(
             f"{path} does not exist yet: there are no human verdicts, so the judge is not "
             "calibrated. Make it with `sheet`, then a person fills the human_match column (y/n)"
         )
     rows = []
+    unsure = unanswered = 0
     with path.open(encoding="utf-8", newline="") as file:
         for number, record in enumerate(csv.DictReader(file), start=2):
             if not set(COLUMNS) <= set(record):
                 raise ValueError(f"{path} needs the columns {', '.join(COLUMNS)}")
             human = (record["human_match"] or "").strip().lower()
             if not human:
+                unanswered += 1
+                continue
+            if human == UNSURE:
+                unsure += 1
                 continue
             if human not in ("y", "n"):
-                raise ValueError(f"{path}:{number}: human_match must be y or n")
+                raise ValueError(f"{path}:{number}: human_match must be y, n or {UNSURE}")
             rows.append(
                 Row(record["id"], record["expected_cause"], record["proposed_cause"], human == "y")
             )
     if not rows:
-        raise ValueError(f"{path} has no human verdicts yet")
-    return rows
+        raise ValueError(
+            f"{path} has no human verdicts yet ({unsure} not sure, {unanswered} unanswered)"
+        )
+    return Verdicts(rows, unsure, unanswered)
+
+
+def read_sheet(path: Path) -> list[Row]:
+    return read_verdicts(path).rows
 
 
 def agreement(human: Sequence[bool], model: Sequence[bool]) -> tuple[float, float | None]:

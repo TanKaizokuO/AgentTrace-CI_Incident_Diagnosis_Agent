@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1693,
+  "output_tokens": 130,
+  "cost_usd": 0.0028069,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the failure to the model provider's cybersecurity filter refusing the Codex security-review request, making Codex exit with code 1, not a code or test failure in the pull request."
+  }
+}

@@ -6,7 +6,7 @@ An agent that reads a failed CI run or a GitHub issue and proposes a diagnosis w
 
 ![Three saved incidents diagnosed on the demo page](docs/images/demo.gif)
 
-> **Read this first:** the golden labels were written by Claude (an AI model), and no human has checked them or the judge. Scoring a Claude-based agent against them is partly circular, so the scores below are not independent evidence. [What they do not show](docs/evals.md#results-of-2026-12-25).
+> **Read this first:** the golden labels were written by Claude (an AI model). The owner looked through them quickly on 2026-12-26 and disagreed with none, but nobody has checked them in depth. The judge was compared with one person only. Scoring a Claude-based agent against them is partly circular, so the scores below are not independent evidence. [What they do not show](docs/evals.md#results-of-2026-12-25).
 
 ## Try it
 
@@ -59,7 +59,7 @@ Measured on 25 December 2026 with Claude Sonnet on a subscription. Prices are wh
 ## Trade-offs and limits
 
 - **Small set, one run.** The prompts were tuned on the same cases, and the held-out score is lower. How much the score changes from run to run was not measured.
-- **The judge is a Claude model too** and has not been compared with a person.
+- **The judge is a Claude model too** and was compared with one person only: the owner agreed on 50 of 53 pairs, on a second pass. Nearly all pairs were matches, so this says little about whether it catches wrong causes ([details](docs/evals.md#judge)).
 - **The injection check is a list of patterns.** It misses reworded attacks and flags some honest text. What really limits an attack is that every tool only reads, and only the one incident.
 - **A quote proves that a line exists, not that it explains the failure.**
 - **The cache can be wrong** for incidents that look alike. Similar matches are off unless you set a threshold.

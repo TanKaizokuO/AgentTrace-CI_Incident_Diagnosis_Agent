@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1755,
+  "output_tokens": 135,
+  "cost_usd": 0.0028631000000000004,
+  "output": {
+    "match": true,
+    "reason": "Both name uv 0.11 newly loading the SSL_CERT_FILE bundle by default, then rejecting the whole bundle and panicking because a certificate has an unsupported critical extension."
+  }
+}

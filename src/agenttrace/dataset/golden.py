@@ -1,6 +1,6 @@
 """The labelling sheet, and the golden file built from it.
 
-Claude, an AI model, wrote the labels in the sheet; no human has checked them.
+Claude, an AI model, wrote the labels in the sheet; no human has checked them in depth.
 Draft suggestions live in separate `draft_*` columns and are never copied into a label.
 """
 

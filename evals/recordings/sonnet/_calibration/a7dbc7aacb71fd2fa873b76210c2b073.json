@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1734,
+  "output_tokens": 129,
+  "cost_usd": 0.002801,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the two failures in assets-encoded-base.spec.ts to assertions running before the dynamically imported script and font had loaded on Windows, a likely timing flake."
+  }
+}

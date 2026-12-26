@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1736,
+  "output_tokens": 146,
+  "cost_usd": 0.0029673,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the bundled-dev HMR test counting 1 page load instead of 2 to a timing race (flake) before the second load was counted; the proposed cause hedges and omits the 500 ms wait, but names the same fault."
+  }
+}

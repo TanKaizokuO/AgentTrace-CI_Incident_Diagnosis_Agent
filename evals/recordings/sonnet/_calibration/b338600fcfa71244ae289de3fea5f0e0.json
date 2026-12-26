@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1775,
+  "output_tokens": 147,
+  "cost_usd": 0.0029812,
+  "output": {
+    "match": true,
+    "reason": "The proposed cause identifies the same formatting-check fault (the build regenerated LICENSE.md with a bundled dependency licence not committed, so git diff failed); the additional HMR test failure is reported as a separate, extra issue."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1747,
+  "output_tokens": 113,
+  "cost_usd": 0.0055244,
+  "output": {
+    "match": true,
+    "reason": "Both say connection resets during response body reading (from a rate-limited mirror or firewall) abort uv because such resets are not retried."
+  }
+}

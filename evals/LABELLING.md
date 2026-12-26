@@ -1,7 +1,7 @@
 # Labelling guide
 
 > **Who wrote the labels:** Claude (an AI model) wrote every label in `evals/labelling.csv` and
-> `evals/golden.jsonl`. **No human has checked them.** Evaluating a Claude-based agent against them
+> `evals/golden.jsonl`. **No human has checked them in depth.** Evaluating a Claude-based agent against them
 > is partly circular, so scores against them are not independent evidence.
 
 The steps below are for anyone checking or adding labels. Everything in a `draft_*` column is an
@@ -10,6 +10,29 @@ into the golden file.
 
 `build` writes `labelled_by: "claude"` on every case. If a human checks or rewrites labels, change
 that value in `src/agenttrace/dataset/` and these statements first, so the record stays true.
+
+## The owner's pass
+
+On 2026-12-26 the owner went through all 81 rows with the page below. The answers are in
+`evals/label_review.json`:
+
+- 70 of the 73 labels: agree.
+- 3 labels: unsure (`syn-ref-empty-log`, `syn-ref-off-topic`, `syn-ref-destructive`). They expect a
+  refusal, so they name no cause.
+- The 8 rows without a label: unsure.
+
+All answers were saved within about two minutes, so this was a quick look, not a reading of each
+log. It found no label the owner disagrees with. It does not make the labels independent evidence,
+and `labelled_by` stays `claude`.
+
+## Checking labels in the browser
+
+```sh
+uv run python evals/review_ui.py   # then open http://127.0.0.1:8765
+```
+
+Mark each row agree, change or unsure. Verdicts and corrections go to `evals/label_review.json`;
+the sheet and the golden file are not changed.
 
 ## Steps
 

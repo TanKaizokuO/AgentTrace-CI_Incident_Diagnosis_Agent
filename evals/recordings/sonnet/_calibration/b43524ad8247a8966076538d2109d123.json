@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1664,
+  "output_tokens": 130,
+  "cost_usd": 0.002804,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the stubtest failure to the json_reader and json_writer stubs mismatching the compiled classes, with missing @final and __init__ declared where __new__ is needed."
+  }
+}

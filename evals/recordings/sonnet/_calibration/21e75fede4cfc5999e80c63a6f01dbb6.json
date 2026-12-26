@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1759,
+  "output_tokens": 153,
+  "cost_usd": 0.0030435,
+  "output": {
+    "match": true,
+    "reason": "The proposed cause names the same fault: sync_json_replaces_unusable_lockfile fails because uv sync hard-errors on the invalid-URL lockfile instead of warning and regenerating it, with the typo reported as a separate, additional failure."
+  }
+}

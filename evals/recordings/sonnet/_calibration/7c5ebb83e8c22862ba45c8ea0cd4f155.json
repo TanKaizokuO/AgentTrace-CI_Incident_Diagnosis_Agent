@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1737,
+  "output_tokens": 132,
+  "cost_usd": 0.0028313,
+  "output": {
+    "match": true,
+    "reason": "Both name the CommonJS plugin generating order-dependent wrapper code that changes chunk hashes between builds, resolved by strictRequires: true as defaulted in Vite 6."
+  }
+}

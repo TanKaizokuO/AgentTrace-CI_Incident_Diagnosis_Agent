@@ -83,7 +83,7 @@ class Draft(Strict):
 
 
 class GoldenCase(Strict):
-    """One incident labelled by Claude, not checked by a human: a line of `evals/golden.jsonl`."""
+    """One incident labelled by Claude, not checked in depth by a human (`evals/golden.jsonl`)."""
 
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
     repo: str | None

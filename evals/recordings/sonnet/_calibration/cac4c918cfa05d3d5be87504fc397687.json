@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1622,
+  "output_tokens": 126,
+  "cost_usd": 0.0027598,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the docs build failure to Sphinx's startup (builder-inited) load_context handler hitting a 5-second read timeout on a request to api.github.com."
+  }
+}

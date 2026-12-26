@@ -1,0 +1,11 @@
+{
+  "schema_name": "Verdict",
+  "model": "sonnet",
+  "input_tokens": 1629,
+  "output_tokens": 121,
+  "cost_usd": 0.0027144,
+  "output": {
+    "match": true,
+    "reason": "Both attribute the attestation signing failure to Sigstore's Rekor transparency log returning 502 Bad Gateway, a fault in the external service."
+  }
+}
