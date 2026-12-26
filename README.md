@@ -1,6 +1,6 @@
 # AgentTrace
 
-[![CI](https://github.com/TanKaizokuO/agenttrace/actions/workflows/ci.yml/badge.svg)](https://github.com/TanKaizokuO/agenttrace/actions/workflows/ci.yml)
+[![CI](https://github.com/TanKaizokuO/AgentTrace-CI_Incident_Diagnosis_Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/TanKaizokuO/AgentTrace-CI_Incident_Diagnosis_Agent/actions/workflows/ci.yml)
 
 An agent that reads a failed CI run or a GitHub issue and proposes a diagnosis with quoted evidence, or says that it cannot tell. Every change to it is scored against 73 golden incidents in CI before it can merge.
 
@@ -84,3 +84,7 @@ docker compose stop                   # keeps the data volumes
 Langfuse is at <http://localhost:3100>. All ports bind to 127.0.0.1 and can be changed; see [`.env.example`](.env.example). The passwords in `compose.yaml` are throwaway local defaults, so do not expose this stack.
 
 The plan is in [`PLAN.md`](PLAN.md). The incidents come from [public repositories](docs/dataset-sources.md), and [`evals/LABELLING.md`](evals/LABELLING.md) says how they are labelled.
+
+## License
+
+[Apache-2.0](LICENSE) for the code. Incident excerpts under `evals/` come from public repositories and stay under the licences listed in [docs/dataset-sources.md](docs/dataset-sources.md).
