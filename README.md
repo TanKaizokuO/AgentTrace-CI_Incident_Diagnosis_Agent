@@ -6,7 +6,7 @@ An agent that reads a failed CI run or a GitHub issue and proposes a diagnosis w
 
 ![Three saved incidents diagnosed on the demo page](docs/images/demo.gif)
 
-> **Read this first:** the golden labels were written by Claude (an AI model), and no human has checked them or the judge. Scoring a Claude-based agent against them is partly circular, so the scores below are not independent evidence. [What they do not show](docs/evals.md#results-of-2026-12-25).
+> **Read this first:** the golden labels were written by Claude (an AI model). The owner looked through them quickly on 2026-12-26 and disagreed with none, but nobody has checked them in depth, or checked the judge. Scoring a Claude-based agent against them is partly circular, so the scores below are not independent evidence. [What they do not show](docs/evals.md#results-of-2026-12-25).
 
 ## Try it
 

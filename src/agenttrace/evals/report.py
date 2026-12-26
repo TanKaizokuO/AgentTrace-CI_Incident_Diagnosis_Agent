@@ -10,7 +10,8 @@ from agenttrace.evals.cases import CATEGORIES
 from agenttrace.evals.runner import CaseResult, RunMeta
 
 DISCLAIMER = (
-    "The golden labels were written by an AI model (Claude) and not checked by a human. "
+    "The golden labels were written by an AI model (Claude) and not checked by a human "
+    "in depth; the owner looked through them quickly on 2026-12-26. "
     "Scoring a Claude agent against them is partly circular, so these scores are not "
     "independent evidence. The judge's agreement with humans is unproven."
 )

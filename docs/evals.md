@@ -1,6 +1,7 @@
 # Evals
 
-> **The golden labels were written by Claude (an AI model) and no human has checked them.** Scoring
+> **The golden labels were written by Claude (an AI model) and no human has checked them in
+> depth.** The owner [looked through them quickly](../evals/LABELLING.md#the-owners-pass). Scoring
 > a Claude-based agent against them is partly circular, so the scores are not independent evidence.
 > The judge has not been compared with a person either.
 

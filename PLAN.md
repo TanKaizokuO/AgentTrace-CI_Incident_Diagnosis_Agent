@@ -8,7 +8,7 @@
 
 ---
 
-> **Change of 2026-12-25:** the plan below speaks of hand labels. The owner had Claude (an AI model) write the golden labels instead, and no human has checked them. Calibrating a Claude judge against them (M3) would be circular, so M3 needs a set of human-checked labels, or must report the agreement as unproven.
+> **Change of 2026-12-25:** the plan below speaks of hand labels. The owner had Claude (an AI model) write the golden labels instead, and no human has checked them in depth (a quick pass by the owner on 2026-12-26 is in `evals/LABELLING.md`). Calibrating a Claude judge against them (M3) would be circular, so M3 needs a set of human-checked labels, or must report the agreement as unproven.
 
 ## Stack
 

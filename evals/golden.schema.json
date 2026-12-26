@@ -1,6 +1,6 @@
 {
   "additionalProperties": false,
-  "description": "One incident labelled by Claude, not checked by a human: a line of `evals/golden.jsonl`.",
+  "description": "One incident labelled by Claude, not checked in depth by a human (`evals/golden.jsonl`).",
   "properties": {
     "id": {
       "pattern": "^[a-z0-9][a-z0-9-]*$",
