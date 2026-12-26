@@ -13,7 +13,12 @@ from pathlib import Path
 from agenttrace.claude_code import ClaudeCodeProvider
 from agenttrace.dataset.schema import GoldenCase
 from agenttrace.evals import cache_eval
-from agenttrace.evals.calibrate import CALIBRATION, calibrate, read_sheet, write_sheet
+from agenttrace.evals.calibrate import (
+    CALIBRATION,
+    calibrate,
+    read_verdicts,
+    write_sheet,
+)
 from agenttrace.evals.cases import load_cases, load_held_out, select
 from agenttrace.evals.gate import (
     BASELINE,
@@ -159,15 +164,21 @@ def gate_command(args: argparse.Namespace, settings: Settings) -> int:
 
 def sheet(args: argparse.Namespace) -> int:
     count = write_sheet(args.csv, load_cases(), list(RunStore(args.out).results().values()))
-    print(f"{count} rows written to {args.csv}; a person fills human_match with y or n")
+    print(f"{count} rows written to {args.csv}; a person answers with evals/judge_ui.py")
     return 0
 
 
 def calibration(args: argparse.Namespace, settings: Settings) -> int:
-    rows = read_sheet(args.csv)
-    observed, kappa = asyncio.run(calibrate(rows, providers(_mode(args), settings)))
+    verdicts = read_verdicts(args.csv)
+    judged = len(verdicts.rows)
+    observed, kappa = asyncio.run(calibrate(verdicts.rows, providers(_mode(args), settings)))
     value = "undefined" if kappa is None else f"{kappa:.3f}"
-    print(f"{len(rows)} rows. Raw agreement {100 * observed:.1f}%, Cohen's kappa {value}.")
+    left = verdicts.unsure + verdicts.unanswered
+    print(
+        f"{judged} rows judged, {left} not judged ({verdicts.unsure} not sure, "
+        f"{verdicts.unanswered} unanswered). "
+        f"Raw agreement {100 * observed:.1f}%, Cohen's kappa {value}."
+    )
     return 0
 
 

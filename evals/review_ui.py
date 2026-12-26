@@ -11,6 +11,7 @@ import json
 import re
 import secrets
 import sys
+from collections.abc import Callable
 from datetime import UTC, datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -125,7 +126,13 @@ def read_excerpt(root: Path, identifier: str) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 
-def make_server(root: Path, review_path: Path, port: int) -> ThreadingHTTPServer:
+def page_server(
+    page_path: Path,
+    get: Callable[[str], object],
+    post: Callable[[dict], object],
+    port: int,
+) -> ThreadingHTTPServer:
+    """One page on 127.0.0.1. `get` answers a path with data, or None; `post` takes /review."""
     token = secrets.token_urlsafe(24)
 
     class Handler(BaseHTTPRequestHandler):
@@ -163,20 +170,11 @@ def make_server(root: Path, review_path: Path, port: int) -> ThreadingHTTPServer
             try:
                 if self.path == "/":
                     nonce = secrets.token_urlsafe(16)
-                    page = PAGE.read_text(encoding="utf-8")
+                    page = page_path.read_text(encoding="utf-8")
                     page = page.replace("__NONCE__", nonce).replace("__TOKEN__", token)
                     self.reply(HTTPStatus.OK, page, "text/html", nonce)
-                elif self.path == "/rows":
-                    self.send_json(
-                        {
-                            "rows": rows_for_page(root, review_path),
-                            "failure_types": FAILURE_TYPES,
-                            "tools": list(golden.TOOL_ALIASES),
-                        }
-                    )
-                elif self.path.startswith("/excerpt/"):
-                    text = read_excerpt(root, self.path.removeprefix("/excerpt/"))
-                    self.send_json({"text": text})
+                elif (data := get(self.path)) is not None:
+                    self.send_json(data)
                 else:
                     self.send_json({"error": "not found"}, HTTPStatus.NOT_FOUND)
             except (OSError, ValueError) as error:
@@ -194,11 +192,29 @@ def make_server(root: Path, review_path: Path, port: int) -> ThreadingHTTPServer
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError("bad request")
-                self.send_json({"review": save_review(root, review_path, data)})
+                self.send_json(post(data))
             except (OSError, ValueError, TypeError, AttributeError) as error:
                 self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
 
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def make_server(root: Path, review_path: Path, port: int) -> ThreadingHTTPServer:
+    def get(path: str) -> object:
+        if path == "/rows":
+            return {
+                "rows": rows_for_page(root, review_path),
+                "failure_types": FAILURE_TYPES,
+                "tools": list(golden.TOOL_ALIASES),
+            }
+        if path.startswith("/excerpt/"):
+            return {"text": read_excerpt(root, path.removeprefix("/excerpt/"))}
+        return None
+
+    def post(data: dict) -> object:
+        return {"review": save_review(root, review_path, data)}
+
+    return page_server(PAGE, get, post, port)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -80,14 +80,29 @@ recorded). Reports hold case ids and check names, never model text.
 One question: does the diagnosed cause match the expected cause? The answer is structured, both
 texts are fenced as untrusted data, and the call is recorded like any other.
 
-**The judge is not calibrated.** `evals/calibration.csv` does not exist, because it needs verdicts
-from a person:
+**The judge is not calibrated.** It has not been compared with a person: the pairs are in
+`evals/calibration.csv`, and nobody has answered one yet. To answer them, start the page and open
+http://127.0.0.1:8766:
 
 ```sh
-uv run python -m agenttrace.evals sheet --out evals/results/record   # writes the pairs
-# a person fills human_match with y or n
-uv run python -m agenttrace.evals calibrate --record                 # agreement and Cohen's kappa
+uv run python evals/judge_ui.py
 ```
+
+It shows the expected and the proposed cause of one case at a time, in a shuffled order, and asks
+whether they name the same cause. Yes, No and Not sure are saved to `human_match` as `y`, `n` and
+`u` after each answer. The page is never given the judge's verdict or any score. The pairs are the
+diagnosed cases of the recorded main run; no held-out case is among them.
+
+Still open:
+
+```sh
+# after the answers are in
+uv run python -m agenttrace.evals calibrate --record   # agreement and Cohen's kappa
+```
+
+Only `y` and `n` count. `calibrate` says how many rows it left out as not sure or unanswered.
+`evals/calibration.csv` was made with
+`uv run python -m agenttrace.evals sheet --out evals/results/record`, which refuses to overwrite it.
 
 ## Held-out set
 
