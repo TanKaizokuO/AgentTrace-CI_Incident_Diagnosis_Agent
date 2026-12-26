@@ -104,6 +104,11 @@ Only `y` and `n` count. `calibrate` says how many rows it left out as not sure o
 `evals/calibration.csv` was made with
 `uv run python -m agenttrace.evals sheet --out evals/results/record`, which refuses to overwrite it.
 
+**A first pass was set aside.** On 2026-12-27 the owner answered all 53 pairs in about 16 minutes. It
+held ten No answers in a row, and the owner chose to start again. The score was known by then: 38 of
+51 agreed with the judge's recorded verdicts, Cohen's kappa -0.10. The answers are in
+`evals/calibration_first_pass.csv`. The second pass has an empty sheet and a new order.
+
 ## Held-out set
 
 `evals/heldout.json` lists 10 cases: in each category, those with the smallest SHA-256 of
